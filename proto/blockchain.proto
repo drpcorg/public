@@ -342,10 +342,10 @@ message ExistsSelector {
     string name = 1;
 }
 
-// Admits exactly one upstream instance: both fields must match.
+// Admits exactly one upstream: the one a SubscribeUpstreamStatus response reported under
+// this key.
 message UpstreamSelector {
-    string upstream_id = 1;
-    string upstream_index = 2;
+    string upstream_key = 1;
 }
 
 message SubscribeChainStatusRequest {
@@ -359,7 +359,7 @@ message SubscribeChainStatusResponse {
 
 message SubscribeUpstreamStatusRequest {
     // 0 sends every change at once; a positive value is the minimum time between two
-    // responses about the same upstream.
+    // responses that carry the state of the same upstream. A head is never held back.
     uint32 min_interval_ms = 1;
 }
 
@@ -369,9 +369,10 @@ message SubscribeUpstreamStatusResponse {
     ChainDescription chain_description = 1;
     BuildInfo build_info = 2;
     bool full_response = 3;
-    // Set on every response.
-    string upstream_id = 4;
-    string upstream_index = 5;
+    // Set on every response: the upstream's id, a '-', and 12 hex characters that change
+    // when the upstream's chain or connectors change. A client keeps it as it is and sends it
+    // back in UpstreamSelector.
+    string upstream_key = 4;
 }
 
 message ChainDescription {

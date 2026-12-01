@@ -2901,11 +2901,11 @@ func (x *ExistsSelector) GetName() string {
 	return ""
 }
 
-// Admits exactly one upstream instance: both fields must match.
+// Admits exactly one upstream: the one a SubscribeUpstreamStatus response reported under
+// this key.
 type UpstreamSelector struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	UpstreamId    string                 `protobuf:"bytes,1,opt,name=upstream_id,json=upstreamId,proto3" json:"upstream_id,omitempty"`
-	UpstreamIndex string                 `protobuf:"bytes,2,opt,name=upstream_index,json=upstreamIndex,proto3" json:"upstream_index,omitempty"`
+	UpstreamKey   string                 `protobuf:"bytes,1,opt,name=upstream_key,json=upstreamKey,proto3" json:"upstream_key,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2940,16 +2940,9 @@ func (*UpstreamSelector) Descriptor() ([]byte, []int) {
 	return file_blockchain_proto_rawDescGZIP(), []int{37}
 }
 
-func (x *UpstreamSelector) GetUpstreamId() string {
+func (x *UpstreamSelector) GetUpstreamKey() string {
 	if x != nil {
-		return x.UpstreamId
-	}
-	return ""
-}
-
-func (x *UpstreamSelector) GetUpstreamIndex() string {
-	if x != nil {
-		return x.UpstreamIndex
+		return x.UpstreamKey
 	}
 	return ""
 }
@@ -3053,7 +3046,7 @@ func (x *SubscribeChainStatusResponse) GetFullResponse() bool {
 type SubscribeUpstreamStatusRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 0 sends every change at once; a positive value is the minimum time between two
-	// responses about the same upstream.
+	// responses that carry the state of the same upstream. A head is never held back.
 	MinIntervalMs uint32 `protobuf:"varint,1,opt,name=min_interval_ms,json=minIntervalMs,proto3" json:"min_interval_ms,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3103,9 +3096,10 @@ type SubscribeUpstreamStatusResponse struct {
 	ChainDescription *ChainDescription      `protobuf:"bytes,1,opt,name=chain_description,json=chainDescription,proto3" json:"chain_description,omitempty"`
 	BuildInfo        *BuildInfo             `protobuf:"bytes,2,opt,name=build_info,json=buildInfo,proto3" json:"build_info,omitempty"`
 	FullResponse     bool                   `protobuf:"varint,3,opt,name=full_response,json=fullResponse,proto3" json:"full_response,omitempty"`
-	// Set on every response.
-	UpstreamId    string `protobuf:"bytes,4,opt,name=upstream_id,json=upstreamId,proto3" json:"upstream_id,omitempty"`
-	UpstreamIndex string `protobuf:"bytes,5,opt,name=upstream_index,json=upstreamIndex,proto3" json:"upstream_index,omitempty"`
+	// Set on every response: the upstream's id, a '-', and 12 hex characters that change
+	// when the upstream's chain or connectors change. A client keeps it as it is and sends it
+	// back in UpstreamSelector.
+	UpstreamKey   string `protobuf:"bytes,4,opt,name=upstream_key,json=upstreamKey,proto3" json:"upstream_key,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3161,16 +3155,9 @@ func (x *SubscribeUpstreamStatusResponse) GetFullResponse() bool {
 	return false
 }
 
-func (x *SubscribeUpstreamStatusResponse) GetUpstreamId() string {
+func (x *SubscribeUpstreamStatusResponse) GetUpstreamKey() string {
 	if x != nil {
-		return x.UpstreamId
-	}
-	return ""
-}
-
-func (x *SubscribeUpstreamStatusResponse) GetUpstreamIndex() string {
-	if x != nil {
-		return x.UpstreamIndex
+		return x.UpstreamKey
 	}
 	return ""
 }
@@ -3964,11 +3951,9 @@ const file_blockchain_proto_rawDesc = "" +
 	"\x12MaxVersionSelector\x12\x18\n" +
 	"\aversion\x18\x01 \x01(\tR\aversion\"$\n" +
 	"\x0eExistsSelector\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\"Z\n" +
-	"\x10UpstreamSelector\x12\x1f\n" +
-	"\vupstream_id\x18\x01 \x01(\tR\n" +
-	"upstreamId\x12%\n" +
-	"\x0eupstream_index\x18\x02 \x01(\tR\rupstreamIndex\"\x1d\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\"5\n" +
+	"\x10UpstreamSelector\x12!\n" +
+	"\fupstream_key\x18\x01 \x01(\tR\vupstreamKey\"\x1d\n" +
 	"\x1bSubscribeChainStatusRequest\"\xbe\x01\n" +
 	"\x1cSubscribeChainStatusResponse\x12F\n" +
 	"\x11chain_description\x18\x01 \x01(\v2\x19.emerald.ChainDescriptionR\x10chainDescription\x121\n" +
@@ -3976,15 +3961,13 @@ const file_blockchain_proto_rawDesc = "" +
 	"build_info\x18\x02 \x01(\v2\x12.emerald.BuildInfoR\tbuildInfo\x12#\n" +
 	"\rfull_response\x18\x03 \x01(\bR\ffullResponse\"H\n" +
 	"\x1eSubscribeUpstreamStatusRequest\x12&\n" +
-	"\x0fmin_interval_ms\x18\x01 \x01(\rR\rminIntervalMs\"\x89\x02\n" +
+	"\x0fmin_interval_ms\x18\x01 \x01(\rR\rminIntervalMs\"\xe4\x01\n" +
 	"\x1fSubscribeUpstreamStatusResponse\x12F\n" +
 	"\x11chain_description\x18\x01 \x01(\v2\x19.emerald.ChainDescriptionR\x10chainDescription\x121\n" +
 	"\n" +
 	"build_info\x18\x02 \x01(\v2\x12.emerald.BuildInfoR\tbuildInfo\x12#\n" +
-	"\rfull_response\x18\x03 \x01(\bR\ffullResponse\x12\x1f\n" +
-	"\vupstream_id\x18\x04 \x01(\tR\n" +
-	"upstreamId\x12%\n" +
-	"\x0eupstream_index\x18\x05 \x01(\tR\rupstreamIndex\"q\n" +
+	"\rfull_response\x18\x03 \x01(\bR\ffullResponse\x12!\n" +
+	"\fupstream_key\x18\x04 \x01(\tR\vupstreamKey\"q\n" +
 	"\x10ChainDescription\x12'\n" +
 	"\x05chain\x18\x01 \x01(\x0e2\x11.emerald.ChainRefR\x05chain\x124\n" +
 	"\vchain_event\x18\x02 \x03(\v2\x13.emerald.ChainEventR\n" +
