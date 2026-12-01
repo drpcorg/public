@@ -4704,6 +4704,33 @@ chain-settings:
           grpcId: 10219
           short-names: [qms-stagenet]
           chain-id: 0x67932
+    - id: qms-beacon-chain
+      label: QMS Beacon Chain
+      type: eth-beacon-chain
+      settings:
+        expected-block-time: 12s
+        lags:
+          syncing: 10
+          lagging: 5
+      chains:
+        - id: Mainnet
+          priority: 100
+          code: QMS_BEACON_CHAIN
+          grpcId: 1185
+          short-names: [qms-beacon-chain, qms-beacon-chain-mainnet]
+          chain-id: 0x0
+        - id: Testnet
+          priority: 10
+          code: QMS_TESTNET_BEACON_CHAIN
+          grpcId: 10221
+          short-names: [qms-beacon-chain-testnet]
+          chain-id: 0x0
+        - id: Stagenet
+          priority: 1
+          code: QMS_STAGENET_BEACON_CHAIN
+          grpcId: 10222
+          short-names: [qms-beacon-chain-stagenet]
+          chain-id: 0x0
     - id: alpen
       label: Alpen
       type: eth
