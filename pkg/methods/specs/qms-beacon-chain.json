@@ -1,0 +1,86 @@
+{
+  "openrpc": "1.0.0",
+  "info": {
+    "title": "QMS Beacon Chain HTTP REST methods",
+    "version": "1.0.0"
+  },
+  "spec": {
+    "name": "qms-beacon-chain",
+    "api-connectors": [
+      "rest"
+    ],
+    "type": "plain"
+  },
+  "methods": [
+    {
+      "name": "GET#/eth/v1/beacon/headers",
+      "params": [],
+      "settings": {
+        "cacheable": false
+      }
+    },
+    {
+      "name": "GET#/eth/v1/beacon/headers/*",
+      "params": [],
+      "settings": {
+        "cacheable": false
+      }
+    },
+    {
+      "name": "GET#/eth/v2/beacon/blocks/*",
+      "params": [],
+      "settings": {
+        "cacheable": false
+      }
+    },
+    {
+      "name": "GET#/eth/v1/beacon/blinded_blocks/*",
+      "params": [],
+      "settings": {
+        "cacheable": false
+      }
+    },
+    {
+      "name": "GET#/eth/v1/beacon/blocks/*/root",
+      "params": [],
+      "settings": {
+        "cacheable": false
+      }
+    },
+    {
+      "name": "GET#/eth/v1/beacon/rewards/blocks/*",
+      "params": [],
+      "settings": {
+        "cacheable": false
+      }
+    },
+    {
+      "name": "GET#/eth/v1/beacon/states/*/target",
+      "params": [],
+      "settings": {
+        "cacheable": false
+      }
+    },
+    {
+      "name": "GET#/eth/v1/config/spec",
+      "params": [],
+      "settings": {
+        "cacheable": false
+      }
+    },
+    {
+      "name": "GET#/eth/v1/node/version",
+      "params": [],
+      "settings": {
+        "cacheable": false
+      }
+    },
+    {
+      "name": "GET#/eth/v1/node/health",
+      "params": [],
+      "settings": {
+        "cacheable": false
+      }
+    }
+  ]
+}

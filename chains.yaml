@@ -4708,6 +4708,7 @@ chain-settings:
       label: QMS Beacon Chain
       type: eth-beacon-chain
       settings:
+        method-spec: "qms-beacon-chain"
         expected-block-time: 12s
         lags:
           syncing: 10
