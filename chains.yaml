@@ -4698,12 +4698,6 @@ chain-settings:
           grpcId: 10218
           short-names: [qms-testnet]
           chain-id: 0x4c18
-        - id: Stagenet
-          priority: 1
-          code: QMS_STAGENET
-          grpcId: 10219
-          short-names: [qms-stagenet]
-          chain-id: 0x67932
     - id: qms-beacon-chain
       label: QMS Beacon Chain
       type: eth-beacon-chain
@@ -4725,12 +4719,6 @@ chain-settings:
           code: QMS_TESTNET_BEACON_CHAIN
           grpcId: 10221
           short-names: [qms-beacon-chain-testnet]
-          chain-id: 0x0
-        - id: Stagenet
-          priority: 1
-          code: QMS_STAGENET_BEACON_CHAIN
-          grpcId: 10222
-          short-names: [qms-beacon-chain-stagenet]
           chain-id: 0x0
     - id: alpen
       label: Alpen
