@@ -24,6 +24,30 @@ message NativeCallRequest {
     AvailabilityEnum min_availability = 5;
     uint32 chunk_size = 6; // in bytes
     bool sorted = 7;
+    // replaces config-driven routing decisions for the items of this request;
+    // a field that is not set leaves the configured value in place
+    ConfigOverrides config_overrides = 8;
+}
+
+message ConfigOverrides {
+    BalancingStrategy balancing_strategy = 1;
+    // only false has an effect: the request is not routed by label-balancing
+    optional bool label_balancing = 2;
+    DispatchOverrides dispatch = 3;
+    // only false has an effect: the response cache is neither read nor written
+    optional bool cache = 4;
+}
+
+enum BalancingStrategy {
+    BALANCING_STRATEGY_UNSPECIFIED = 0; // as configured
+    BALANCING_STRATEGY_BASE = 1;
+    BALANCING_STRATEGY_RATING = 2;
+}
+
+message DispatchOverrides {
+    optional bool broadcast = 1;
+    optional bool maximum_value = 2;
+    optional bool not_null = 3;
 }
 
 message NativeCallItem {
