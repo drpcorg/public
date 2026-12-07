@@ -36,6 +36,7 @@ message ConfigOverrides {
     DispatchOverrides dispatch = 3;
     // only false has an effect: the response cache is neither read nor written
     optional bool cache = 4;
+    FailsafeOverrides failsafe = 5;
 }
 
 enum BalancingStrategy {
@@ -48,6 +49,17 @@ message DispatchOverrides {
     optional bool broadcast = 1;
     optional bool maximum_value = 2;
     optional bool not_null = 3;
+}
+
+// only false has an effect on each field: the request runs without that
+// failsafe policy
+message FailsafeOverrides {
+    // retry of a failed request on another upstream
+    optional bool retry = 1;
+    // duplication of a slow request to other upstreams
+    optional bool hedge = 2;
+    // retry of a failed request on the same upstream
+    optional bool upstream_retry = 3;
 }
 
 message NativeCallItem {
