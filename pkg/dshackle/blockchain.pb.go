@@ -359,7 +359,8 @@ type ConfigOverrides struct {
 	LabelBalancing *bool              `protobuf:"varint,2,opt,name=label_balancing,json=labelBalancing,proto3,oneof" json:"label_balancing,omitempty"`
 	Dispatch       *DispatchOverrides `protobuf:"bytes,3,opt,name=dispatch,proto3" json:"dispatch,omitempty"`
 	// only false has an effect: the response cache is neither read nor written
-	Cache         *bool `protobuf:"varint,4,opt,name=cache,proto3,oneof" json:"cache,omitempty"`
+	Cache         *bool              `protobuf:"varint,4,opt,name=cache,proto3,oneof" json:"cache,omitempty"`
+	Failsafe      *FailsafeOverrides `protobuf:"bytes,5,opt,name=failsafe,proto3" json:"failsafe,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -422,6 +423,13 @@ func (x *ConfigOverrides) GetCache() bool {
 	return false
 }
 
+func (x *ConfigOverrides) GetFailsafe() *FailsafeOverrides {
+	if x != nil {
+		return x.Failsafe
+	}
+	return nil
+}
+
 type DispatchOverrides struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Broadcast     *bool                  `protobuf:"varint,1,opt,name=broadcast,proto3,oneof" json:"broadcast,omitempty"`
@@ -482,6 +490,71 @@ func (x *DispatchOverrides) GetNotNull() bool {
 	return false
 }
 
+// only false has an effect on each field: the request runs without that
+// failsafe policy
+type FailsafeOverrides struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// retry of a failed request on another upstream
+	Retry *bool `protobuf:"varint,1,opt,name=retry,proto3,oneof" json:"retry,omitempty"`
+	// duplication of a slow request to other upstreams
+	Hedge *bool `protobuf:"varint,2,opt,name=hedge,proto3,oneof" json:"hedge,omitempty"`
+	// retry of a failed request on the same upstream
+	UpstreamRetry *bool `protobuf:"varint,3,opt,name=upstream_retry,json=upstreamRetry,proto3,oneof" json:"upstream_retry,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FailsafeOverrides) Reset() {
+	*x = FailsafeOverrides{}
+	mi := &file_blockchain_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FailsafeOverrides) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FailsafeOverrides) ProtoMessage() {}
+
+func (x *FailsafeOverrides) ProtoReflect() protoreflect.Message {
+	mi := &file_blockchain_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FailsafeOverrides.ProtoReflect.Descriptor instead.
+func (*FailsafeOverrides) Descriptor() ([]byte, []int) {
+	return file_blockchain_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *FailsafeOverrides) GetRetry() bool {
+	if x != nil && x.Retry != nil {
+		return *x.Retry
+	}
+	return false
+}
+
+func (x *FailsafeOverrides) GetHedge() bool {
+	if x != nil && x.Hedge != nil {
+		return *x.Hedge
+	}
+	return false
+}
+
+func (x *FailsafeOverrides) GetUpstreamRetry() bool {
+	if x != nil && x.UpstreamRetry != nil {
+		return *x.UpstreamRetry
+	}
+	return false
+}
+
 type NativeCallItem struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	Id        uint32                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -501,7 +574,7 @@ type NativeCallItem struct {
 
 func (x *NativeCallItem) Reset() {
 	*x = NativeCallItem{}
-	mi := &file_blockchain_proto_msgTypes[3]
+	mi := &file_blockchain_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -513,7 +586,7 @@ func (x *NativeCallItem) String() string {
 func (*NativeCallItem) ProtoMessage() {}
 
 func (x *NativeCallItem) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[3]
+	mi := &file_blockchain_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -526,7 +599,7 @@ func (x *NativeCallItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NativeCallItem.ProtoReflect.Descriptor instead.
 func (*NativeCallItem) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{3}
+	return file_blockchain_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *NativeCallItem) GetId() uint32 {
@@ -632,7 +705,7 @@ type RestData struct {
 
 func (x *RestData) Reset() {
 	*x = RestData{}
-	mi := &file_blockchain_proto_msgTypes[4]
+	mi := &file_blockchain_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -644,7 +717,7 @@ func (x *RestData) String() string {
 func (*RestData) ProtoMessage() {}
 
 func (x *RestData) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[4]
+	mi := &file_blockchain_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -657,7 +730,7 @@ func (x *RestData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestData.ProtoReflect.Descriptor instead.
 func (*RestData) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{4}
+	return file_blockchain_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *RestData) GetPayload() []byte {
@@ -698,7 +771,7 @@ type GrpcData struct {
 
 func (x *GrpcData) Reset() {
 	*x = GrpcData{}
-	mi := &file_blockchain_proto_msgTypes[5]
+	mi := &file_blockchain_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -710,7 +783,7 @@ func (x *GrpcData) String() string {
 func (*GrpcData) ProtoMessage() {}
 
 func (x *GrpcData) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[5]
+	mi := &file_blockchain_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -723,7 +796,7 @@ func (x *GrpcData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GrpcData.ProtoReflect.Descriptor instead.
 func (*GrpcData) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{5}
+	return file_blockchain_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GrpcData) GetPayload() []byte {
@@ -750,7 +823,7 @@ type KeyValue struct {
 
 func (x *KeyValue) Reset() {
 	*x = KeyValue{}
-	mi := &file_blockchain_proto_msgTypes[6]
+	mi := &file_blockchain_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -762,7 +835,7 @@ func (x *KeyValue) String() string {
 func (*KeyValue) ProtoMessage() {}
 
 func (x *KeyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[6]
+	mi := &file_blockchain_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -775,7 +848,7 @@ func (x *KeyValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KeyValue.ProtoReflect.Descriptor instead.
 func (*KeyValue) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{6}
+	return file_blockchain_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *KeyValue) GetKey() string {
@@ -817,7 +890,7 @@ type NativeCallReplySignature struct {
 
 func (x *NativeCallReplySignature) Reset() {
 	*x = NativeCallReplySignature{}
-	mi := &file_blockchain_proto_msgTypes[7]
+	mi := &file_blockchain_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -829,7 +902,7 @@ func (x *NativeCallReplySignature) String() string {
 func (*NativeCallReplySignature) ProtoMessage() {}
 
 func (x *NativeCallReplySignature) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[7]
+	mi := &file_blockchain_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -842,7 +915,7 @@ func (x *NativeCallReplySignature) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NativeCallReplySignature.ProtoReflect.Descriptor instead.
 func (*NativeCallReplySignature) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{7}
+	return file_blockchain_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *NativeCallReplySignature) GetNonce() uint64 {
@@ -902,7 +975,7 @@ type NativeCallReplyItem struct {
 
 func (x *NativeCallReplyItem) Reset() {
 	*x = NativeCallReplyItem{}
-	mi := &file_blockchain_proto_msgTypes[8]
+	mi := &file_blockchain_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -914,7 +987,7 @@ func (x *NativeCallReplyItem) String() string {
 func (*NativeCallReplyItem) ProtoMessage() {}
 
 func (x *NativeCallReplyItem) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[8]
+	mi := &file_blockchain_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -927,7 +1000,7 @@ func (x *NativeCallReplyItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NativeCallReplyItem.ProtoReflect.Descriptor instead.
 func (*NativeCallReplyItem) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{8}
+	return file_blockchain_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *NativeCallReplyItem) GetId() uint32 {
@@ -1062,7 +1135,7 @@ type NativeSubscribeRequest struct {
 
 func (x *NativeSubscribeRequest) Reset() {
 	*x = NativeSubscribeRequest{}
-	mi := &file_blockchain_proto_msgTypes[9]
+	mi := &file_blockchain_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1074,7 +1147,7 @@ func (x *NativeSubscribeRequest) String() string {
 func (*NativeSubscribeRequest) ProtoMessage() {}
 
 func (x *NativeSubscribeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[9]
+	mi := &file_blockchain_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1087,7 +1160,7 @@ func (x *NativeSubscribeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NativeSubscribeRequest.ProtoReflect.Descriptor instead.
 func (*NativeSubscribeRequest) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{9}
+	return file_blockchain_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *NativeSubscribeRequest) GetChain() ChainRef {
@@ -1174,7 +1247,7 @@ type GrpcSubRequestData struct {
 
 func (x *GrpcSubRequestData) Reset() {
 	*x = GrpcSubRequestData{}
-	mi := &file_blockchain_proto_msgTypes[10]
+	mi := &file_blockchain_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1186,7 +1259,7 @@ func (x *GrpcSubRequestData) String() string {
 func (*GrpcSubRequestData) ProtoMessage() {}
 
 func (x *GrpcSubRequestData) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[10]
+	mi := &file_blockchain_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1199,7 +1272,7 @@ func (x *GrpcSubRequestData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GrpcSubRequestData.ProtoReflect.Descriptor instead.
 func (*GrpcSubRequestData) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{10}
+	return file_blockchain_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GrpcSubRequestData) GetMetadata() []*KeyValue {
@@ -1225,7 +1298,7 @@ type NativeSubscribeReplyItem struct {
 
 func (x *NativeSubscribeReplyItem) Reset() {
 	*x = NativeSubscribeReplyItem{}
-	mi := &file_blockchain_proto_msgTypes[11]
+	mi := &file_blockchain_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1237,7 +1310,7 @@ func (x *NativeSubscribeReplyItem) String() string {
 func (*NativeSubscribeReplyItem) ProtoMessage() {}
 
 func (x *NativeSubscribeReplyItem) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[11]
+	mi := &file_blockchain_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1250,7 +1323,7 @@ func (x *NativeSubscribeReplyItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NativeSubscribeReplyItem.ProtoReflect.Descriptor instead.
 func (*NativeSubscribeReplyItem) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{11}
+	return file_blockchain_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *NativeSubscribeReplyItem) GetPayload() []byte {
@@ -1319,7 +1392,7 @@ type GrpcSubResponseData struct {
 
 func (x *GrpcSubResponseData) Reset() {
 	*x = GrpcSubResponseData{}
-	mi := &file_blockchain_proto_msgTypes[12]
+	mi := &file_blockchain_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1331,7 +1404,7 @@ func (x *GrpcSubResponseData) String() string {
 func (*GrpcSubResponseData) ProtoMessage() {}
 
 func (x *GrpcSubResponseData) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[12]
+	mi := &file_blockchain_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1344,7 +1417,7 @@ func (x *GrpcSubResponseData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GrpcSubResponseData.ProtoReflect.Descriptor instead.
 func (*GrpcSubResponseData) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{12}
+	return file_blockchain_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GrpcSubResponseData) GetMetadata() []*KeyValue {
@@ -1399,7 +1472,7 @@ type ChainHead struct {
 
 func (x *ChainHead) Reset() {
 	*x = ChainHead{}
-	mi := &file_blockchain_proto_msgTypes[13]
+	mi := &file_blockchain_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1411,7 +1484,7 @@ func (x *ChainHead) String() string {
 func (*ChainHead) ProtoMessage() {}
 
 func (x *ChainHead) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[13]
+	mi := &file_blockchain_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1424,7 +1497,7 @@ func (x *ChainHead) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChainHead.ProtoReflect.Descriptor instead.
 func (*ChainHead) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{13}
+	return file_blockchain_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ChainHead) GetChain() ChainRef {
@@ -1532,7 +1605,7 @@ type LowerBound struct {
 
 func (x *LowerBound) Reset() {
 	*x = LowerBound{}
-	mi := &file_blockchain_proto_msgTypes[14]
+	mi := &file_blockchain_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1544,7 +1617,7 @@ func (x *LowerBound) String() string {
 func (*LowerBound) ProtoMessage() {}
 
 func (x *LowerBound) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[14]
+	mi := &file_blockchain_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1557,7 +1630,7 @@ func (x *LowerBound) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LowerBound.ProtoReflect.Descriptor instead.
 func (*LowerBound) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{14}
+	return file_blockchain_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *LowerBound) GetLowerBoundTimestamp() uint64 {
@@ -1592,7 +1665,7 @@ type SubscribeNodeStatusRequest struct {
 
 func (x *SubscribeNodeStatusRequest) Reset() {
 	*x = SubscribeNodeStatusRequest{}
-	mi := &file_blockchain_proto_msgTypes[15]
+	mi := &file_blockchain_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1604,7 +1677,7 @@ func (x *SubscribeNodeStatusRequest) String() string {
 func (*SubscribeNodeStatusRequest) ProtoMessage() {}
 
 func (x *SubscribeNodeStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[15]
+	mi := &file_blockchain_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1617,7 +1690,7 @@ func (x *SubscribeNodeStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscribeNodeStatusRequest.ProtoReflect.Descriptor instead.
 func (*SubscribeNodeStatusRequest) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{15}
+	return file_blockchain_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *SubscribeNodeStatusRequest) GetTimespan() uint64 {
@@ -1645,7 +1718,7 @@ type NodeStatusResponse struct {
 
 func (x *NodeStatusResponse) Reset() {
 	*x = NodeStatusResponse{}
-	mi := &file_blockchain_proto_msgTypes[16]
+	mi := &file_blockchain_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1657,7 +1730,7 @@ func (x *NodeStatusResponse) String() string {
 func (*NodeStatusResponse) ProtoMessage() {}
 
 func (x *NodeStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[16]
+	mi := &file_blockchain_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1670,7 +1743,7 @@ func (x *NodeStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeStatusResponse.ProtoReflect.Descriptor instead.
 func (*NodeStatusResponse) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{16}
+	return file_blockchain_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *NodeStatusResponse) GetNodeId() string {
@@ -1708,7 +1781,7 @@ type NodeDescription struct {
 
 func (x *NodeDescription) Reset() {
 	*x = NodeDescription{}
-	mi := &file_blockchain_proto_msgTypes[17]
+	mi := &file_blockchain_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1720,7 +1793,7 @@ func (x *NodeDescription) String() string {
 func (*NodeDescription) ProtoMessage() {}
 
 func (x *NodeDescription) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[17]
+	mi := &file_blockchain_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1733,7 +1806,7 @@ func (x *NodeDescription) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeDescription.ProtoReflect.Descriptor instead.
 func (*NodeDescription) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{17}
+	return file_blockchain_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *NodeDescription) GetChain() ChainRef {
@@ -1787,7 +1860,7 @@ type NodeLabels struct {
 
 func (x *NodeLabels) Reset() {
 	*x = NodeLabels{}
-	mi := &file_blockchain_proto_msgTypes[18]
+	mi := &file_blockchain_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1799,7 +1872,7 @@ func (x *NodeLabels) String() string {
 func (*NodeLabels) ProtoMessage() {}
 
 func (x *NodeLabels) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[18]
+	mi := &file_blockchain_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1812,7 +1885,7 @@ func (x *NodeLabels) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeLabels.ProtoReflect.Descriptor instead.
 func (*NodeLabels) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{18}
+	return file_blockchain_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *NodeLabels) GetLabels() []*Label {
@@ -1832,7 +1905,7 @@ type NodeStatus struct {
 
 func (x *NodeStatus) Reset() {
 	*x = NodeStatus{}
-	mi := &file_blockchain_proto_msgTypes[19]
+	mi := &file_blockchain_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1844,7 +1917,7 @@ func (x *NodeStatus) String() string {
 func (*NodeStatus) ProtoMessage() {}
 
 func (x *NodeStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[19]
+	mi := &file_blockchain_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1857,7 +1930,7 @@ func (x *NodeStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeStatus.ProtoReflect.Descriptor instead.
 func (*NodeStatus) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{19}
+	return file_blockchain_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *NodeStatus) GetCurrentHeight() int64 {
@@ -1882,7 +1955,7 @@ type DescribeRequest struct {
 
 func (x *DescribeRequest) Reset() {
 	*x = DescribeRequest{}
-	mi := &file_blockchain_proto_msgTypes[20]
+	mi := &file_blockchain_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1894,7 +1967,7 @@ func (x *DescribeRequest) String() string {
 func (*DescribeRequest) ProtoMessage() {}
 
 func (x *DescribeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[20]
+	mi := &file_blockchain_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1907,7 +1980,7 @@ func (x *DescribeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DescribeRequest.ProtoReflect.Descriptor instead.
 func (*DescribeRequest) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{20}
+	return file_blockchain_proto_rawDescGZIP(), []int{21}
 }
 
 type DescribeResponse struct {
@@ -1920,7 +1993,7 @@ type DescribeResponse struct {
 
 func (x *DescribeResponse) Reset() {
 	*x = DescribeResponse{}
-	mi := &file_blockchain_proto_msgTypes[21]
+	mi := &file_blockchain_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1932,7 +2005,7 @@ func (x *DescribeResponse) String() string {
 func (*DescribeResponse) ProtoMessage() {}
 
 func (x *DescribeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[21]
+	mi := &file_blockchain_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1945,7 +2018,7 @@ func (x *DescribeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DescribeResponse.ProtoReflect.Descriptor instead.
 func (*DescribeResponse) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{21}
+	return file_blockchain_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *DescribeResponse) GetChains() []*DescribeChain {
@@ -1984,7 +2057,7 @@ type DescribeChain struct {
 
 func (x *DescribeChain) Reset() {
 	*x = DescribeChain{}
-	mi := &file_blockchain_proto_msgTypes[22]
+	mi := &file_blockchain_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1996,7 +2069,7 @@ func (x *DescribeChain) String() string {
 func (*DescribeChain) ProtoMessage() {}
 
 func (x *DescribeChain) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[22]
+	mi := &file_blockchain_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2009,7 +2082,7 @@ func (x *DescribeChain) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DescribeChain.ProtoReflect.Descriptor instead.
 func (*DescribeChain) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{22}
+	return file_blockchain_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *DescribeChain) GetChain() ChainRef {
@@ -2091,7 +2164,7 @@ type BuildInfo struct {
 
 func (x *BuildInfo) Reset() {
 	*x = BuildInfo{}
-	mi := &file_blockchain_proto_msgTypes[23]
+	mi := &file_blockchain_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2103,7 +2176,7 @@ func (x *BuildInfo) String() string {
 func (*BuildInfo) ProtoMessage() {}
 
 func (x *BuildInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[23]
+	mi := &file_blockchain_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2116,7 +2189,7 @@ func (x *BuildInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildInfo.ProtoReflect.Descriptor instead.
 func (*BuildInfo) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{23}
+	return file_blockchain_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *BuildInfo) GetVersion() string {
@@ -2135,7 +2208,7 @@ type StatusRequest struct {
 
 func (x *StatusRequest) Reset() {
 	*x = StatusRequest{}
-	mi := &file_blockchain_proto_msgTypes[24]
+	mi := &file_blockchain_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2147,7 +2220,7 @@ func (x *StatusRequest) String() string {
 func (*StatusRequest) ProtoMessage() {}
 
 func (x *StatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[24]
+	mi := &file_blockchain_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2160,7 +2233,7 @@ func (x *StatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatusRequest.ProtoReflect.Descriptor instead.
 func (*StatusRequest) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{24}
+	return file_blockchain_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *StatusRequest) GetChains() []ChainRef {
@@ -2181,7 +2254,7 @@ type ChainStatus struct {
 
 func (x *ChainStatus) Reset() {
 	*x = ChainStatus{}
-	mi := &file_blockchain_proto_msgTypes[25]
+	mi := &file_blockchain_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2193,7 +2266,7 @@ func (x *ChainStatus) String() string {
 func (*ChainStatus) ProtoMessage() {}
 
 func (x *ChainStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[25]
+	mi := &file_blockchain_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2206,7 +2279,7 @@ func (x *ChainStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChainStatus.ProtoReflect.Descriptor instead.
 func (*ChainStatus) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{25}
+	return file_blockchain_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ChainStatus) GetChain() ChainRef {
@@ -2240,7 +2313,7 @@ type NodeDetails struct {
 
 func (x *NodeDetails) Reset() {
 	*x = NodeDetails{}
-	mi := &file_blockchain_proto_msgTypes[26]
+	mi := &file_blockchain_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2252,7 +2325,7 @@ func (x *NodeDetails) String() string {
 func (*NodeDetails) ProtoMessage() {}
 
 func (x *NodeDetails) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[26]
+	mi := &file_blockchain_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2265,7 +2338,7 @@ func (x *NodeDetails) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeDetails.ProtoReflect.Descriptor instead.
 func (*NodeDetails) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{26}
+	return file_blockchain_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *NodeDetails) GetQuorum() uint32 {
@@ -2292,7 +2365,7 @@ type Label struct {
 
 func (x *Label) Reset() {
 	*x = Label{}
-	mi := &file_blockchain_proto_msgTypes[27]
+	mi := &file_blockchain_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2304,7 +2377,7 @@ func (x *Label) String() string {
 func (*Label) ProtoMessage() {}
 
 func (x *Label) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[27]
+	mi := &file_blockchain_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2317,7 +2390,7 @@ func (x *Label) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Label.ProtoReflect.Descriptor instead.
 func (*Label) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{27}
+	return file_blockchain_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *Label) GetName() string {
@@ -2357,7 +2430,7 @@ type Selector struct {
 
 func (x *Selector) Reset() {
 	*x = Selector{}
-	mi := &file_blockchain_proto_msgTypes[28]
+	mi := &file_blockchain_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2369,7 +2442,7 @@ func (x *Selector) String() string {
 func (*Selector) ProtoMessage() {}
 
 func (x *Selector) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[28]
+	mi := &file_blockchain_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2382,7 +2455,7 @@ func (x *Selector) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Selector.ProtoReflect.Descriptor instead.
 func (*Selector) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{28}
+	return file_blockchain_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *Selector) GetSelectorType() isSelector_SelectorType {
@@ -2583,7 +2656,7 @@ type HeightSelector struct {
 
 func (x *HeightSelector) Reset() {
 	*x = HeightSelector{}
-	mi := &file_blockchain_proto_msgTypes[29]
+	mi := &file_blockchain_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2595,7 +2668,7 @@ func (x *HeightSelector) String() string {
 func (*HeightSelector) ProtoMessage() {}
 
 func (x *HeightSelector) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[29]
+	mi := &file_blockchain_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2608,7 +2681,7 @@ func (x *HeightSelector) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HeightSelector.ProtoReflect.Descriptor instead.
 func (*HeightSelector) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{29}
+	return file_blockchain_proto_rawDescGZIP(), []int{30}
 }
 
 // Deprecated: Marked as deprecated in blockchain.proto.
@@ -2669,7 +2742,7 @@ type SlotHeightSelector struct {
 
 func (x *SlotHeightSelector) Reset() {
 	*x = SlotHeightSelector{}
-	mi := &file_blockchain_proto_msgTypes[30]
+	mi := &file_blockchain_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2681,7 +2754,7 @@ func (x *SlotHeightSelector) String() string {
 func (*SlotHeightSelector) ProtoMessage() {}
 
 func (x *SlotHeightSelector) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[30]
+	mi := &file_blockchain_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2694,7 +2767,7 @@ func (x *SlotHeightSelector) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SlotHeightSelector.ProtoReflect.Descriptor instead.
 func (*SlotHeightSelector) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{30}
+	return file_blockchain_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *SlotHeightSelector) GetSlotHeight() int64 {
@@ -2718,7 +2791,7 @@ type LowerHeightSelector struct {
 
 func (x *LowerHeightSelector) Reset() {
 	*x = LowerHeightSelector{}
-	mi := &file_blockchain_proto_msgTypes[31]
+	mi := &file_blockchain_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2730,7 +2803,7 @@ func (x *LowerHeightSelector) String() string {
 func (*LowerHeightSelector) ProtoMessage() {}
 
 func (x *LowerHeightSelector) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[31]
+	mi := &file_blockchain_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2743,7 +2816,7 @@ func (x *LowerHeightSelector) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LowerHeightSelector.ProtoReflect.Descriptor instead.
 func (*LowerHeightSelector) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{31}
+	return file_blockchain_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *LowerHeightSelector) GetHeight() int64 {
@@ -2784,7 +2857,7 @@ type LabelSelector struct {
 
 func (x *LabelSelector) Reset() {
 	*x = LabelSelector{}
-	mi := &file_blockchain_proto_msgTypes[32]
+	mi := &file_blockchain_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2796,7 +2869,7 @@ func (x *LabelSelector) String() string {
 func (*LabelSelector) ProtoMessage() {}
 
 func (x *LabelSelector) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[32]
+	mi := &file_blockchain_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2809,7 +2882,7 @@ func (x *LabelSelector) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LabelSelector.ProtoReflect.Descriptor instead.
 func (*LabelSelector) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{32}
+	return file_blockchain_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *LabelSelector) GetName() string {
@@ -2835,7 +2908,7 @@ type OrSelector struct {
 
 func (x *OrSelector) Reset() {
 	*x = OrSelector{}
-	mi := &file_blockchain_proto_msgTypes[33]
+	mi := &file_blockchain_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2847,7 +2920,7 @@ func (x *OrSelector) String() string {
 func (*OrSelector) ProtoMessage() {}
 
 func (x *OrSelector) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[33]
+	mi := &file_blockchain_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2860,7 +2933,7 @@ func (x *OrSelector) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrSelector.ProtoReflect.Descriptor instead.
 func (*OrSelector) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{33}
+	return file_blockchain_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *OrSelector) GetSelectors() []*Selector {
@@ -2879,7 +2952,7 @@ type AndSelector struct {
 
 func (x *AndSelector) Reset() {
 	*x = AndSelector{}
-	mi := &file_blockchain_proto_msgTypes[34]
+	mi := &file_blockchain_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2891,7 +2964,7 @@ func (x *AndSelector) String() string {
 func (*AndSelector) ProtoMessage() {}
 
 func (x *AndSelector) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[34]
+	mi := &file_blockchain_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2904,7 +2977,7 @@ func (x *AndSelector) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AndSelector.ProtoReflect.Descriptor instead.
 func (*AndSelector) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{34}
+	return file_blockchain_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *AndSelector) GetSelectors() []*Selector {
@@ -2923,7 +2996,7 @@ type NotSelector struct {
 
 func (x *NotSelector) Reset() {
 	*x = NotSelector{}
-	mi := &file_blockchain_proto_msgTypes[35]
+	mi := &file_blockchain_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2935,7 +3008,7 @@ func (x *NotSelector) String() string {
 func (*NotSelector) ProtoMessage() {}
 
 func (x *NotSelector) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[35]
+	mi := &file_blockchain_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2948,7 +3021,7 @@ func (x *NotSelector) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NotSelector.ProtoReflect.Descriptor instead.
 func (*NotSelector) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{35}
+	return file_blockchain_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *NotSelector) GetSelector() *Selector {
@@ -2967,7 +3040,7 @@ type MinVersionSelector struct {
 
 func (x *MinVersionSelector) Reset() {
 	*x = MinVersionSelector{}
-	mi := &file_blockchain_proto_msgTypes[36]
+	mi := &file_blockchain_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2979,7 +3052,7 @@ func (x *MinVersionSelector) String() string {
 func (*MinVersionSelector) ProtoMessage() {}
 
 func (x *MinVersionSelector) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[36]
+	mi := &file_blockchain_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2992,7 +3065,7 @@ func (x *MinVersionSelector) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MinVersionSelector.ProtoReflect.Descriptor instead.
 func (*MinVersionSelector) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{36}
+	return file_blockchain_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *MinVersionSelector) GetVersion() string {
@@ -3011,7 +3084,7 @@ type MaxVersionSelector struct {
 
 func (x *MaxVersionSelector) Reset() {
 	*x = MaxVersionSelector{}
-	mi := &file_blockchain_proto_msgTypes[37]
+	mi := &file_blockchain_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3023,7 +3096,7 @@ func (x *MaxVersionSelector) String() string {
 func (*MaxVersionSelector) ProtoMessage() {}
 
 func (x *MaxVersionSelector) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[37]
+	mi := &file_blockchain_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3036,7 +3109,7 @@ func (x *MaxVersionSelector) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MaxVersionSelector.ProtoReflect.Descriptor instead.
 func (*MaxVersionSelector) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{37}
+	return file_blockchain_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *MaxVersionSelector) GetVersion() string {
@@ -3055,7 +3128,7 @@ type ExistsSelector struct {
 
 func (x *ExistsSelector) Reset() {
 	*x = ExistsSelector{}
-	mi := &file_blockchain_proto_msgTypes[38]
+	mi := &file_blockchain_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3067,7 +3140,7 @@ func (x *ExistsSelector) String() string {
 func (*ExistsSelector) ProtoMessage() {}
 
 func (x *ExistsSelector) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[38]
+	mi := &file_blockchain_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3080,7 +3153,7 @@ func (x *ExistsSelector) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExistsSelector.ProtoReflect.Descriptor instead.
 func (*ExistsSelector) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{38}
+	return file_blockchain_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ExistsSelector) GetName() string {
@@ -3101,7 +3174,7 @@ type UpstreamSelector struct {
 
 func (x *UpstreamSelector) Reset() {
 	*x = UpstreamSelector{}
-	mi := &file_blockchain_proto_msgTypes[39]
+	mi := &file_blockchain_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3113,7 +3186,7 @@ func (x *UpstreamSelector) String() string {
 func (*UpstreamSelector) ProtoMessage() {}
 
 func (x *UpstreamSelector) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[39]
+	mi := &file_blockchain_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3126,7 +3199,7 @@ func (x *UpstreamSelector) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpstreamSelector.ProtoReflect.Descriptor instead.
 func (*UpstreamSelector) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{39}
+	return file_blockchain_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *UpstreamSelector) GetUpstreamKey() string {
@@ -3144,7 +3217,7 @@ type SubscribeChainStatusRequest struct {
 
 func (x *SubscribeChainStatusRequest) Reset() {
 	*x = SubscribeChainStatusRequest{}
-	mi := &file_blockchain_proto_msgTypes[40]
+	mi := &file_blockchain_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3156,7 +3229,7 @@ func (x *SubscribeChainStatusRequest) String() string {
 func (*SubscribeChainStatusRequest) ProtoMessage() {}
 
 func (x *SubscribeChainStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[40]
+	mi := &file_blockchain_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3169,7 +3242,7 @@ func (x *SubscribeChainStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscribeChainStatusRequest.ProtoReflect.Descriptor instead.
 func (*SubscribeChainStatusRequest) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{40}
+	return file_blockchain_proto_rawDescGZIP(), []int{41}
 }
 
 type SubscribeChainStatusResponse struct {
@@ -3183,7 +3256,7 @@ type SubscribeChainStatusResponse struct {
 
 func (x *SubscribeChainStatusResponse) Reset() {
 	*x = SubscribeChainStatusResponse{}
-	mi := &file_blockchain_proto_msgTypes[41]
+	mi := &file_blockchain_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3195,7 +3268,7 @@ func (x *SubscribeChainStatusResponse) String() string {
 func (*SubscribeChainStatusResponse) ProtoMessage() {}
 
 func (x *SubscribeChainStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[41]
+	mi := &file_blockchain_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3208,7 +3281,7 @@ func (x *SubscribeChainStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscribeChainStatusResponse.ProtoReflect.Descriptor instead.
 func (*SubscribeChainStatusResponse) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{41}
+	return file_blockchain_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *SubscribeChainStatusResponse) GetChainDescription() *ChainDescription {
@@ -3243,7 +3316,7 @@ type SubscribeUpstreamStatusRequest struct {
 
 func (x *SubscribeUpstreamStatusRequest) Reset() {
 	*x = SubscribeUpstreamStatusRequest{}
-	mi := &file_blockchain_proto_msgTypes[42]
+	mi := &file_blockchain_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3255,7 +3328,7 @@ func (x *SubscribeUpstreamStatusRequest) String() string {
 func (*SubscribeUpstreamStatusRequest) ProtoMessage() {}
 
 func (x *SubscribeUpstreamStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[42]
+	mi := &file_blockchain_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3268,7 +3341,7 @@ func (x *SubscribeUpstreamStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscribeUpstreamStatusRequest.ProtoReflect.Descriptor instead.
 func (*SubscribeUpstreamStatusRequest) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{42}
+	return file_blockchain_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *SubscribeUpstreamStatusRequest) GetMinIntervalMs() uint32 {
@@ -3295,7 +3368,7 @@ type SubscribeUpstreamStatusResponse struct {
 
 func (x *SubscribeUpstreamStatusResponse) Reset() {
 	*x = SubscribeUpstreamStatusResponse{}
-	mi := &file_blockchain_proto_msgTypes[43]
+	mi := &file_blockchain_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3307,7 +3380,7 @@ func (x *SubscribeUpstreamStatusResponse) String() string {
 func (*SubscribeUpstreamStatusResponse) ProtoMessage() {}
 
 func (x *SubscribeUpstreamStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[43]
+	mi := &file_blockchain_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3320,7 +3393,7 @@ func (x *SubscribeUpstreamStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscribeUpstreamStatusResponse.ProtoReflect.Descriptor instead.
 func (*SubscribeUpstreamStatusResponse) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{43}
+	return file_blockchain_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *SubscribeUpstreamStatusResponse) GetChainDescription() *ChainDescription {
@@ -3361,7 +3434,7 @@ type ChainDescription struct {
 
 func (x *ChainDescription) Reset() {
 	*x = ChainDescription{}
-	mi := &file_blockchain_proto_msgTypes[44]
+	mi := &file_blockchain_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3373,7 +3446,7 @@ func (x *ChainDescription) String() string {
 func (*ChainDescription) ProtoMessage() {}
 
 func (x *ChainDescription) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[44]
+	mi := &file_blockchain_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3386,7 +3459,7 @@ func (x *ChainDescription) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChainDescription.ProtoReflect.Descriptor instead.
 func (*ChainDescription) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{44}
+	return file_blockchain_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ChainDescription) GetChain() ChainRef {
@@ -3417,7 +3490,7 @@ type HeadEvent struct {
 
 func (x *HeadEvent) Reset() {
 	*x = HeadEvent{}
-	mi := &file_blockchain_proto_msgTypes[45]
+	mi := &file_blockchain_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3429,7 +3502,7 @@ func (x *HeadEvent) String() string {
 func (*HeadEvent) ProtoMessage() {}
 
 func (x *HeadEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[45]
+	mi := &file_blockchain_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3442,7 +3515,7 @@ func (x *HeadEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HeadEvent.ProtoReflect.Descriptor instead.
 func (*HeadEvent) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{45}
+	return file_blockchain_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *HeadEvent) GetHeight() uint64 {
@@ -3506,7 +3579,7 @@ type ChainEvent struct {
 
 func (x *ChainEvent) Reset() {
 	*x = ChainEvent{}
-	mi := &file_blockchain_proto_msgTypes[46]
+	mi := &file_blockchain_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3518,7 +3591,7 @@ func (x *ChainEvent) String() string {
 func (*ChainEvent) ProtoMessage() {}
 
 func (x *ChainEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[46]
+	mi := &file_blockchain_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3531,7 +3604,7 @@ func (x *ChainEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChainEvent.ProtoReflect.Descriptor instead.
 func (*ChainEvent) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{46}
+	return file_blockchain_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ChainEvent) GetChainEvent() isChainEvent_ChainEvent {
@@ -3674,7 +3747,7 @@ type SupportedMethodsEvent struct {
 
 func (x *SupportedMethodsEvent) Reset() {
 	*x = SupportedMethodsEvent{}
-	mi := &file_blockchain_proto_msgTypes[47]
+	mi := &file_blockchain_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3686,7 +3759,7 @@ func (x *SupportedMethodsEvent) String() string {
 func (*SupportedMethodsEvent) ProtoMessage() {}
 
 func (x *SupportedMethodsEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[47]
+	mi := &file_blockchain_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3699,7 +3772,7 @@ func (x *SupportedMethodsEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupportedMethodsEvent.ProtoReflect.Descriptor instead.
 func (*SupportedMethodsEvent) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{47}
+	return file_blockchain_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *SupportedMethodsEvent) GetMethods() []string {
@@ -3718,7 +3791,7 @@ type SupportedSubscriptionsEvent struct {
 
 func (x *SupportedSubscriptionsEvent) Reset() {
 	*x = SupportedSubscriptionsEvent{}
-	mi := &file_blockchain_proto_msgTypes[48]
+	mi := &file_blockchain_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3730,7 +3803,7 @@ func (x *SupportedSubscriptionsEvent) String() string {
 func (*SupportedSubscriptionsEvent) ProtoMessage() {}
 
 func (x *SupportedSubscriptionsEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[48]
+	mi := &file_blockchain_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3743,7 +3816,7 @@ func (x *SupportedSubscriptionsEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupportedSubscriptionsEvent.ProtoReflect.Descriptor instead.
 func (*SupportedSubscriptionsEvent) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{48}
+	return file_blockchain_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *SupportedSubscriptionsEvent) GetSubs() []string {
@@ -3762,7 +3835,7 @@ type CapabilitiesEvent struct {
 
 func (x *CapabilitiesEvent) Reset() {
 	*x = CapabilitiesEvent{}
-	mi := &file_blockchain_proto_msgTypes[49]
+	mi := &file_blockchain_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3774,7 +3847,7 @@ func (x *CapabilitiesEvent) String() string {
 func (*CapabilitiesEvent) ProtoMessage() {}
 
 func (x *CapabilitiesEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[49]
+	mi := &file_blockchain_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3787,7 +3860,7 @@ func (x *CapabilitiesEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CapabilitiesEvent.ProtoReflect.Descriptor instead.
 func (*CapabilitiesEvent) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{49}
+	return file_blockchain_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *CapabilitiesEvent) GetCapabilities() []Capabilities {
@@ -3806,7 +3879,7 @@ type LowerBoundEvent struct {
 
 func (x *LowerBoundEvent) Reset() {
 	*x = LowerBoundEvent{}
-	mi := &file_blockchain_proto_msgTypes[50]
+	mi := &file_blockchain_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3818,7 +3891,7 @@ func (x *LowerBoundEvent) String() string {
 func (*LowerBoundEvent) ProtoMessage() {}
 
 func (x *LowerBoundEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[50]
+	mi := &file_blockchain_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3831,7 +3904,7 @@ func (x *LowerBoundEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LowerBoundEvent.ProtoReflect.Descriptor instead.
 func (*LowerBoundEvent) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{50}
+	return file_blockchain_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *LowerBoundEvent) GetLowerBounds() []*LowerBound {
@@ -3850,7 +3923,7 @@ type FinalizationDataEvent struct {
 
 func (x *FinalizationDataEvent) Reset() {
 	*x = FinalizationDataEvent{}
-	mi := &file_blockchain_proto_msgTypes[51]
+	mi := &file_blockchain_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3862,7 +3935,7 @@ func (x *FinalizationDataEvent) String() string {
 func (*FinalizationDataEvent) ProtoMessage() {}
 
 func (x *FinalizationDataEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[51]
+	mi := &file_blockchain_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3875,7 +3948,7 @@ func (x *FinalizationDataEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinalizationDataEvent.ProtoReflect.Descriptor instead.
 func (*FinalizationDataEvent) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{51}
+	return file_blockchain_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *FinalizationDataEvent) GetFinalizationData() []*FinalizationData {
@@ -3894,7 +3967,7 @@ type NodeDetailsEvent struct {
 
 func (x *NodeDetailsEvent) Reset() {
 	*x = NodeDetailsEvent{}
-	mi := &file_blockchain_proto_msgTypes[52]
+	mi := &file_blockchain_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3906,7 +3979,7 @@ func (x *NodeDetailsEvent) String() string {
 func (*NodeDetailsEvent) ProtoMessage() {}
 
 func (x *NodeDetailsEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_blockchain_proto_msgTypes[52]
+	mi := &file_blockchain_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3919,7 +3992,7 @@ func (x *NodeDetailsEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeDetailsEvent.ProtoReflect.Descriptor instead.
 func (*NodeDetailsEvent) Descriptor() ([]byte, []int) {
-	return file_blockchain_proto_rawDescGZIP(), []int{52}
+	return file_blockchain_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *NodeDetailsEvent) GetNodes() []*NodeDetails {
@@ -3943,12 +4016,13 @@ const file_blockchain_proto_rawDesc = "" +
 	"\n" +
 	"chunk_size\x18\x06 \x01(\rR\tchunkSize\x12\x16\n" +
 	"\x06sorted\x18\a \x01(\bR\x06sorted\x12C\n" +
-	"\x10config_overrides\x18\b \x01(\v2\x18.emerald.ConfigOverridesR\x0fconfigOverrides\"\xfb\x01\n" +
+	"\x10config_overrides\x18\b \x01(\v2\x18.emerald.ConfigOverridesR\x0fconfigOverrides\"\xb3\x02\n" +
 	"\x0fConfigOverrides\x12I\n" +
 	"\x12balancing_strategy\x18\x01 \x01(\x0e2\x1a.emerald.BalancingStrategyR\x11balancingStrategy\x12,\n" +
 	"\x0flabel_balancing\x18\x02 \x01(\bH\x00R\x0elabelBalancing\x88\x01\x01\x126\n" +
 	"\bdispatch\x18\x03 \x01(\v2\x1a.emerald.DispatchOverridesR\bdispatch\x12\x19\n" +
-	"\x05cache\x18\x04 \x01(\bH\x01R\x05cache\x88\x01\x01B\x12\n" +
+	"\x05cache\x18\x04 \x01(\bH\x01R\x05cache\x88\x01\x01\x126\n" +
+	"\bfailsafe\x18\x05 \x01(\v2\x1a.emerald.FailsafeOverridesR\bfailsafeB\x12\n" +
 	"\x10_label_balancingB\b\n" +
 	"\x06_cache\"\xad\x01\n" +
 	"\x11DispatchOverrides\x12!\n" +
@@ -3958,7 +4032,14 @@ const file_blockchain_proto_rawDesc = "" +
 	"\n" +
 	"_broadcastB\x10\n" +
 	"\x0e_maximum_valueB\v\n" +
-	"\t_not_null\"\xa6\x02\n" +
+	"\t_not_null\"\x9c\x01\n" +
+	"\x11FailsafeOverrides\x12\x19\n" +
+	"\x05retry\x18\x01 \x01(\bH\x00R\x05retry\x88\x01\x01\x12\x19\n" +
+	"\x05hedge\x18\x02 \x01(\bH\x01R\x05hedge\x88\x01\x01\x12*\n" +
+	"\x0eupstream_retry\x18\x03 \x01(\bH\x02R\rupstreamRetry\x88\x01\x01B\b\n" +
+	"\x06_retryB\b\n" +
+	"\x06_hedgeB\x11\n" +
+	"\x0f_upstream_retry\"\xa6\x02\n" +
 	"\x0eNativeCallItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\rR\x02id\x12\x16\n" +
 	"\x06method\x18\x03 \x01(\tR\x06method\x12\x14\n" +
@@ -4263,7 +4344,7 @@ func file_blockchain_proto_rawDescGZIP() []byte {
 }
 
 var file_blockchain_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_blockchain_proto_msgTypes = make([]protoimpl.MessageInfo, 53)
+var file_blockchain_proto_msgTypes = make([]protoimpl.MessageInfo, 54)
 var file_blockchain_proto_goTypes = []any{
 	(BalancingStrategy)(0),                  // 0: emerald.BalancingStrategy
 	(LowerBoundType)(0),                     // 1: emerald.LowerBoundType
@@ -4272,163 +4353,165 @@ var file_blockchain_proto_goTypes = []any{
 	(*NativeCallRequest)(nil),               // 4: emerald.NativeCallRequest
 	(*ConfigOverrides)(nil),                 // 5: emerald.ConfigOverrides
 	(*DispatchOverrides)(nil),               // 6: emerald.DispatchOverrides
-	(*NativeCallItem)(nil),                  // 7: emerald.NativeCallItem
-	(*RestData)(nil),                        // 8: emerald.RestData
-	(*GrpcData)(nil),                        // 9: emerald.GrpcData
-	(*KeyValue)(nil),                        // 10: emerald.KeyValue
-	(*NativeCallReplySignature)(nil),        // 11: emerald.NativeCallReplySignature
-	(*NativeCallReplyItem)(nil),             // 12: emerald.NativeCallReplyItem
-	(*NativeSubscribeRequest)(nil),          // 13: emerald.NativeSubscribeRequest
-	(*GrpcSubRequestData)(nil),              // 14: emerald.GrpcSubRequestData
-	(*NativeSubscribeReplyItem)(nil),        // 15: emerald.NativeSubscribeReplyItem
-	(*GrpcSubResponseData)(nil),             // 16: emerald.GrpcSubResponseData
-	(*ChainHead)(nil),                       // 17: emerald.ChainHead
-	(*LowerBound)(nil),                      // 18: emerald.LowerBound
-	(*SubscribeNodeStatusRequest)(nil),      // 19: emerald.SubscribeNodeStatusRequest
-	(*NodeStatusResponse)(nil),              // 20: emerald.NodeStatusResponse
-	(*NodeDescription)(nil),                 // 21: emerald.NodeDescription
-	(*NodeLabels)(nil),                      // 22: emerald.NodeLabels
-	(*NodeStatus)(nil),                      // 23: emerald.NodeStatus
-	(*DescribeRequest)(nil),                 // 24: emerald.DescribeRequest
-	(*DescribeResponse)(nil),                // 25: emerald.DescribeResponse
-	(*DescribeChain)(nil),                   // 26: emerald.DescribeChain
-	(*BuildInfo)(nil),                       // 27: emerald.BuildInfo
-	(*StatusRequest)(nil),                   // 28: emerald.StatusRequest
-	(*ChainStatus)(nil),                     // 29: emerald.ChainStatus
-	(*NodeDetails)(nil),                     // 30: emerald.NodeDetails
-	(*Label)(nil),                           // 31: emerald.Label
-	(*Selector)(nil),                        // 32: emerald.Selector
-	(*HeightSelector)(nil),                  // 33: emerald.HeightSelector
-	(*SlotHeightSelector)(nil),              // 34: emerald.SlotHeightSelector
-	(*LowerHeightSelector)(nil),             // 35: emerald.LowerHeightSelector
-	(*LabelSelector)(nil),                   // 36: emerald.LabelSelector
-	(*OrSelector)(nil),                      // 37: emerald.OrSelector
-	(*AndSelector)(nil),                     // 38: emerald.AndSelector
-	(*NotSelector)(nil),                     // 39: emerald.NotSelector
-	(*MinVersionSelector)(nil),              // 40: emerald.MinVersionSelector
-	(*MaxVersionSelector)(nil),              // 41: emerald.MaxVersionSelector
-	(*ExistsSelector)(nil),                  // 42: emerald.ExistsSelector
-	(*UpstreamSelector)(nil),                // 43: emerald.UpstreamSelector
-	(*SubscribeChainStatusRequest)(nil),     // 44: emerald.SubscribeChainStatusRequest
-	(*SubscribeChainStatusResponse)(nil),    // 45: emerald.SubscribeChainStatusResponse
-	(*SubscribeUpstreamStatusRequest)(nil),  // 46: emerald.SubscribeUpstreamStatusRequest
-	(*SubscribeUpstreamStatusResponse)(nil), // 47: emerald.SubscribeUpstreamStatusResponse
-	(*ChainDescription)(nil),                // 48: emerald.ChainDescription
-	(*HeadEvent)(nil),                       // 49: emerald.HeadEvent
-	(*ChainEvent)(nil),                      // 50: emerald.ChainEvent
-	(*SupportedMethodsEvent)(nil),           // 51: emerald.SupportedMethodsEvent
-	(*SupportedSubscriptionsEvent)(nil),     // 52: emerald.SupportedSubscriptionsEvent
-	(*CapabilitiesEvent)(nil),               // 53: emerald.CapabilitiesEvent
-	(*LowerBoundEvent)(nil),                 // 54: emerald.LowerBoundEvent
-	(*FinalizationDataEvent)(nil),           // 55: emerald.FinalizationDataEvent
-	(*NodeDetailsEvent)(nil),                // 56: emerald.NodeDetailsEvent
-	(ChainRef)(0),                           // 57: emerald.ChainRef
-	(AvailabilityEnum)(0),                   // 58: emerald.AvailabilityEnum
-	(*FinalizationData)(nil),                // 59: emerald.FinalizationData
-	(*Chain)(nil),                           // 60: emerald.Chain
+	(*FailsafeOverrides)(nil),               // 7: emerald.FailsafeOverrides
+	(*NativeCallItem)(nil),                  // 8: emerald.NativeCallItem
+	(*RestData)(nil),                        // 9: emerald.RestData
+	(*GrpcData)(nil),                        // 10: emerald.GrpcData
+	(*KeyValue)(nil),                        // 11: emerald.KeyValue
+	(*NativeCallReplySignature)(nil),        // 12: emerald.NativeCallReplySignature
+	(*NativeCallReplyItem)(nil),             // 13: emerald.NativeCallReplyItem
+	(*NativeSubscribeRequest)(nil),          // 14: emerald.NativeSubscribeRequest
+	(*GrpcSubRequestData)(nil),              // 15: emerald.GrpcSubRequestData
+	(*NativeSubscribeReplyItem)(nil),        // 16: emerald.NativeSubscribeReplyItem
+	(*GrpcSubResponseData)(nil),             // 17: emerald.GrpcSubResponseData
+	(*ChainHead)(nil),                       // 18: emerald.ChainHead
+	(*LowerBound)(nil),                      // 19: emerald.LowerBound
+	(*SubscribeNodeStatusRequest)(nil),      // 20: emerald.SubscribeNodeStatusRequest
+	(*NodeStatusResponse)(nil),              // 21: emerald.NodeStatusResponse
+	(*NodeDescription)(nil),                 // 22: emerald.NodeDescription
+	(*NodeLabels)(nil),                      // 23: emerald.NodeLabels
+	(*NodeStatus)(nil),                      // 24: emerald.NodeStatus
+	(*DescribeRequest)(nil),                 // 25: emerald.DescribeRequest
+	(*DescribeResponse)(nil),                // 26: emerald.DescribeResponse
+	(*DescribeChain)(nil),                   // 27: emerald.DescribeChain
+	(*BuildInfo)(nil),                       // 28: emerald.BuildInfo
+	(*StatusRequest)(nil),                   // 29: emerald.StatusRequest
+	(*ChainStatus)(nil),                     // 30: emerald.ChainStatus
+	(*NodeDetails)(nil),                     // 31: emerald.NodeDetails
+	(*Label)(nil),                           // 32: emerald.Label
+	(*Selector)(nil),                        // 33: emerald.Selector
+	(*HeightSelector)(nil),                  // 34: emerald.HeightSelector
+	(*SlotHeightSelector)(nil),              // 35: emerald.SlotHeightSelector
+	(*LowerHeightSelector)(nil),             // 36: emerald.LowerHeightSelector
+	(*LabelSelector)(nil),                   // 37: emerald.LabelSelector
+	(*OrSelector)(nil),                      // 38: emerald.OrSelector
+	(*AndSelector)(nil),                     // 39: emerald.AndSelector
+	(*NotSelector)(nil),                     // 40: emerald.NotSelector
+	(*MinVersionSelector)(nil),              // 41: emerald.MinVersionSelector
+	(*MaxVersionSelector)(nil),              // 42: emerald.MaxVersionSelector
+	(*ExistsSelector)(nil),                  // 43: emerald.ExistsSelector
+	(*UpstreamSelector)(nil),                // 44: emerald.UpstreamSelector
+	(*SubscribeChainStatusRequest)(nil),     // 45: emerald.SubscribeChainStatusRequest
+	(*SubscribeChainStatusResponse)(nil),    // 46: emerald.SubscribeChainStatusResponse
+	(*SubscribeUpstreamStatusRequest)(nil),  // 47: emerald.SubscribeUpstreamStatusRequest
+	(*SubscribeUpstreamStatusResponse)(nil), // 48: emerald.SubscribeUpstreamStatusResponse
+	(*ChainDescription)(nil),                // 49: emerald.ChainDescription
+	(*HeadEvent)(nil),                       // 50: emerald.HeadEvent
+	(*ChainEvent)(nil),                      // 51: emerald.ChainEvent
+	(*SupportedMethodsEvent)(nil),           // 52: emerald.SupportedMethodsEvent
+	(*SupportedSubscriptionsEvent)(nil),     // 53: emerald.SupportedSubscriptionsEvent
+	(*CapabilitiesEvent)(nil),               // 54: emerald.CapabilitiesEvent
+	(*LowerBoundEvent)(nil),                 // 55: emerald.LowerBoundEvent
+	(*FinalizationDataEvent)(nil),           // 56: emerald.FinalizationDataEvent
+	(*NodeDetailsEvent)(nil),                // 57: emerald.NodeDetailsEvent
+	(ChainRef)(0),                           // 58: emerald.ChainRef
+	(AvailabilityEnum)(0),                   // 59: emerald.AvailabilityEnum
+	(*FinalizationData)(nil),                // 60: emerald.FinalizationData
+	(*Chain)(nil),                           // 61: emerald.Chain
 }
 var file_blockchain_proto_depIdxs = []int32{
-	57, // 0: emerald.NativeCallRequest.chain:type_name -> emerald.ChainRef
-	7,  // 1: emerald.NativeCallRequest.items:type_name -> emerald.NativeCallItem
-	32, // 2: emerald.NativeCallRequest.selector:type_name -> emerald.Selector
-	58, // 3: emerald.NativeCallRequest.min_availability:type_name -> emerald.AvailabilityEnum
+	58, // 0: emerald.NativeCallRequest.chain:type_name -> emerald.ChainRef
+	8,  // 1: emerald.NativeCallRequest.items:type_name -> emerald.NativeCallItem
+	33, // 2: emerald.NativeCallRequest.selector:type_name -> emerald.Selector
+	59, // 3: emerald.NativeCallRequest.min_availability:type_name -> emerald.AvailabilityEnum
 	5,  // 4: emerald.NativeCallRequest.config_overrides:type_name -> emerald.ConfigOverrides
 	0,  // 5: emerald.ConfigOverrides.balancing_strategy:type_name -> emerald.BalancingStrategy
 	6,  // 6: emerald.ConfigOverrides.dispatch:type_name -> emerald.DispatchOverrides
-	32, // 7: emerald.NativeCallItem.selectors:type_name -> emerald.Selector
-	8,  // 8: emerald.NativeCallItem.rest_data:type_name -> emerald.RestData
-	9,  // 9: emerald.NativeCallItem.grpc_data:type_name -> emerald.GrpcData
-	10, // 10: emerald.RestData.headers:type_name -> emerald.KeyValue
-	10, // 11: emerald.RestData.query_params:type_name -> emerald.KeyValue
-	10, // 12: emerald.GrpcData.metadata:type_name -> emerald.KeyValue
-	11, // 13: emerald.NativeCallReplyItem.signature:type_name -> emerald.NativeCallReplySignature
-	59, // 14: emerald.NativeCallReplyItem.finalization:type_name -> emerald.FinalizationData
-	10, // 15: emerald.NativeCallReplyItem.response_headers:type_name -> emerald.KeyValue
-	10, // 16: emerald.NativeCallReplyItem.response_trailers:type_name -> emerald.KeyValue
-	57, // 17: emerald.NativeSubscribeRequest.chain:type_name -> emerald.ChainRef
-	32, // 18: emerald.NativeSubscribeRequest.selector:type_name -> emerald.Selector
-	14, // 19: emerald.NativeSubscribeRequest.grpc_data:type_name -> emerald.GrpcSubRequestData
-	10, // 20: emerald.GrpcSubRequestData.metadata:type_name -> emerald.KeyValue
-	11, // 21: emerald.NativeSubscribeReplyItem.signature:type_name -> emerald.NativeCallReplySignature
-	16, // 22: emerald.NativeSubscribeReplyItem.grpc_data:type_name -> emerald.GrpcSubResponseData
-	10, // 23: emerald.GrpcSubResponseData.metadata:type_name -> emerald.KeyValue
-	10, // 24: emerald.GrpcSubResponseData.trailers:type_name -> emerald.KeyValue
-	57, // 25: emerald.ChainHead.chain:type_name -> emerald.ChainRef
-	18, // 26: emerald.ChainHead.lower_bounds:type_name -> emerald.LowerBound
-	59, // 27: emerald.ChainHead.finalization_data:type_name -> emerald.FinalizationData
-	1,  // 28: emerald.LowerBound.lower_bound_type:type_name -> emerald.LowerBoundType
-	21, // 29: emerald.NodeStatusResponse.description:type_name -> emerald.NodeDescription
-	23, // 30: emerald.NodeStatusResponse.status:type_name -> emerald.NodeStatus
-	57, // 31: emerald.NodeDescription.chain:type_name -> emerald.ChainRef
-	22, // 32: emerald.NodeDescription.nodeLabels:type_name -> emerald.NodeLabels
-	27, // 33: emerald.NodeDescription.node_build_info:type_name -> emerald.BuildInfo
-	31, // 34: emerald.NodeLabels.labels:type_name -> emerald.Label
-	58, // 35: emerald.NodeStatus.availability:type_name -> emerald.AvailabilityEnum
-	26, // 36: emerald.DescribeResponse.chains:type_name -> emerald.DescribeChain
-	27, // 37: emerald.DescribeResponse.build_info:type_name -> emerald.BuildInfo
-	57, // 38: emerald.DescribeChain.chain:type_name -> emerald.ChainRef
-	29, // 39: emerald.DescribeChain.status:type_name -> emerald.ChainStatus
-	30, // 40: emerald.DescribeChain.nodes:type_name -> emerald.NodeDetails
-	2,  // 41: emerald.DescribeChain.capabilities:type_name -> emerald.Capabilities
-	57, // 42: emerald.StatusRequest.chains:type_name -> emerald.ChainRef
-	57, // 43: emerald.ChainStatus.chain:type_name -> emerald.ChainRef
-	58, // 44: emerald.ChainStatus.availability:type_name -> emerald.AvailabilityEnum
-	31, // 45: emerald.NodeDetails.labels:type_name -> emerald.Label
-	36, // 46: emerald.Selector.labelSelector:type_name -> emerald.LabelSelector
-	37, // 47: emerald.Selector.orSelector:type_name -> emerald.OrSelector
-	38, // 48: emerald.Selector.andSelector:type_name -> emerald.AndSelector
-	39, // 49: emerald.Selector.notSelector:type_name -> emerald.NotSelector
-	42, // 50: emerald.Selector.existsSelector:type_name -> emerald.ExistsSelector
-	33, // 51: emerald.Selector.height_selector:type_name -> emerald.HeightSelector
-	34, // 52: emerald.Selector.slot_height_selector:type_name -> emerald.SlotHeightSelector
-	35, // 53: emerald.Selector.lower_height_selector:type_name -> emerald.LowerHeightSelector
-	40, // 54: emerald.Selector.minVersionSelector:type_name -> emerald.MinVersionSelector
-	41, // 55: emerald.Selector.maxVersionSelector:type_name -> emerald.MaxVersionSelector
-	43, // 56: emerald.Selector.upstream_selector:type_name -> emerald.UpstreamSelector
-	3,  // 57: emerald.HeightSelector.tag:type_name -> emerald.BlockTag
-	1,  // 58: emerald.LowerHeightSelector.lower_bound_type:type_name -> emerald.LowerBoundType
-	32, // 59: emerald.OrSelector.selectors:type_name -> emerald.Selector
-	32, // 60: emerald.AndSelector.selectors:type_name -> emerald.Selector
-	32, // 61: emerald.NotSelector.selector:type_name -> emerald.Selector
-	48, // 62: emerald.SubscribeChainStatusResponse.chain_description:type_name -> emerald.ChainDescription
-	27, // 63: emerald.SubscribeChainStatusResponse.build_info:type_name -> emerald.BuildInfo
-	48, // 64: emerald.SubscribeUpstreamStatusResponse.chain_description:type_name -> emerald.ChainDescription
-	27, // 65: emerald.SubscribeUpstreamStatusResponse.build_info:type_name -> emerald.BuildInfo
-	57, // 66: emerald.ChainDescription.chain:type_name -> emerald.ChainRef
-	50, // 67: emerald.ChainDescription.chain_event:type_name -> emerald.ChainEvent
-	29, // 68: emerald.ChainEvent.status:type_name -> emerald.ChainStatus
-	49, // 69: emerald.ChainEvent.head:type_name -> emerald.HeadEvent
-	51, // 70: emerald.ChainEvent.supported_methods_event:type_name -> emerald.SupportedMethodsEvent
-	52, // 71: emerald.ChainEvent.supported_subscriptions_event:type_name -> emerald.SupportedSubscriptionsEvent
-	53, // 72: emerald.ChainEvent.capabilities_event:type_name -> emerald.CapabilitiesEvent
-	54, // 73: emerald.ChainEvent.lower_bounds_event:type_name -> emerald.LowerBoundEvent
-	55, // 74: emerald.ChainEvent.finalization_data_event:type_name -> emerald.FinalizationDataEvent
-	56, // 75: emerald.ChainEvent.nodes_event:type_name -> emerald.NodeDetailsEvent
-	2,  // 76: emerald.CapabilitiesEvent.capabilities:type_name -> emerald.Capabilities
-	18, // 77: emerald.LowerBoundEvent.lower_bounds:type_name -> emerald.LowerBound
-	59, // 78: emerald.FinalizationDataEvent.finalization_data:type_name -> emerald.FinalizationData
-	30, // 79: emerald.NodeDetailsEvent.nodes:type_name -> emerald.NodeDetails
-	60, // 80: emerald.Blockchain.SubscribeHead:input_type -> emerald.Chain
-	4,  // 81: emerald.Blockchain.NativeCall:input_type -> emerald.NativeCallRequest
-	13, // 82: emerald.Blockchain.NativeSubscribe:input_type -> emerald.NativeSubscribeRequest
-	44, // 83: emerald.Blockchain.SubscribeChainStatus:input_type -> emerald.SubscribeChainStatusRequest
-	46, // 84: emerald.Blockchain.SubscribeUpstreamStatus:input_type -> emerald.SubscribeUpstreamStatusRequest
-	24, // 85: emerald.Blockchain.Describe:input_type -> emerald.DescribeRequest
-	28, // 86: emerald.Blockchain.SubscribeStatus:input_type -> emerald.StatusRequest
-	19, // 87: emerald.Blockchain.SubscribeNodeStatus:input_type -> emerald.SubscribeNodeStatusRequest
-	17, // 88: emerald.Blockchain.SubscribeHead:output_type -> emerald.ChainHead
-	12, // 89: emerald.Blockchain.NativeCall:output_type -> emerald.NativeCallReplyItem
-	15, // 90: emerald.Blockchain.NativeSubscribe:output_type -> emerald.NativeSubscribeReplyItem
-	45, // 91: emerald.Blockchain.SubscribeChainStatus:output_type -> emerald.SubscribeChainStatusResponse
-	47, // 92: emerald.Blockchain.SubscribeUpstreamStatus:output_type -> emerald.SubscribeUpstreamStatusResponse
-	25, // 93: emerald.Blockchain.Describe:output_type -> emerald.DescribeResponse
-	29, // 94: emerald.Blockchain.SubscribeStatus:output_type -> emerald.ChainStatus
-	20, // 95: emerald.Blockchain.SubscribeNodeStatus:output_type -> emerald.NodeStatusResponse
-	88, // [88:96] is the sub-list for method output_type
-	80, // [80:88] is the sub-list for method input_type
-	80, // [80:80] is the sub-list for extension type_name
-	80, // [80:80] is the sub-list for extension extendee
-	0,  // [0:80] is the sub-list for field type_name
+	7,  // 7: emerald.ConfigOverrides.failsafe:type_name -> emerald.FailsafeOverrides
+	33, // 8: emerald.NativeCallItem.selectors:type_name -> emerald.Selector
+	9,  // 9: emerald.NativeCallItem.rest_data:type_name -> emerald.RestData
+	10, // 10: emerald.NativeCallItem.grpc_data:type_name -> emerald.GrpcData
+	11, // 11: emerald.RestData.headers:type_name -> emerald.KeyValue
+	11, // 12: emerald.RestData.query_params:type_name -> emerald.KeyValue
+	11, // 13: emerald.GrpcData.metadata:type_name -> emerald.KeyValue
+	12, // 14: emerald.NativeCallReplyItem.signature:type_name -> emerald.NativeCallReplySignature
+	60, // 15: emerald.NativeCallReplyItem.finalization:type_name -> emerald.FinalizationData
+	11, // 16: emerald.NativeCallReplyItem.response_headers:type_name -> emerald.KeyValue
+	11, // 17: emerald.NativeCallReplyItem.response_trailers:type_name -> emerald.KeyValue
+	58, // 18: emerald.NativeSubscribeRequest.chain:type_name -> emerald.ChainRef
+	33, // 19: emerald.NativeSubscribeRequest.selector:type_name -> emerald.Selector
+	15, // 20: emerald.NativeSubscribeRequest.grpc_data:type_name -> emerald.GrpcSubRequestData
+	11, // 21: emerald.GrpcSubRequestData.metadata:type_name -> emerald.KeyValue
+	12, // 22: emerald.NativeSubscribeReplyItem.signature:type_name -> emerald.NativeCallReplySignature
+	17, // 23: emerald.NativeSubscribeReplyItem.grpc_data:type_name -> emerald.GrpcSubResponseData
+	11, // 24: emerald.GrpcSubResponseData.metadata:type_name -> emerald.KeyValue
+	11, // 25: emerald.GrpcSubResponseData.trailers:type_name -> emerald.KeyValue
+	58, // 26: emerald.ChainHead.chain:type_name -> emerald.ChainRef
+	19, // 27: emerald.ChainHead.lower_bounds:type_name -> emerald.LowerBound
+	60, // 28: emerald.ChainHead.finalization_data:type_name -> emerald.FinalizationData
+	1,  // 29: emerald.LowerBound.lower_bound_type:type_name -> emerald.LowerBoundType
+	22, // 30: emerald.NodeStatusResponse.description:type_name -> emerald.NodeDescription
+	24, // 31: emerald.NodeStatusResponse.status:type_name -> emerald.NodeStatus
+	58, // 32: emerald.NodeDescription.chain:type_name -> emerald.ChainRef
+	23, // 33: emerald.NodeDescription.nodeLabels:type_name -> emerald.NodeLabels
+	28, // 34: emerald.NodeDescription.node_build_info:type_name -> emerald.BuildInfo
+	32, // 35: emerald.NodeLabels.labels:type_name -> emerald.Label
+	59, // 36: emerald.NodeStatus.availability:type_name -> emerald.AvailabilityEnum
+	27, // 37: emerald.DescribeResponse.chains:type_name -> emerald.DescribeChain
+	28, // 38: emerald.DescribeResponse.build_info:type_name -> emerald.BuildInfo
+	58, // 39: emerald.DescribeChain.chain:type_name -> emerald.ChainRef
+	30, // 40: emerald.DescribeChain.status:type_name -> emerald.ChainStatus
+	31, // 41: emerald.DescribeChain.nodes:type_name -> emerald.NodeDetails
+	2,  // 42: emerald.DescribeChain.capabilities:type_name -> emerald.Capabilities
+	58, // 43: emerald.StatusRequest.chains:type_name -> emerald.ChainRef
+	58, // 44: emerald.ChainStatus.chain:type_name -> emerald.ChainRef
+	59, // 45: emerald.ChainStatus.availability:type_name -> emerald.AvailabilityEnum
+	32, // 46: emerald.NodeDetails.labels:type_name -> emerald.Label
+	37, // 47: emerald.Selector.labelSelector:type_name -> emerald.LabelSelector
+	38, // 48: emerald.Selector.orSelector:type_name -> emerald.OrSelector
+	39, // 49: emerald.Selector.andSelector:type_name -> emerald.AndSelector
+	40, // 50: emerald.Selector.notSelector:type_name -> emerald.NotSelector
+	43, // 51: emerald.Selector.existsSelector:type_name -> emerald.ExistsSelector
+	34, // 52: emerald.Selector.height_selector:type_name -> emerald.HeightSelector
+	35, // 53: emerald.Selector.slot_height_selector:type_name -> emerald.SlotHeightSelector
+	36, // 54: emerald.Selector.lower_height_selector:type_name -> emerald.LowerHeightSelector
+	41, // 55: emerald.Selector.minVersionSelector:type_name -> emerald.MinVersionSelector
+	42, // 56: emerald.Selector.maxVersionSelector:type_name -> emerald.MaxVersionSelector
+	44, // 57: emerald.Selector.upstream_selector:type_name -> emerald.UpstreamSelector
+	3,  // 58: emerald.HeightSelector.tag:type_name -> emerald.BlockTag
+	1,  // 59: emerald.LowerHeightSelector.lower_bound_type:type_name -> emerald.LowerBoundType
+	33, // 60: emerald.OrSelector.selectors:type_name -> emerald.Selector
+	33, // 61: emerald.AndSelector.selectors:type_name -> emerald.Selector
+	33, // 62: emerald.NotSelector.selector:type_name -> emerald.Selector
+	49, // 63: emerald.SubscribeChainStatusResponse.chain_description:type_name -> emerald.ChainDescription
+	28, // 64: emerald.SubscribeChainStatusResponse.build_info:type_name -> emerald.BuildInfo
+	49, // 65: emerald.SubscribeUpstreamStatusResponse.chain_description:type_name -> emerald.ChainDescription
+	28, // 66: emerald.SubscribeUpstreamStatusResponse.build_info:type_name -> emerald.BuildInfo
+	58, // 67: emerald.ChainDescription.chain:type_name -> emerald.ChainRef
+	51, // 68: emerald.ChainDescription.chain_event:type_name -> emerald.ChainEvent
+	30, // 69: emerald.ChainEvent.status:type_name -> emerald.ChainStatus
+	50, // 70: emerald.ChainEvent.head:type_name -> emerald.HeadEvent
+	52, // 71: emerald.ChainEvent.supported_methods_event:type_name -> emerald.SupportedMethodsEvent
+	53, // 72: emerald.ChainEvent.supported_subscriptions_event:type_name -> emerald.SupportedSubscriptionsEvent
+	54, // 73: emerald.ChainEvent.capabilities_event:type_name -> emerald.CapabilitiesEvent
+	55, // 74: emerald.ChainEvent.lower_bounds_event:type_name -> emerald.LowerBoundEvent
+	56, // 75: emerald.ChainEvent.finalization_data_event:type_name -> emerald.FinalizationDataEvent
+	57, // 76: emerald.ChainEvent.nodes_event:type_name -> emerald.NodeDetailsEvent
+	2,  // 77: emerald.CapabilitiesEvent.capabilities:type_name -> emerald.Capabilities
+	19, // 78: emerald.LowerBoundEvent.lower_bounds:type_name -> emerald.LowerBound
+	60, // 79: emerald.FinalizationDataEvent.finalization_data:type_name -> emerald.FinalizationData
+	31, // 80: emerald.NodeDetailsEvent.nodes:type_name -> emerald.NodeDetails
+	61, // 81: emerald.Blockchain.SubscribeHead:input_type -> emerald.Chain
+	4,  // 82: emerald.Blockchain.NativeCall:input_type -> emerald.NativeCallRequest
+	14, // 83: emerald.Blockchain.NativeSubscribe:input_type -> emerald.NativeSubscribeRequest
+	45, // 84: emerald.Blockchain.SubscribeChainStatus:input_type -> emerald.SubscribeChainStatusRequest
+	47, // 85: emerald.Blockchain.SubscribeUpstreamStatus:input_type -> emerald.SubscribeUpstreamStatusRequest
+	25, // 86: emerald.Blockchain.Describe:input_type -> emerald.DescribeRequest
+	29, // 87: emerald.Blockchain.SubscribeStatus:input_type -> emerald.StatusRequest
+	20, // 88: emerald.Blockchain.SubscribeNodeStatus:input_type -> emerald.SubscribeNodeStatusRequest
+	18, // 89: emerald.Blockchain.SubscribeHead:output_type -> emerald.ChainHead
+	13, // 90: emerald.Blockchain.NativeCall:output_type -> emerald.NativeCallReplyItem
+	16, // 91: emerald.Blockchain.NativeSubscribe:output_type -> emerald.NativeSubscribeReplyItem
+	46, // 92: emerald.Blockchain.SubscribeChainStatus:output_type -> emerald.SubscribeChainStatusResponse
+	48, // 93: emerald.Blockchain.SubscribeUpstreamStatus:output_type -> emerald.SubscribeUpstreamStatusResponse
+	26, // 94: emerald.Blockchain.Describe:output_type -> emerald.DescribeResponse
+	30, // 95: emerald.Blockchain.SubscribeStatus:output_type -> emerald.ChainStatus
+	21, // 96: emerald.Blockchain.SubscribeNodeStatus:output_type -> emerald.NodeStatusResponse
+	89, // [89:97] is the sub-list for method output_type
+	81, // [81:89] is the sub-list for method input_type
+	81, // [81:81] is the sub-list for extension type_name
+	81, // [81:81] is the sub-list for extension extendee
+	0,  // [0:81] is the sub-list for field type_name
 }
 
 func init() { file_blockchain_proto_init() }
@@ -4439,18 +4522,19 @@ func file_blockchain_proto_init() {
 	file_common_proto_init()
 	file_blockchain_proto_msgTypes[1].OneofWrappers = []any{}
 	file_blockchain_proto_msgTypes[2].OneofWrappers = []any{}
-	file_blockchain_proto_msgTypes[3].OneofWrappers = []any{
+	file_blockchain_proto_msgTypes[3].OneofWrappers = []any{}
+	file_blockchain_proto_msgTypes[4].OneofWrappers = []any{
 		(*NativeCallItem_Payload)(nil),
 		(*NativeCallItem_RestData)(nil),
 		(*NativeCallItem_GrpcData)(nil),
 	}
-	file_blockchain_proto_msgTypes[9].OneofWrappers = []any{
+	file_blockchain_proto_msgTypes[10].OneofWrappers = []any{
 		(*NativeSubscribeRequest_GrpcData)(nil),
 	}
-	file_blockchain_proto_msgTypes[11].OneofWrappers = []any{
+	file_blockchain_proto_msgTypes[12].OneofWrappers = []any{
 		(*NativeSubscribeReplyItem_GrpcData)(nil),
 	}
-	file_blockchain_proto_msgTypes[28].OneofWrappers = []any{
+	file_blockchain_proto_msgTypes[29].OneofWrappers = []any{
 		(*Selector_LabelSelector)(nil),
 		(*Selector_OrSelector)(nil),
 		(*Selector_AndSelector)(nil),
@@ -4463,11 +4547,11 @@ func file_blockchain_proto_init() {
 		(*Selector_MaxVersionSelector)(nil),
 		(*Selector_UpstreamSelector)(nil),
 	}
-	file_blockchain_proto_msgTypes[29].OneofWrappers = []any{
+	file_blockchain_proto_msgTypes[30].OneofWrappers = []any{
 		(*HeightSelector_Number)(nil),
 		(*HeightSelector_Tag)(nil),
 	}
-	file_blockchain_proto_msgTypes[46].OneofWrappers = []any{
+	file_blockchain_proto_msgTypes[47].OneofWrappers = []any{
 		(*ChainEvent_Status)(nil),
 		(*ChainEvent_Head)(nil),
 		(*ChainEvent_SupportedMethodsEvent)(nil),
@@ -4483,7 +4567,7 @@ func file_blockchain_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_blockchain_proto_rawDesc), len(file_blockchain_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   53,
+			NumMessages:   54,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
