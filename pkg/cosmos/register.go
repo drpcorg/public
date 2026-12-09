@@ -7,7 +7,7 @@
 //
 //   - cosmos.* comes from cosmossdk.io/api, the SDK's own published module.
 //     Nothing is generated for it; this package only pins the version and the
-//     service set. Any release that still ships all 16 packages works - v1.1.0
+//     service set. Any release that still ships all 17 packages works - v1.1.0
 //     does not, it moved cosmos/params out into a separate module, as v1.0.0
 //     already did for cosmos/nft. Check that before bumping.
 //
@@ -56,6 +56,7 @@ import (
 	_ "cosmossdk.io/api/cosmos/feegrant/v1beta1"
 	_ "cosmossdk.io/api/cosmos/gov/v1"
 	_ "cosmossdk.io/api/cosmos/gov/v1beta1"
+	_ "cosmossdk.io/api/cosmos/mint/v1beta1"
 	_ "cosmossdk.io/api/cosmos/params/v1beta1"
 	_ "cosmossdk.io/api/cosmos/slashing/v1beta1"
 	_ "cosmossdk.io/api/cosmos/staking/v1beta1"

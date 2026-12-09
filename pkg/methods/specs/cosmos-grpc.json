@@ -553,6 +553,27 @@
       }
     },
     {
+      "name": "/cosmos.mint.v1beta1.Query/AnnualProvisions",
+      "params": [],
+      "settings": {
+        "cacheable": false
+      }
+    },
+    {
+      "name": "/cosmos.mint.v1beta1.Query/Inflation",
+      "params": [],
+      "settings": {
+        "cacheable": false
+      }
+    },
+    {
+      "name": "/cosmos.mint.v1beta1.Query/Params",
+      "params": [],
+      "settings": {
+        "cacheable": false
+      }
+    },
+    {
       "name": "/cosmos.params.v1beta1.Query/Params",
       "params": [],
       "settings": {
