@@ -212,6 +212,7 @@ func TestGetGrpcServicesListsAllCosmosServices(t *testing.T) {
 		"cosmos.feegrant.v1beta1.Query",
 		"cosmos.gov.v1.Query",
 		"cosmos.gov.v1beta1.Query",
+		"cosmos.mint.v1beta1.Query",
 		"cosmos.params.v1beta1.Query",
 		"cosmos.slashing.v1beta1.Query",
 		"cosmos.staking.v1beta1.Query",

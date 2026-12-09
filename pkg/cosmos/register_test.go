@@ -41,7 +41,7 @@ func TestEveryCosmosGrpcSpecMethodHasADescriptor(t *testing.T) {
 	groups := specs.GetSpecMethodsByConnectors("cosmos", []specs.ApiConnectorType{specs.GrpcConnector})
 	require.NotNil(t, groups)
 	methods := groups[specs.DefaultMethodGroup]
-	require.Len(t, methods, 157)
+	require.Len(t, methods, 160)
 
 	resolved := 0
 	for name := range methods {
