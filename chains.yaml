@@ -34,7 +34,7 @@ chain-settings:
           chain-id: 0x0
           short-names: [bitcoin-signet]
           code: SIGNET_BITCOIN
-          grpcId: 10222
+          grpcId: 10223
     - id: ethereum
       label: Ethereum
       type: eth
