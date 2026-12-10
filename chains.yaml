@@ -29,6 +29,12 @@ chain-settings:
           short-names: [bitcoin-testnet]
           code: TESTNET_BITCOIN
           grpcId: 10003
+        - id: Signet
+          priority: 1
+          chain-id: 0x0
+          short-names: [bitcoin-signet]
+          code: SIGNET_BITCOIN
+          grpcId: 10222
     - id: ethereum
       label: Ethereum
       type: eth
