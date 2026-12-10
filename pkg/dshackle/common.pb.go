@@ -412,6 +412,7 @@ const (
 	ChainRef_CHAIN_ALPEN__TESTNET                      ChainRef = 10220
 	ChainRef_CHAIN_QMS_BEACON_CHAIN__TESTNET           ChainRef = 10221
 	ChainRef_CHAIN_QMS_BEACON_CHAIN__STAGENET          ChainRef = 10222
+	ChainRef_CHAIN_BITCOIN__SIGNET                     ChainRef = 10223
 	// Virtual chains (no real blockchain)
 	ChainRef_CHAIN_LAMBDA__VIRTUAL ChainRef = 100000 // P2P Lambda REST API synthetic provider
 )
@@ -806,6 +807,7 @@ var (
 		10220:  "CHAIN_ALPEN__TESTNET",
 		10221:  "CHAIN_QMS_BEACON_CHAIN__TESTNET",
 		10222:  "CHAIN_QMS_BEACON_CHAIN__STAGENET",
+		10223:  "CHAIN_BITCOIN__SIGNET",
 		100000: "CHAIN_LAMBDA__VIRTUAL",
 	}
 	ChainRef_value = map[string]int32{
@@ -1196,6 +1198,7 @@ var (
 		"CHAIN_ALPEN__TESTNET":                      10220,
 		"CHAIN_QMS_BEACON_CHAIN__TESTNET":           10221,
 		"CHAIN_QMS_BEACON_CHAIN__STAGENET":          10222,
+		"CHAIN_BITCOIN__SIGNET":                     10223,
 		"CHAIN_LAMBDA__VIRTUAL":                     100000,
 	}
 )
@@ -1895,7 +1898,7 @@ const file_common_proto_rawDesc = "" +
 	"\ttimestamp\x18\x03 \x01(\x04R\ttimestamp\"Y\n" +
 	"\x10FinalizationData\x12\x16\n" +
 	"\x06height\x18\x01 \x01(\x04R\x06height\x12-\n" +
-	"\x04type\x18\x02 \x01(\x0e2\x19.emerald.FinalizationTypeR\x04type*\xa8Y\n" +
+	"\x04type\x18\x02 \x01(\x0e2\x19.emerald.FinalizationTypeR\x04type*\xc4Y\n" +
 	"\bChainRef\x12\x15\n" +
 	"\x11CHAIN_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16CHAIN_BITCOIN__MAINNET\x10\x01\x12\x1b\n" +
@@ -2283,7 +2286,8 @@ const file_common_proto_rawDesc = "" +
 	"\x13CHAIN_QMS__STAGENET\x10\xebO\x12\x19\n" +
 	"\x14CHAIN_ALPEN__TESTNET\x10\xecO\x12$\n" +
 	"\x1fCHAIN_QMS_BEACON_CHAIN__TESTNET\x10\xedO\x12%\n" +
-	" CHAIN_QMS_BEACON_CHAIN__STAGENET\x10\xeeO\x12\x1b\n" +
+	" CHAIN_QMS_BEACON_CHAIN__STAGENET\x10\xeeO\x12\x1a\n" +
+	"\x15CHAIN_BITCOIN__SIGNET\x10\xefO\x12\x1b\n" +
 	"\x15CHAIN_LAMBDA__VIRTUAL\x10\xa0\x8d\x06\"\x04\b\x02\x10\x02\"\x06\b\xe9\a\x10\xe9\a\"\x06\b\x94N\x10\x94N\"\x06\b\x95N\x10\x95N\"\x06\b\x99N\x10\x99N\"\x06\b\x9aN\x10\x9aN\"\x06\b\x9bN\x10\x9bN\"\x06\b\x9cN\x10\x9cN\"\x06\b\x9dN\x10\x9dN\"\x06\b\x9eN\x10\x9eN\"\x06\b\x9fN\x10\x9fN\"\x06\b\xa3N\x10\xa3N\"\x06\b\xa4N\x10\xa4N\"\x06\b\xa6N\x10\xa6N\"\x06\b\xa7N\x10\xa7N\"\x06\b\xafN\x10\xafN\"\x06\b\xb3N\x10\xb3N\"\x06\b\xbbN\x10\xbbN\"\x06\b\xbdN\x10\xbdN\"\x06\b\xc4N\x10\xc4N\"\x06\b\xd5N\x10\xd5N\"\x06\b\xf1N\x10\xf1N*\x96\x01\n" +
 	"\x10AvailabilityEnum\x12\x11\n" +
 	"\rAVAIL_UNKNOWN\x10\x00\x12\f\n" +
