@@ -114,7 +114,7 @@
       "params": [],
       "settings": {
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"events": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {

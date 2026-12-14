@@ -86,7 +86,8 @@
       "params": [],
       "settings": {
         "bound": {"type": "state", "require": "not-pruned"},
-        "cacheable": false
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {

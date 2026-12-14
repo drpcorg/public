@@ -32,7 +32,7 @@
       "settings": {
         "bound": {"type": "state"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -52,7 +52,7 @@
       "settings": {
         "bound": {"type": "state"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -65,7 +65,7 @@
       "settings": {
         "bound": {"type": "state"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -78,7 +78,7 @@
       "settings": {
         "bound": {"type": "state"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -91,7 +91,7 @@
       "settings": {
         "bound": {"type": "state"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -104,7 +104,7 @@
       "settings": {
         "bound": {"type": "state"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -117,7 +117,7 @@
       "settings": {
         "bound": {"type": "state"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -130,7 +130,7 @@
       "settings": {
         "bound": {"type": "state"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -143,7 +143,7 @@
       "settings": {
         "bound": {"type": "state"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -156,7 +156,7 @@
       "settings": {
         "bound": {"type": "state"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -169,7 +169,7 @@
       "settings": {
         "bound": {"type": "state"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -182,7 +182,7 @@
       "settings": {
         "bound": {"type": "state"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -195,7 +195,7 @@
       "settings": {
         "bound": {"type": "state"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -208,7 +208,7 @@
       "settings": {
         "bound": {"type": "state"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -235,8 +235,8 @@
       "settings": {
         "bound": {"type": "block"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]},
-        "missing-block": {"http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]},
+        "missing-block": {"any-height": true, "http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
@@ -277,8 +277,8 @@
       "settings": {
         "bound": {"type": "block"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]},
-        "missing-block": {"http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]},
+        "missing-block": {"any-height": true, "http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
@@ -291,8 +291,8 @@
       "settings": {
         "bound": {"type": "block"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]},
-        "missing-block": {"http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]},
+        "missing-block": {"any-height": true, "http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
@@ -312,8 +312,8 @@
       "settings": {
         "bound": {"type": "blob"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}], "check": "beacon-blob-list"},
-        "missing-block": {"http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}], "check": "beacon-blob-list"},
+        "missing-block": {"any-height": true, "http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
@@ -326,8 +326,8 @@
       "settings": {
         "bound": {"type": "blob"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}], "check": "beacon-blob-list"},
-        "missing-block": {"http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}], "check": "beacon-blob-list"},
+        "missing-block": {"any-height": true, "http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
@@ -340,8 +340,8 @@
       "settings": {
         "bound": {"type": "block"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]},
-        "missing-block": {"http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]},
+        "missing-block": {"any-height": true, "http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
@@ -354,8 +354,8 @@
       "settings": {
         "bound": {"type": "block"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]},
-        "missing-block": {"http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]},
+        "missing-block": {"any-height": true, "http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
@@ -368,7 +368,7 @@
       "settings": {
         "bound": {"type": "epoch"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -381,8 +381,8 @@
       "settings": {
         "bound": {"type": "block"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]},
-        "missing-block": {"http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]},
+        "missing-block": {"any-height": true, "http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
@@ -521,7 +521,7 @@
       "settings": {
         "bound": {"type": "state"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -597,7 +597,7 @@
       "settings": {
         "bound": {"type": "epoch"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -610,7 +610,7 @@
       "settings": {
         "bound": {"type": "epoch"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -623,7 +623,7 @@
       "settings": {
         "bound": {"type": "epoch"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -734,8 +734,8 @@
       "settings": {
         "bound": {"type": "block"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]},
-        "missing-block": {"http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]},
+        "missing-block": {"any-height": true, "http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
@@ -790,7 +790,7 @@
       "settings": {
         "bound": {"type": "epoch"},
         "cacheable": false,
-        "empty-result": {"values": [null, "0x", {"data": []}]}
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {

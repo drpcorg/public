@@ -99,7 +99,7 @@
       "settings": {
         "bound": {"type": "block"},
         "missing-block": {"result": null},
-        "empty-result": {"values": [null, "0x"], "check": "pruned-block-body"},
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}], "check": "pruned-block-body"},
         "result-block-field": ".number"
       }
     },
@@ -108,8 +108,8 @@
       "settings": {
         "bound": {"type": "block"},
         "enforce-integrity": true,
-        "missing-block": {"result": null},
-        "empty-result": {"values": [null, "0x"], "check": "pruned-block-body"}
+        "missing-block": {"result": null, "any-height": true},
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}], "check": "pruned-block-body"}
       },
       "params": [],
       "tag-parser": {
@@ -250,7 +250,8 @@
       "name": "eth_estimateGas",
       "settings": {
         "bound": {"type": "state"},
-        "cacheable": false
+        "cacheable": false,
+        "fixes": {"request": ["parse-params"]}
       },
       "params": []
     },

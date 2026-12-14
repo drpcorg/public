@@ -328,7 +328,8 @@
         "router": "call",
         "workload": "call",
         "bound": {"type": "state"},
-        "cacheable": false
+        "cacheable": false,
+        "fixes": {"request": ["parse-params"]}
       },
       "params": []
     },
@@ -383,7 +384,7 @@
         "bound": {"type": "block"},
         "dispatch": "not-null",
         "missing-block": {"result": null},
-        "empty-result": {"values": [null, "0x"], "check": "pruned-block-body"},
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}], "check": "pruned-block-body"},
         "result-block-field": ".number"
       }
     },
@@ -395,8 +396,8 @@
         "bound": {"type": "block"},
         "enforce-integrity": true,
         "dispatch": "not-null",
-        "missing-block": {"result": null},
-        "empty-result": {"values": [null, "0x"], "check": "pruned-block-body"}
+        "missing-block": {"result": null, "any-height": true},
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}], "check": "pruned-block-body"}
       },
       "params": [],
       "tag-parser": {
@@ -519,7 +520,8 @@
       },
       "settings": {
         "tags": ["provider-switch"],
-        "bound": {"type": "proof"}
+        "bound": {"type": "proof"},
+        "fixes": {"request": ["parse-params"]}
       }
     },
     {
@@ -531,7 +533,8 @@
       "settings": {
         "router": "call",
         "bound": {"type": "state"},
-        "cacheable": false
+        "cacheable": false,
+        "fixes": {"request": ["parse-params"]}
       },
       "params": []
     },
@@ -612,7 +615,8 @@
       },
       "settings": {
         "bound": {"type": "state"},
-        "cacheable": false
+        "cacheable": false,
+        "fixes": {"request": ["parse-params"]}
       },
       "params": []
     },

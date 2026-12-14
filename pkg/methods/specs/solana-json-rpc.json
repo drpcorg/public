@@ -421,7 +421,7 @@
       "params": [],
       "settings": {
         "bound": {"type": "slot", "require": "not-pruned"},
-        "empty-result": {"values": [null, "0x"], "check": "solana-incomplete-tx"},
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}], "check": "solana-incomplete-tx"},
         "stream-response": false
       }
     },

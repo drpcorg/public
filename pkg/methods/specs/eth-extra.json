@@ -9,6 +9,9 @@
     "api-connectors": ["json-rpc", "websocket"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "eth_sendBundle",
@@ -20,21 +23,33 @@
     },
     {
       "name": "debug_accountAt",
+      "settings": {
+        "empty-result": {"values": [null, "0x", []]}
+      },
       "group": "debug",
       "params": []
     },
     {
       "name": "debug_accountRange",
+      "settings": {
+        "empty-result": {"values": [null, "0x", []]}
+      },
       "group": "debug",
       "params": []
     },
     {
       "name": "debug_getModifiedAccountsByHash",
+      "settings": {
+        "empty-result": {"values": [null, "0x", []]}
+      },
       "group": "debug",
       "params": []
     },
     {
       "name": "debug_getModifiedAccountsByNumber",
+      "settings": {
+        "empty-result": {"values": [null, "0x", []]}
+      },
       "group": "debug",
       "params": []
     },
