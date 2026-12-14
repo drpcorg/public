@@ -8,7 +8,6 @@ require (
 	github.com/cosmos/cosmos-proto v1.0.0-beta.5
 	github.com/deckarep/golang-set/v2 v2.9.0
 	github.com/ethereum/go-ethereum v1.17.5
-	github.com/imdario/mergo v0.3.16
 	github.com/itchyny/gojq v0.12.19
 	github.com/rs/zerolog v1.35.1
 	github.com/samber/lo v1.53.0

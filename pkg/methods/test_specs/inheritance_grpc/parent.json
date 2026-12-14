@@ -1,0 +1,8 @@
+{
+  "spec": {"name": "parent", "api-connectors": ["grpc"], "type": "plain"},
+  "methods": [
+    {"name": "/pkg.Service/Stream", "settings": {"grpc": {"call-type": "server-stream-finite"}}},
+    {"name": "/pkg.Service/Unary", "settings": {"cacheable": false}},
+    {"name": "/pkg.Service/Plain"}
+  ]
+}

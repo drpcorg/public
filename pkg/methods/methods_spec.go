@@ -145,7 +145,6 @@ func loadSpec(fsys fs.ReadFileFS, path string, file fs.FileInfo) (*MethodSpec, e
 				return nil, fmt.Errorf("method '%s' already exists, file - '%s'", method.Name, path)
 			}
 
-			method.setDefaults()
 			methodNames.Add(method.Name)
 		}
 

@@ -33,6 +33,10 @@ type Method struct {
 	local            bool
 	dispatch         DispatchPolicy
 	grpcCallType     GrpcCallType
+
+	// own is the entry as declared, data is own completed by inheritance.
+	own  *MethodData
+	data *MethodData
 }
 
 type jqParser struct {
@@ -205,6 +209,8 @@ func fromMethodData(methodData *MethodData, apiConnectorTypes []ApiConnectorType
 	}
 
 	return &Method{
+		own:               methodData,
+		data:              methodData,
 		enabled:           lo.Ternary(methodData.Enabled == nil, true, *methodData.Enabled),
 		cacheable:         cacheable,
 		local:             local,
@@ -219,6 +225,30 @@ func fromMethodData(methodData *MethodData, apiConnectorTypes []ApiConnectorType
 		Subscription:      sub,
 		apiConnectorTypes: apiConnectorTypes,
 	}, nil
+}
+
+// newSpecMethod builds a loaded method: data with defaults is compiled, own is
+// kept for later inheritance.
+func newSpecMethod(own, data *MethodData, apiConnectorTypes []ApiConnectorType) (*Method, error) {
+	method, err := fromMethodData(data.withDefaults(), apiConnectorTypes)
+	if err != nil {
+		return nil, err
+	}
+	method.own = own
+	method.data = data
+	return method, nil
+}
+
+// inheritFrom rebuilds m from its own declaration completed by parent.
+func (m *Method) inheritFrom(parent *Method) (*Method, error) {
+	if m.own == nil || parent == nil || parent.data == nil {
+		return m, nil
+	}
+	data := m.own.inherit(parent.data)
+	if data == m.data {
+		return m, nil
+	}
+	return newSpecMethod(m.own, data, m.apiConnectorTypes)
 }
 
 type MethodParam interface {

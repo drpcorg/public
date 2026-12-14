@@ -49,6 +49,8 @@ type MethodData struct {
 	Settings  *MethodSettings `json:"settings"`
 	TagParser *TagParser      `json:"tag-parser"`
 	Enabled   *bool           `json:"enabled"`
+
+	present keySet
 }
 
 type MethodSettings struct {
@@ -59,6 +61,8 @@ type MethodSettings struct {
 	Local            bool           `json:"local"`
 	Dispatch         DispatchPolicy `json:"dispatch"`
 	Grpc             *GrpcSettings  `json:"grpc"`
+
+	present keySet
 }
 
 type GrpcSettings struct {
@@ -152,24 +156,6 @@ type TagParser struct {
 	Path       string           `json:"path"`
 }
 
-func (m *MethodData) setDefaults() {
-	if m.Group == "" {
-		m.Group = "common"
-	}
-	if m.Enabled == nil {
-		m.Enabled = new(true)
-	}
-	if m.Settings == nil {
-		m.Settings = &MethodSettings{}
-	}
-	if m.Settings.Grpc != nil && m.Settings.Grpc.CallType == "" {
-		m.Settings.Grpc.CallType = GrpcCallTypeUnary
-	}
-	if m.Settings.Cacheable == nil {
-		m.Settings.Cacheable = new(!m.Settings.isGrpcServerStream())
-	}
-}
-
 func (m *MethodSpec) validate() error {
 	if m.SpecData == nil {
 		return errors.New("missing spec data")
@@ -227,6 +213,13 @@ func (m *MethodData) validate() error {
 	}
 
 	return nil
+}
+
+// validateResolved checks a method completed by inheritance. Rules that need
+// another setting to be present belong here, not in validate: a
+// re-declaration may rely on its import for that setting.
+func (m *MethodData) validateResolved() error {
+	return m.validate()
 }
 
 func (m *MethodSettings) validate() error {

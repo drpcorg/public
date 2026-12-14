@@ -1,9 +1,9 @@
 package specs
 
 import (
-	"reflect"
-
-	"github.com/imdario/mergo"
+	"fmt"
+	"maps"
+	"slices"
 )
 
 type methodGroups struct {
@@ -14,16 +14,16 @@ func newMethodGroupsFromSpec(spec *MethodSpec, connectorTypes []ApiConnectorType
 	methods := newMethodGroups()
 
 	for _, methodData := range spec.Methods {
-		if removeDisabled && !*methodData.Enabled {
+		if removeDisabled && methodData.Enabled != nil && !*methodData.Enabled {
 			continue
 		}
 
-		method, err := fromMethodData(methodData, connectorTypes)
+		method, err := newSpecMethod(methodData, methodData, connectorTypes)
 		if err != nil {
 			return nil, err
 		}
 
-		methods.add(methodData.Group, method)
+		methods.add(method.Group, method)
 	}
 
 	return methods, nil
@@ -49,6 +49,12 @@ func (m *methodGroups) add(group string, method *Method) {
 	}
 }
 
+func (m *methodGroups) remove(methodName string) {
+	for _, methods := range m.byGroup {
+		delete(methods, methodName)
+	}
+}
+
 func (m *methodGroups) ensureGroup(group string) {
 	if _, ok := m.byGroup[group]; ok {
 		return
@@ -62,36 +68,58 @@ func (m *methodGroups) mergeFrom(importedMethods *methodGroups) error {
 		return nil
 	}
 
-	// Each resolved view owns its merged methods, so imports are cloned when a
-	// group or method is adopted from another spec.
-	for importedGroup, importedMethodsMap := range importedMethods.byGroup {
-		currentGroup, existedInCurrent := m.byGroup[importedGroup]
-		if !existedInCurrent {
-			m.byGroup[importedGroup] = cloneMethodMap(importedMethodsMap)
+	for group := range importedMethods.byGroup {
+		m.ensureGroup(group)
+	}
+	// Each resolved view owns its merged methods, so an adopted import is cloned.
+	for methodName, importedMethod := range importedMethods.defaultMethods() {
+		method, existed := m.defaultMethods()[methodName]
+		if !existed {
+			m.add(importedMethods.groupOf(importedMethod), cloneMethod(importedMethod))
 			continue
 		}
-
-		for importedMethodName, importedMethod := range importedMethodsMap {
-			method, existed := currentGroup[importedMethodName]
-			if existed {
-				// A disabled local method means "remove the inherited method" rather
-				// than "merge settings into it".
-				if !method.Enabled() {
-					delete(currentGroup, importedMethodName)
-					continue
-				}
-				if err := mergo.Merge(method, importedMethod, mergo.WithTransformers(boolTransformer{})); err != nil {
-					return err
-				}
-			} else {
-				method = cloneMethod(importedMethod)
-			}
-
-			currentGroup[importedMethodName] = method
+		// A disabled local method means "remove the inherited method" rather
+		// than "merge settings into it".
+		if !method.Enabled() {
+			m.remove(methodName)
+			continue
+		}
+		merged, err := method.inheritFrom(importedMethod)
+		if err != nil {
+			return err
+		}
+		if merged != method {
+			m.remove(methodName)
+			m.add(merged.Group, merged)
 		}
 	}
 
 	return nil
+}
+
+// validate checks every resolved method as a whole, after inheritance: some
+// rules span settings a re-declaration and its import declare separately.
+func (m *methodGroups) validate() error {
+	methods := m.defaultMethods()
+	for _, methodName := range slices.Sorted(maps.Keys(methods)) {
+		method := methods[methodName]
+		if !method.Enabled() || method.data == nil {
+			continue
+		}
+		if err := method.data.validateResolved(); err != nil {
+			return fmt.Errorf("method '%s': %s", methodName, err.Error())
+		}
+	}
+	return nil
+}
+
+func (m *methodGroups) groupOf(method *Method) string {
+	for group, methods := range m.byGroup {
+		if group != DefaultMethodGroup && group != SubMethodGroup && methods[method.Name] == method {
+			return group
+		}
+	}
+	return method.Group
 }
 
 func (m *methodGroups) defaultMethods() map[string]*Method {
@@ -111,36 +139,10 @@ func (m *methodGroups) subMethods() map[string]*Method {
 	return m.byGroup[SubMethodGroup]
 }
 
-func cloneMethodMap(methods map[string]*Method) map[string]*Method {
-	clonedMethods := make(map[string]*Method, len(methods))
-	for methodName, method := range methods {
-		clonedMethods[methodName] = cloneMethod(method)
-	}
-
-	return clonedMethods
-}
-
 func cloneMethod(method *Method) *Method {
 	if method == nil {
 		return nil
 	}
 
 	return new(*method)
-}
-
-type boolTransformer struct {
-}
-
-func (t boolTransformer) Transformer(typ reflect.Type) func(dst, src reflect.Value) error {
-	switch typ.Kind() {
-	case reflect.Bool:
-		return func(dst, src reflect.Value) error {
-			if dst.CanSet() {
-				dst.Set(dst) // always prefer its own value
-			}
-			return nil
-		}
-	default:
-		return nil
-	}
 }
