@@ -21,7 +21,10 @@
     },
     {
       "name": "getBlock",
-      "params": []
+      "params": [],
+      "settings": {
+        "bound": {"type": "slot"}
+      }
     },
     {
       "name": "getTransaction",

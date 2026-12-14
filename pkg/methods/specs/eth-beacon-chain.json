@@ -21,8 +21,13 @@
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/root",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
@@ -35,92 +40,157 @@
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/finality_checkpoints",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "POST#/eth/v1/beacon/states/*/validators",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/validators/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "POST#/eth/v1/beacon/states/*/validator_balances",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/committees",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/sync_committees",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/randao",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/validators",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/validator_balances",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "POST#/eth/v1/beacon/states/*/validator_identities",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/pending_consolidations",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/pending_deposits",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/pending_partial_withdrawals",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
@@ -140,8 +210,13 @@
     },
     {
       "name": "GET#/eth/v1/beacon/headers/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
@@ -175,15 +250,25 @@
     },
     {
       "name": "GET#/eth/v2/beacon/blocks/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/blocks/*/root",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
@@ -196,43 +281,73 @@
     },
     {
       "name": "GET#/eth/v1/beacon/blob_sidecars/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "blob"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/blobs/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "blob"},
         "cacheable": false
       }
     },
     {
       "name": "POST#/eth/v1/beacon/rewards/sync_committee/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/rewards/blocks/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "POST#/eth/v1/beacon/rewards/attestations/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-epoch"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "epoch"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/blinded_blocks/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
@@ -364,8 +479,13 @@
     },
     {
       "name": "GET#/eth/v2/debug/beacon/states/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
@@ -434,22 +554,37 @@
     },
     {
       "name": "POST#/eth/v1/validator/duties/attester/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-epoch"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "epoch"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/validator/duties/proposer/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-epoch"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "epoch"},
         "cacheable": false
       }
     },
     {
       "name": "POST#/eth/v1/validator/duties/sync/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-epoch"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "epoch"},
         "cacheable": false
       }
     },
@@ -553,8 +688,13 @@
     },
     {
       "name": "GET#/eth/v2/beacon/blocks/*/attestations",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
@@ -602,8 +742,13 @@
     },
     {
       "name": "GET#/eth/v2/validator/duties/proposer/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-epoch"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "epoch"},
         "cacheable": false
       }
     },

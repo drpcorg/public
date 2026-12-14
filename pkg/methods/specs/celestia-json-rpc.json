@@ -15,6 +15,7 @@
     {
       "name": "header.LocalHead",
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       },
       "params": []
@@ -28,14 +29,26 @@
     },
     {
       "name": "header.GetByHeight",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[0]"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
     },
     {
       "name": "header.GetRangeByHeight",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[0].header.height"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
@@ -64,6 +77,7 @@
     {
       "name": "header.NetworkHead",
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       },
       "params": []
@@ -77,84 +91,156 @@
     },
     {
       "name": "blob.Get",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[0]"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
     },
     {
       "name": "blob.GetAll",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[0]"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
     },
     {
       "name": "blob.GetProof",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[0]"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
     },
     {
       "name": "blob.Included",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[0]"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
     },
     {
       "name": "blob.GetCommitmentProof",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[0]"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
     },
     {
       "name": "share.SharesAvailable",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[0]"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
     },
     {
       "name": "share.GetShare",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[0]"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
     },
     {
       "name": "share.GetSamples",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[0]"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
     },
     {
       "name": "share.GetEDS",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[0]"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
     },
     {
       "name": "share.GetRow",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[0]"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
     },
     {
       "name": "share.GetNamespaceData",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[0]"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
     },
     {
       "name": "share.GetRange",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[0]"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
@@ -175,14 +261,26 @@
     },
     {
       "name": "blobstream.GetDataRootTupleRoot",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[0]"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
     },
     {
       "name": "blobstream.GetDataRootTupleInclusionProof",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "celestia-height",
+        "path": ".[1]"
+      },
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []

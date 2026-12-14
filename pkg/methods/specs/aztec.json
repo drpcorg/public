@@ -40,15 +40,39 @@
     },
     {
       "name": "node_getBlock",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getBlocks",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getBlockHeader",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getBlockByArchive",
@@ -82,7 +106,15 @@
     },
     {
       "name": "node_getCheckpointedBlocks",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getCheckpoints",
@@ -149,7 +181,15 @@
     },
     {
       "name": "node_getPublicStorageAt",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[2]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getWorldStateSyncStatus",
@@ -181,51 +221,147 @@
     },
     {
       "name": "node_findLeavesIndexes",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getNullifierSiblingPath",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getNoteHashSiblingPath",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getArchiveSiblingPath",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getPublicDataSiblingPath",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getNullifierMembershipWitness",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getLowNullifierMembershipWitness",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getPublicDataWitness",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getArchiveMembershipWitness",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getNoteHashMembershipWitness",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getBlockHashMembershipWitness",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getL1ToL2MessageMembershipWitness",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getL1ToL2MessageBlock",
@@ -241,7 +377,15 @@
     },
     {
       "name": "node_getL2ToL1Messages",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "aztec-block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "node_getL2ToL1MembershipWitness",

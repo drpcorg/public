@@ -73,6 +73,7 @@
     {
       "name": "eth_blockNumber",
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "enforce-integrity": true,
         "cacheable": false,
         "local-handler": "provider-head"
@@ -82,6 +83,7 @@
     {
       "name": "eth_gasPrice",
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       },
       "params": []
@@ -89,11 +91,15 @@
     {
       "name": "eth_getBlockByHash",
       
-      "params": []
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "eth_getBlockByNumber",
       "settings": {
+        "bound": {"type": "block"},
         "enforce-integrity": true
       },
       "params": [],
@@ -104,7 +110,10 @@
     },
     {
       "name": "eth_getBlockTransactionCountByHash",
-      "params": []
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "eth_getBlockTransactionCountByNumber",
@@ -112,15 +121,29 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[0]"
+      },
+      "settings": {
+        "bound": {"type": "block"}
       }
     },
     {
       "name": "eth_getTransactionByHash",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tx-hash",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "tx", "require": "not-pruned"}
+      }
     },
     {
       "name": "eth_getTransactionByBlockHashAndIndex",
-      "params": []
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "eth_getTransactionByBlockNumberAndIndex",
@@ -128,11 +151,22 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[0]"
+      },
+      "settings": {
+        "bound": {"type": "block"}
       }
     },
     {
       "name": "eth_getTransactionReceipt",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tx-hash",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "receipts", "require": "not-pruned"}
+      }
     },
     {
       "name": "eth_getBlockReceipts",
@@ -140,6 +174,9 @@
       "tag-parser": {
         "type": "blockRef",
         "path": ".[0]"
+      },
+      "settings": {
+        "bound": {"type": "receipts"}
       }
     },
     {
@@ -148,6 +185,9 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[1]"
+      },
+      "settings": {
+        "bound": {"type": "state"}
       }
     },
     {
@@ -156,6 +196,9 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[2]"
+      },
+      "settings": {
+        "bound": {"type": "state"}
       }
     },
     {
@@ -164,6 +207,9 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[1]"
+      },
+      "settings": {
+        "bound": {"type": "state"}
       }
     },
     {
@@ -172,11 +218,15 @@
       "tag-parser": {
         "type": "blockRef",
         "path": ".[1]"
+      },
+      "settings": {
+        "bound": {"type": "state"}
       }
     },
     {
       "name": "eth_estimateGas",
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       },
       "params": []
@@ -185,6 +235,7 @@
       "name": "eth_getLogs",
       "params": [],
       "settings": {
+        "bound": {"type": "logs", "require": "range"},
         "cacheable": false
       },
       "tag-parser": {
@@ -196,6 +247,7 @@
       "name": "eth_newFilter",
       "group": "filter",
       "settings": {
+        "bound": {"type": "block", "require": "range"},
         "sticky": {
           "create-sticky": true
         },
@@ -207,6 +259,7 @@
       "name": "eth_newBlockFilter",
       "group": "filter",
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "sticky": {
           "create-sticky": true
         },

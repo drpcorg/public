@@ -42,8 +42,14 @@
     },
     {
       "name": "getLedgers",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-ledger-range",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
@@ -56,22 +62,40 @@
     },
     {
       "name": "getEvents",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-toid-range",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "getTransaction",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-tx-hash",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state", "require": "not-pruned"},
         "cacheable": false
       }
     },
     {
       "name": "getTransactions",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-toid-range",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },

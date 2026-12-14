@@ -13,6 +13,7 @@
     {
       "name": "eth_subscribe",
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false,
         "subscription": {
           "is-subscribe": true,

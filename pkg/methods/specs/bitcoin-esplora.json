@@ -23,6 +23,7 @@
       "group": "additional",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       }
     }

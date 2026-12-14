@@ -12,57 +12,105 @@
   "methods": [
     {
       "name": "block",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "near-params",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "chunk",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "near-params",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "tx",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "near-tx",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "not-pruned"},
         "cacheable": false
       }
     },
     {
       "name": "EXPERIMENTAL_tx_status",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "near-tx",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "not-pruned"},
         "cacheable": false
       }
     },
     {
       "name": "EXPERIMENTAL_receipt",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "near-tx",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "not-pruned"},
         "cacheable": false
       }
     },
     {
       "name": "query",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "near-params",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "EXPERIMENTAL_changes",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "near-params",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "EXPERIMENTAL_changes_in_block",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "near-params",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
@@ -75,15 +123,27 @@
     },
     {
       "name": "gas_price",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "near-params",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "validators",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "near-params",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },

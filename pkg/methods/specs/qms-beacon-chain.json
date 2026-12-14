@@ -21,36 +21,61 @@
     },
     {
       "name": "GET#/eth/v1/beacon/headers/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v2/beacon/blocks/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/blinded_blocks/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/blocks/*/root",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/eth/v1/beacon/rewards/blocks/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },

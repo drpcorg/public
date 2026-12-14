@@ -12,12 +12,21 @@
   "methods": [
     {
       "name": "getblock",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "bitcoin-hash",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "gettransaction",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       }
     },
@@ -25,6 +34,7 @@
       "name": "gettxout",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       }
     },
@@ -32,6 +42,7 @@
       "name": "getmemorypool",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       }
     },
@@ -75,6 +86,7 @@
       "name": "getbestblockhash",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       }
     },
@@ -89,6 +101,7 @@
       "name": "getblockcount",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       }
     },
@@ -96,6 +109,7 @@
       "name": "getreceivedbyaddress",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       }
     },
