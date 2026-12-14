@@ -1,0 +1,24 @@
+{
+  "openrpc": "1.0.0",
+  "info": {
+    "title": "ROBINHOOD JSON-RPC methods",
+    "version": "1.0.0"
+  },
+  "spec": {
+    "name": "robinhood",
+    "api-connectors": ["json-rpc", "websocket"],
+    "type": "plain"
+  },
+  "spec-imports": [
+    "eth"
+  ],
+  "methods": [
+    {
+      "name": "eth_blockNumber",
+      "settings": {
+        "local-handler": ""
+      },
+      "params": []
+    }
+  ]
+}

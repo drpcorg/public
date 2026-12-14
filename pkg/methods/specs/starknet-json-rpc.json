@@ -119,7 +119,9 @@
       "name": "starknet_chainId",
       "params": [],
       "settings": {
-        "cacheable": false
+        "cacheable": false,
+        "local": true,
+        "local-handler": "chain-id"
       }
     },
     {

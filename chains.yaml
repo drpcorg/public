@@ -2,6 +2,7 @@ version: v1
 
 chain-settings:
   default:
+    extra-method-specs: ["drpc"]
     expected-block-time: 12s
     lags:
       syncing: 6
@@ -2784,6 +2785,7 @@ chain-settings:
       label: Monad
       type: eth
       settings:
+        method-spec: "monad"
         expected-block-time: 300ms
         fork-tolerance: 2
         options:
@@ -3977,6 +3979,7 @@ chain-settings:
       label: Robinhood
       type: eth
       settings:
+        method-spec: "robinhood"
         expected-block-time: 250ms
         options:
           validate-peers: false

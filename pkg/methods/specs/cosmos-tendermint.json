@@ -16,7 +16,9 @@
       "name": "health",
       "params": [],
       "settings": {
-        "cacheable": false
+        "cacheable": false,
+        "local": true,
+        "local-result": "{}"
       }
     },
     {

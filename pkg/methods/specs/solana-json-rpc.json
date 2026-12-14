@@ -100,7 +100,8 @@
       "name": "getFirstAvailableBlock",
       "params": [],
       "settings": {
-        "cacheable": false
+        "cacheable": false,
+        "local-handler": "provider-first-slot"
       }
     },
     {
@@ -114,7 +115,9 @@
       "name": "getHealth",
       "params": [],
       "settings": {
-        "cacheable": false
+        "cacheable": false,
+        "local": true,
+        "local-result": "ok"
       }
     },
     {

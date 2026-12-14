@@ -2,6 +2,7 @@ version: str()
 
 chain-settings:
   default:
+    extra-method-specs: list(str(), required=False)
     expected-block-time: str()
     lags:
       syncing: int()

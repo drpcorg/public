@@ -12,31 +12,49 @@
   "methods": [
     {
       "name": "web3_clientVersion",
+      "settings": {
+        "local": true,
+        "local-result": "Geth/v10.0.0/drpc"
+      },
       "params": []
     },
     {
       "name": "web3_sha3",
+      "settings": {
+        "local": true,
+        "local-handler": "web3-sha3"
+      },
       "params": []
     },
     {
       "name": "net_version",
       "settings": {
-        "local": true
+        "local": true,
+        "local-handler": "net-version"
       },
       "params": []
     },
     {
       "name": "net_listening",
+      "settings": {
+        "local": true,
+        "local-result": true
+      },
       "params": []
     },
     {
       "name": "net_peerCount",
+      "settings": {
+        "local": true,
+        "local-result": "0x2a"
+      },
       "params": []
     },
     {
       "name": "eth_chainId",
       "settings": {
-        "local": true
+        "local": true,
+        "local-handler": "chain-id"
       },
       "params": []
     },
@@ -46,13 +64,18 @@
     },
     {
       "name": "eth_syncing",
+      "settings": {
+        "local": true,
+        "local-result": false
+      },
       "params": []
     },
     {
       "name": "eth_blockNumber",
       "settings": {
         "enforce-integrity": true,
-        "cacheable": false
+        "cacheable": false,
+        "local-handler": "provider-head"
       },
       "params": []
     },
@@ -245,10 +268,42 @@
     },
     {
       "name": "eth_coinbase",
+      "settings": {
+        "local": true,
+        "local-result": "0x0000000000000000000000000000000000000000"
+      },
       "params": []
     },
     {
       "name": "eth_accounts",
+      "settings": {
+        "local": true,
+        "local-result": []
+      },
+      "params": []
+    },
+    {
+      "name": "eth_mining",
+      "settings": {
+        "local": true,
+        "local-result": false
+      },
+      "params": []
+    },
+    {
+      "name": "eth_hashrate",
+      "settings": {
+        "local": true,
+        "local-result": "0x0"
+      },
+      "params": []
+    },
+    {
+      "name": "rpc_modules",
+      "settings": {
+        "local": true,
+        "local-handler": "rpc-modules"
+      },
       "params": []
     },
     {

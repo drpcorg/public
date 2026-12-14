@@ -1,0 +1,25 @@
+{
+  "openrpc": "1.0.0",
+  "info": {
+    "title": "Celestia consensus node Tendermint RPC methods",
+    "version": "1.0.0"
+  },
+  "spec": {
+    "name": "celestia-tendermint",
+    "api-connectors": ["tendermint"],
+    "type": "plain"
+  },
+  "spec-imports": [
+    "cosmos-tendermint"
+  ],
+  "methods": [
+    {
+      "name": "health",
+      "settings": {
+        "local": false,
+        "local-result": null
+      },
+      "params": []
+    }
+  ]
+}

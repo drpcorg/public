@@ -10,7 +10,7 @@ JSON files under [`pkg/methods/specs/`](../pkg/methods/specs/) are embedded into
 
 Each file declares one *named spec*. The spec name (`spec.name`) is what `chains.yaml` references to attach a spec to a chain.
 
-Every spec in the directory is loaded and validated, including specs that no chain and no bundle imports. Such *extension specs* (for example a websocket-only spec with a subscription only one consumer serves) are attached by name: `chains.yaml` lists them in `extra-method-specs` next to `method-spec`, in a protocol's `settings` or on a chain, resolved the same way as `method-spec` (the chain-level key wins). nodecore and dshackle ignore `extra-method-specs`.
+Every spec in the directory is loaded and validated, including specs that no chain and no bundle imports. Such *extension specs* (for example a websocket-only spec with a subscription only one consumer serves) are attached by name: `chains.yaml` lists them in `extra-method-specs` next to `method-spec`, in the `chain-settings.default` block, a protocol's `settings` or on a chain, resolved the same way as `method-spec` (the chain-level key wins; a list replaces the one it overrides, so repeat `drpc` when overriding the default). nodecore and dshackle ignore `extra-method-specs`.
 
 ## Spec file structure
 
@@ -303,7 +303,11 @@ The resulting `eth` spec carries every method declared by `eth-json-rpc` plus ev
 
 The `tron` bundle is the multi-transport example: it composes `tron-json-rpc` (Ethereum-compatible `/jsonrpc`), `tron-rest` (the canonical `/wallet/*` HTTP API), `tron-rest-solidity` (a `rest-additional` mirror over `/walletsolidity/*` for confirmed-only reads), and the gRPC equivalents `tron-grpc` (`protocol.Wallet` on `grpc`), `tron-grpc-solidity` (`protocol.WalletSolidity` on `grpc-additional`) and `tron-grpc-database` (`protocol.Database`, served by java-tron on every gRPC port, hence declared on both). The resulting `tron` spec carries methods across five connectors at once.
 
-A bundle can also import other bundles: `astar` is `["eth", "polkadot"]`, because an Astar node serves the EVM RPC and the substrate RPC from the same endpoint. Both halves keep their own behaviour — the eth methods stay cacheable with their tag parsers, the polkadot methods stay `cacheable: false` — and both subscription families end up in the ws `sub` group. Same-level imports may not define the same method name, so this composition only works because the eth and polkadot method sets are disjoint. `cosmos-evm` is the same shape over `["eth", "cosmos"]`, for Cosmos SDK chains with an EVM module (Injective and the like) whose nodes expose the EVM JSON-RPC alongside the Tendermint RPC, LCD REST and gRPC endpoints. Point any such chain at it via `method-spec: "cosmos-evm"`.
+A bundle can also import other bundles: `cosmos-evm` is `["eth", "cosmos"]`, for Cosmos SDK chains with an EVM module (Injective and the like) whose nodes expose the EVM JSON-RPC alongside the Tendermint RPC, LCD REST and gRPC endpoints. Both halves keep their own behaviour — the eth methods stay cacheable with their tag parsers, the cosmos methods stay `cacheable: false`. Same-level imports may not define the same method name, so this composition only works because the two method sets are disjoint. Point any such chain at it via `method-spec: "cosmos-evm"`.
+
+`astar` imports `["eth", "polkadot"]` the same way, because an Astar node serves the EVM RPC and the substrate RPC from the same endpoint, but it is a plain `json-rpc` + `websocket` spec so it can re-declare `system_health` as forwarded (not `local`). `celestia` imports `celestia-tendermint` (a plain spec over `cosmos-tendermint` that forwards `health`), `cosmos-rest` and `cosmos-grpc` instead of the whole `cosmos` bundle for the same reason.
+
+`monad` and `robinhood` import `eth` and clear the `provider-head` handler of `eth_blockNumber`: those nodes must answer it themselves. `drpc` is imported by nothing; it holds `drpc_unruggable` and every chain gets it through `extra-method-specs` in the `chains.yaml` defaults.
 
 ## Shipped specs
 
@@ -327,9 +331,8 @@ The `specs` package embeds the specs below (see [`pkg/methods/specs/`](../pkg/me
 | `cosmos` | `cosmos-tendermint`, `cosmos-rest`, `cosmos-grpc` |
 | `sui` | `sui-grpc` |
 | `polkadot` | `polkadot-json-rpc`, `polkadot-websocket` |
-| `astar` | `eth`, `polkadot` |
 | `cosmos-evm` | `eth`, `cosmos` |
-| `celestia` | `celestia-json-rpc`, `celestia-websocket`, `celestia-grpc`, `cosmos` |
+| `celestia` | `celestia-json-rpc`, `celestia-websocket`, `celestia-grpc`, `celestia-tendermint`, `cosmos-rest`, `cosmos-grpc` |
 
 ### Plain specs
 
@@ -337,10 +340,10 @@ Grouped by the transports they declare:
 
 | `api-connectors` | Specs |
 | --- | --- |
-| `json-rpc`, `websocket` | `arbitrum`, `avail`, `cronos_zkevm`, `eth-json-rpc`, `fantom`, `filecoin`, `harmony_0`, `harmony_1`, `hyperliquid-eth`, `klaytn-json-rpc`, `linea`, `mantle`, `optimism`, `polkadot-json-rpc`, `polygon`, `polygon_zkevm`, `rootstock`, `scroll`, `sei`, `solana-json-rpc`, `viction`, `zk` |
+| `json-rpc`, `websocket` | `arbitrum`, `astar`, `avail`, `cronos_zkevm`, `drpc`, `eth-json-rpc`, `fantom`, `filecoin`, `harmony_0`, `harmony_1`, `hyperliquid-eth`, `klaytn-json-rpc`, `linea`, `mantle`, `monad`, `optimism`, `polkadot-json-rpc`, `polygon`, `polygon_zkevm`, `robinhood`, `rootstock`, `scroll`, `sei`, `solana-json-rpc`, `viction`, `zk` |
 | `json-rpc` | `algorand-json-rpc`, `aztec`, `bitcoin-json-rpc`, `celestia-json-rpc`, `near-json-rpc`, `starknet-json-rpc`, `stellar-json-rpc`, `tron-json-rpc` |
 | `websocket` | `celestia-websocket`, `eth-websocket`, `klaytn-websocket`, `polkadot-websocket`, `solana-websocket` |
-| `tendermint` | `cosmos-tendermint` |
+| `tendermint` | `celestia-tendermint`, `cosmos-tendermint` |
 | `rest` | `algorand-rest`, `aptos`, `cosmos-rest`, `eth-beacon-chain`, `stellar-horizon`, `ton-http-v2`, `tron-rest` |
 | `rest-indexer` | `ton-index-v3` |
 | `grpc` | `celestia-grpc`, `cosmos-grpc`, `sui-grpc`, `tron-grpc` |
