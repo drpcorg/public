@@ -307,7 +307,7 @@ A bundle can also import other bundles: `cosmos-evm` is `["eth", "cosmos"]`, for
 
 `astar` imports `["eth", "polkadot"]` the same way, because an Astar node serves the EVM RPC and the substrate RPC from the same endpoint, but it is a plain `json-rpc` + `websocket` spec so it can re-declare `system_health` as forwarded (not `local`). `celestia` imports `celestia-tendermint` (a plain spec over `cosmos-tendermint` that forwards `health`), `cosmos-rest` and `cosmos-grpc` instead of the whole `cosmos` bundle for the same reason.
 
-`monad` and `robinhood` import `eth` and clear the `provider-head` handler of `eth_blockNumber`: those nodes must answer it themselves. `drpc` is imported by nothing; it holds `drpc_unruggable` and every chain gets it through `extra-method-specs` in the `chains.yaml` defaults.
+`monad` and `robinhood` import `eth` and clear the `provider-head` handler of `eth_blockNumber`: those nodes must answer it themselves. `drpc` is imported by nothing; it holds `drpc_unruggable` and every chain gets it through `extra-method-specs` in the `chains.yaml` defaults. `hyperliquid-websocket` (`hl_subscribe`) and `polkadot-legacy-websocket` (`transaction_unstable_submitAndWatch`) are imported by nothing either: dRPC serves those subscriptions, so only the `hyperliquid` protocol, `astar` and the polkadot-type protocols attach them in `chains.yaml`, and `tron` attaches `eth-websocket` the same way, keeping the `tron` bundle without a websocket connector for nodecore.
 
 ## Shipped specs
 
@@ -342,7 +342,7 @@ Grouped by the transports they declare:
 | --- | --- |
 | `json-rpc`, `websocket` | `arbitrum`, `astar`, `avail`, `cronos_zkevm`, `drpc`, `eth-json-rpc`, `fantom`, `filecoin`, `harmony_0`, `harmony_1`, `hyperliquid-eth`, `klaytn-json-rpc`, `linea`, `mantle`, `monad`, `optimism`, `polkadot-json-rpc`, `polygon`, `polygon_zkevm`, `robinhood`, `rootstock`, `scroll`, `sei`, `solana-json-rpc`, `viction`, `zk` |
 | `json-rpc` | `algorand-json-rpc`, `aztec`, `bitcoin-json-rpc`, `celestia-json-rpc`, `near-json-rpc`, `starknet-json-rpc`, `stellar-json-rpc`, `tron-json-rpc` |
-| `websocket` | `celestia-websocket`, `eth-websocket`, `klaytn-websocket`, `polkadot-websocket`, `solana-websocket` |
+| `websocket` | `celestia-websocket`, `eth-websocket`, `hyperliquid-websocket`, `klaytn-websocket`, `polkadot-legacy-websocket`, `polkadot-websocket`, `solana-websocket` |
 | `tendermint` | `celestia-tendermint`, `cosmos-tendermint` |
 | `rest` | `algorand-rest`, `aptos`, `cosmos-rest`, `eth-beacon-chain`, `stellar-horizon`, `ton-http-v2`, `tron-rest` |
 | `rest-indexer` | `ton-index-v3` |

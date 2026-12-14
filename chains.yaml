@@ -882,6 +882,7 @@ chain-settings:
       label: Vara Network
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         currency: VARA
         expected-block-time: 3s
         options:
@@ -1878,6 +1879,7 @@ chain-settings:
       label: Avail
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 3s
         options:
           validate-peers: false
@@ -1939,6 +1941,7 @@ chain-settings:
       type: eth
       settings:
         method-spec: "tron"
+        extra-method-specs: ["drpc", "eth-websocket"]
         support-safe-block-tag: false
         options:
           validate-peers: false
@@ -2025,6 +2028,7 @@ chain-settings:
       label: Polkadot
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 3s
         options:
           validate-peers: false
@@ -2042,6 +2046,7 @@ chain-settings:
       label: Kusama
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 3s
         options:
           validate-peers: false
@@ -2693,6 +2698,7 @@ chain-settings:
       type: eth
       settings:
         method-spec: "hyperliquid"
+        extra-method-specs: ["drpc", "hyperliquid-websocket"]
         expected-block-time: 200ms
         options:
           validate-peers: false
@@ -3732,6 +3738,7 @@ chain-settings:
       label: Polymesh
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         lags:
           syncing: 10
@@ -3753,6 +3760,7 @@ chain-settings:
       label: Westend
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         lags:
           syncing: 10
@@ -3768,6 +3776,7 @@ chain-settings:
       label: Westend Asset Hub
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         lags:
           syncing: 10
@@ -3783,6 +3792,7 @@ chain-settings:
       label: Paseo
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         lags:
           syncing: 10
@@ -3798,6 +3808,7 @@ chain-settings:
       label: Paseo Asset Hub
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         lags:
           syncing: 10
@@ -3813,6 +3824,7 @@ chain-settings:
       label: Polkadot Asset Hub
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         lags:
           syncing: 10
@@ -3828,6 +3840,7 @@ chain-settings:
       label: ZkVerify
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         lags:
           syncing: 10
@@ -4363,6 +4376,7 @@ chain-settings:
       type: eth
       settings:
         method-spec: "astar"
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         options:
           validate-peers: false
