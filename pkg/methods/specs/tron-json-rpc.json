@@ -9,6 +9,10 @@
     "api-connectors": ["json-rpc"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]},
+    "missing-block": {"error": {"code": -32000, "message": "header not found"}}
+  },
   "methods": [
     {
       "name": "web3_clientVersion",
@@ -93,14 +97,19 @@
       
       "params": [],
       "settings": {
-        "bound": {"type": "block"}
+        "bound": {"type": "block"},
+        "missing-block": {"result": null},
+        "empty-result": {"values": [null, "0x"], "check": "pruned-block-body"},
+        "result-block-field": ".number"
       }
     },
     {
       "name": "eth_getBlockByNumber",
       "settings": {
         "bound": {"type": "block"},
-        "enforce-integrity": true
+        "enforce-integrity": true,
+        "missing-block": {"result": null},
+        "empty-result": {"values": [null, "0x"], "check": "pruned-block-body"}
       },
       "params": [],
       "tag-parser": {
@@ -112,7 +121,8 @@
       "name": "eth_getBlockTransactionCountByHash",
       "params": [],
       "settings": {
-        "bound": {"type": "block"}
+        "bound": {"type": "block"},
+        "missing-block": {"result": null}
       }
     },
     {
@@ -123,7 +133,8 @@
         "path": ".[0]"
       },
       "settings": {
-        "bound": {"type": "block"}
+        "bound": {"type": "block"},
+        "missing-block": {"result": null}
       }
     },
     {
@@ -135,14 +146,17 @@
       },
       "params": [],
       "settings": {
-        "bound": {"type": "tx", "require": "not-pruned"}
+        "bound": {"type": "tx", "require": "not-pruned"},
+        "result-block-field": ".blockNumber"
       }
     },
     {
       "name": "eth_getTransactionByBlockHashAndIndex",
       "params": [],
       "settings": {
-        "bound": {"type": "block"}
+        "bound": {"type": "block"},
+        "missing-block": {"result": null},
+        "result-block-field": ".blockNumber"
       }
     },
     {
@@ -153,7 +167,8 @@
         "path": ".[0]"
       },
       "settings": {
-        "bound": {"type": "block"}
+        "bound": {"type": "block"},
+        "missing-block": {"result": null}
       }
     },
     {
@@ -165,7 +180,8 @@
       },
       "params": [],
       "settings": {
-        "bound": {"type": "receipts", "require": "not-pruned"}
+        "bound": {"type": "receipts", "require": "not-pruned"},
+        "result-block-field": ".blockNumber"
       }
     },
     {
@@ -176,7 +192,10 @@
         "path": ".[0]"
       },
       "settings": {
-        "bound": {"type": "receipts"}
+        "bound": {"type": "receipts"},
+        "missing-block": {"result": null},
+        "empty-result": {"values": [null, "0x", []], "uncertain": true},
+        "result-block-field": ".[0].blockNumber"
       }
     },
     {
@@ -187,7 +206,8 @@
         "path": ".[1]"
       },
       "settings": {
-        "bound": {"type": "state"}
+        "bound": {"type": "state"},
+        "fixes": {"request": ["default-block-tag"]}
       }
     },
     {
@@ -198,7 +218,8 @@
         "path": ".[2]"
       },
       "settings": {
-        "bound": {"type": "state"}
+        "bound": {"type": "state"},
+        "fixes": {"request": ["default-block-tag"]}
       }
     },
     {
@@ -209,7 +230,8 @@
         "path": ".[1]"
       },
       "settings": {
-        "bound": {"type": "state"}
+        "bound": {"type": "state"},
+        "fixes": {"request": ["default-block-tag"]}
       }
     },
     {
@@ -220,7 +242,8 @@
         "path": ".[1]"
       },
       "settings": {
-        "bound": {"type": "state"}
+        "bound": {"type": "state"},
+        "fixes": {"request": ["default-block-tag"]}
       }
     },
     {
@@ -236,7 +259,12 @@
       "params": [],
       "settings": {
         "bound": {"type": "logs", "require": "range"},
-        "cacheable": false
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", []], "uncertain": true},
+        "missing-block": {"error": {"code": -32602, "message": "block range extends beyond current head block"}},
+        "fixes": {"request": ["clamp-logs-to-head"]},
+        "stream-response": true,
+        "result-block-field": ".[0].blockNumber"
       },
       "tag-parser": {
         "type": "object",
@@ -251,7 +279,8 @@
         "sticky": {
           "create-sticky": true
         },
-        "cacheable": false
+        "cacheable": false,
+        "fixes": {"request": ["clamp-logs-to-head"]}
       },
       "params": []
     },

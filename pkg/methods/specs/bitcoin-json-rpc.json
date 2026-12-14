@@ -9,6 +9,9 @@
     "api-connectors": ["json-rpc"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "getblock",

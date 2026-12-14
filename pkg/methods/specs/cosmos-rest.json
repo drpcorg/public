@@ -11,6 +11,9 @@
     ],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "GET#/cosmos/base/tendermint/v1beta1/node_info",

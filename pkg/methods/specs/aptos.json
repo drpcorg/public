@@ -9,6 +9,10 @@
     "api-connectors": ["rest"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]},
+    "missing-block": {"handler": "aptos"}
+  },
   "methods": [
     { "name": "GET#/v1", "params": [], "settings": { "cacheable": false } },
     { "name": "GET#/v1/-/healthy", "params": [], "settings": { "cacheable": false } },

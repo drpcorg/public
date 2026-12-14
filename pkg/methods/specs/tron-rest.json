@@ -9,6 +9,9 @@
     "api-connectors": ["rest"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "POST#/wallet/getaccount",

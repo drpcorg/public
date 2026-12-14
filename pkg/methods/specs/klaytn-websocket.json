@@ -12,6 +12,9 @@
   "spec-imports": [
     "eth-websocket"
   ],
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "klay_subscribe",

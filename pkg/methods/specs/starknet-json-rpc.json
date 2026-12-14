@@ -9,6 +9,9 @@
     "api-connectors": ["json-rpc"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "starknet_getBlockWithTxHashes",
@@ -110,7 +113,8 @@
       "name": "starknet_getEvents",
       "params": [],
       "settings": {
-        "cacheable": false
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"events": []}]}
       }
     },
     {

@@ -9,6 +9,9 @@
     "api-connectors": ["json-rpc", "websocket"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "getAccountInfo",
@@ -42,7 +45,8 @@
       "name": "getBlock",
       "params": [],
       "settings": {
-        "bound": {"type": "slot"}
+        "bound": {"type": "slot"},
+        "missing-block": {"error": {"code": -32004, "message": "Block not available for slot {height}"}}
       }
     },
     {
@@ -92,7 +96,8 @@
       "params": [],
       "settings": {
         "bound": {"type": "slot"},
-        "cacheable": false
+        "cacheable": false,
+        "missing-block": {"error": {"code": -32004, "message": "Block not available for slot {height}"}}
       }
     },
     {
@@ -260,7 +265,8 @@
       "params": [],
       "settings": {
         "bound": {"type": "slot"},
-        "cacheable": false
+        "cacheable": false,
+        "stream-response": true
       }
     },
     {
@@ -289,7 +295,8 @@
       "params": [],
       "settings": {
         "bound": {"type": "slot", "require": "not-pruned"},
-        "cacheable": false
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", []]}
       }
     },
     {
@@ -413,7 +420,9 @@
       "name": "getTransaction",
       "params": [],
       "settings": {
-        "bound": {"type": "slot", "require": "not-pruned"}
+        "bound": {"type": "slot", "require": "not-pruned"},
+        "empty-result": {"values": [null, "0x"], "check": "solana-incomplete-tx"},
+        "stream-response": false
       }
     },
     {

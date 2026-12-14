@@ -9,6 +9,10 @@
     "api-connectors": ["json-rpc"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]},
+    "missing-block": {"handler": "near"}
+  },
   "methods": [
     {
       "name": "block",

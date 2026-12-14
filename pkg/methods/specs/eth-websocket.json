@@ -9,6 +9,10 @@
     "api-connectors": ["websocket"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]},
+    "missing-block": {"error": {"code": -32000, "message": "header not found"}}
+  },
   "methods": [
     {
       "name": "eth_subscribe",

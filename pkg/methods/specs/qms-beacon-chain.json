@@ -11,6 +11,9 @@
     ],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "GET#/eth/v1/beacon/headers",
@@ -28,7 +31,9 @@
       "params": [],
       "settings": {
         "bound": {"type": "block"},
-        "cacheable": false
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}]},
+        "missing-block": {"http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
@@ -40,7 +45,9 @@
       "params": [],
       "settings": {
         "bound": {"type": "block"},
-        "cacheable": false
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}]},
+        "missing-block": {"http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
@@ -52,7 +59,9 @@
       "params": [],
       "settings": {
         "bound": {"type": "block"},
-        "cacheable": false
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}]},
+        "missing-block": {"http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
@@ -64,7 +73,9 @@
       "params": [],
       "settings": {
         "bound": {"type": "block"},
-        "cacheable": false
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}]},
+        "missing-block": {"http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
@@ -76,7 +87,9 @@
       "params": [],
       "settings": {
         "bound": {"type": "block"},
-        "cacheable": false
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}]},
+        "missing-block": {"http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {

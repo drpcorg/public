@@ -12,6 +12,10 @@
   "spec-imports": [
     "eth"
   ],
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]},
+    "missing-block": {"error": {"code": -32000, "message": "header not found"}}
+  },
   "methods": [
     {
       "name": "hmy_getStakingTransactionByBlockHashAndIndex",

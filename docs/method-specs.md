@@ -149,7 +149,7 @@ Every key is shown for reference; some exclude each other. The keys from `bound`
   - `uncertain` (bool) — an empty answer from one provider is not trusted: ask others before returning it. Needs `values` or `check`.
   - `null-as` (JSON value) — a `null` result is replaced by this value before it is returned, e.g. `[]`.
   - At least one of `values`, `check`, `null-as` is required.
-- `missing-block` (object) — the answer when no provider has the requested height yet (past the head). Exactly one of:
+- `missing-block` (object) — the answer when no provider has the requested height yet (at or past the head; a `body` with a non-2xx `http-status` answers any height). Exactly one of:
   - `result` (JSON value) — a successful JSON-RPC result, `null` included.
   - `error` (`{"code": int, "message": string}`) — a JSON-RPC error. `{height}` in the message is replaced by the requested height.
   - `body` (JSON value) with optional `http-status` (**_Default_**: 200) — a REST answer.
