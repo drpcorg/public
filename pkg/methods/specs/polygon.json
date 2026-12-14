@@ -71,13 +71,6 @@
         "cacheable": false
       },
       "params": []
-    },
-    {
-      "name": "eth_getLogs",
-      "settings": {
-        "empty-result": {"values": [null, "0x", []], "uncertain": true, "null-as": []},
-        "missing-block": {"error": {"code": -32602, "message": "block range extends beyond current head block"}}
-      }
     }
   ]
 }

@@ -274,7 +274,6 @@ chain-settings:
       label: BNB Smart Chain
       type: eth
       settings:
-        method-spec: "bsc"
         expected-block-time: 750ms
         allow-pruning-requirement: true
         mev-critical: true
