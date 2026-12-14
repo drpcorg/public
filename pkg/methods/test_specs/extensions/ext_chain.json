@@ -1,0 +1,11 @@
+{
+  "spec": {"name": "ext-chain", "api-connectors": ["json-rpc", "websocket"], "type": "plain"},
+  "spec-imports": ["ext"],
+  "methods": [
+    {"name": "eth_getLogs", "settings": {"bound": {"type": "state"}, "tags": []}},
+    {"name": "eth_call", "settings": {"tags": ["archive-only"], "fixes": null}},
+    {"name": "eth_blockNumber", "settings": {"local-handler": ""}},
+    {"name": "net_peerCount", "settings": {"local": false, "local-result": null}},
+    {"name": "eth_accounts", "settings": {"local-result": ["0x1"]}}
+  ]
+}

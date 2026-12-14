@@ -1,0 +1,18 @@
+{
+  "spec": {"name": "ext-ws", "api-connectors": ["websocket"], "type": "plain"},
+  "methods": [
+    {
+      "name": "eth_subscribe",
+      "settings": {
+        "cacheable": false,
+        "subscription": {
+          "is-subscribe": true,
+          "method": "eth_subscription",
+          "unsubscribe-method": "eth_unsubscribe",
+          "topics": ["newHeads", "logs"],
+          "id-format": "number"
+        }
+      }
+    }
+  ]
+}

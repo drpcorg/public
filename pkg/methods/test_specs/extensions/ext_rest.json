@@ -1,0 +1,18 @@
+{
+  "spec": {"name": "ext-rest", "api-connectors": ["rest"], "type": "plain"},
+  "methods": [
+    {
+      "name": "GET#/eth/v2/beacon/blocks/*",
+      "tag-parser": {"type": "decoder", "decoder": "block"},
+      "settings": {
+        "bound": {"type": "block", "with-body": true},
+        "missing-block": {"http-status": 404, "body": {"code": 404, "message": "NOT_FOUND: beacon block"}}
+      }
+    },
+    {
+      "name": "POST#/wallet/gettransactioncountbyblocknum",
+      "tag-parser": {"type": "decoder", "decoder": "tron-block-num"},
+      "settings": {"missing-block": {"body": {"count": 0}}}
+    }
+  ]
+}

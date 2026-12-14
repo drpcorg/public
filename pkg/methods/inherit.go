@@ -74,6 +74,10 @@ func (m *MethodSettings) UnmarshalJSON(data []byte) error {
 	}
 	*m = MethodSettings(settings)
 	m.present = keys
+	// null clears an inherited value, so a null local result reads as absent.
+	if isJSONNull(m.LocalResult) {
+		m.LocalResult = nil
+	}
 	return nil
 }
 

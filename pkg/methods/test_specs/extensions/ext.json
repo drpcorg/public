@@ -1,0 +1,55 @@
+{
+  "spec": {"name": "ext", "api-connectors": ["json-rpc", "websocket"], "type": "plain"},
+  "defaults": {
+    "missing-block": {"error": {"code": -32000, "message": "header not found"}},
+    "empty-result": {"values": [null, "0x"]}
+  },
+  "methods": [
+    {
+      "name": "eth_getLogs",
+      "tag-parser": {"type": "blockRange", "path": ".[0] | {from: .fromBlock, to: .toBlock}"},
+      "settings": {
+        "bound": {"type": "logs", "require": "range"},
+        "empty-result": {"values": [[], null], "uncertain": true},
+        "missing-block": {"error": {"code": -32602, "message": "block range extends beyond current head block"}},
+        "router": "logs",
+        "workload": "logs",
+        "fixes": {"request": ["clamp-logs-to-head"]},
+        "result-block-field": ".[0].blockNumber",
+        "stream-response": true,
+        "tags": ["validate-params"]
+      }
+    },
+    {
+      "name": "eth_call",
+      "tag-parser": {"type": "blockRef", "path": ".[1]"},
+      "settings": {
+        "bound": {"type": "state"},
+        "router": "call",
+        "workload": "call",
+        "fixes": {"request": ["default-block-tag", "input-to-data"]},
+        "tags": ["head-only", "flashblocks"]
+      }
+    },
+    {
+      "name": "eth_getBlockByNumber",
+      "settings": {
+        "missing-block": {"result": null},
+        "empty-result": {"check": "pruned-block-body"}
+      }
+    },
+    {"name": "net_peerCount", "settings": {"local": true, "local-result": "0x2a"}},
+    {"name": "eth_accounts", "settings": {"local": true, "local-result": [ ]}},
+    {"name": "system_health", "settings": {"local": true, "local-result": {"peers": 15, "isSyncing": false}}},
+    {"name": "eth_blockNumber", "settings": {"local-handler": "provider-head", "bound": {"type": "block", "require": "head"}}},
+    {
+      "name": "getBalance",
+      "tag-parser": {"type": "decoder", "decoder": "solana-configuration", "path": ".[1]"},
+      "settings": {"bound": {"type": "slot"}, "tags": ["volatile"]}
+    },
+    {"name": "query", "settings": {"missing-block": {"handler": "near"}}},
+    {"name": "eth_getBlockReceipts", "settings": {"missing-block": null, "bound": {"type": "none"}}},
+    {"name": "eth_sendBundle", "settings": {"tags": ["write", "bundle"], "stream-response": false, "empty-result": {"null-as": []}}},
+    {"name": "node_getBlock", "settings": {"fixes": {"response": ["neither-result-nor-error-as-null"]}}}
+  ]
+}

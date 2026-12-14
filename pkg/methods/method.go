@@ -2,6 +2,7 @@ package specs
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"slices"
@@ -33,6 +34,19 @@ type Method struct {
 	local            bool
 	dispatch         DispatchPolicy
 	grpcCallType     GrpcCallType
+
+	tagParser        *TagParser
+	bound            *Bound
+	emptyResult      *EmptyResult
+	missingBlock     *MissingBlock
+	localResult      json.RawMessage
+	localHandler     LocalHandler
+	tags             []MethodTag
+	workload         Workload
+	router           Router
+	fixes            Fixes
+	streamResponse   *bool
+	resultBlockField string
 
 	// own is the entry as declared, data is own completed by inheritance.
 	own  *MethodData
@@ -152,9 +166,114 @@ func (m *Method) GrpcCallType() GrpcCallType {
 	return m.grpcCallType
 }
 
+// TagParserType is "" when the method has no tag-parser.
+func (m *Method) TagParserType() ParserReturnType {
+	if m.tagParser == nil {
+		return ""
+	}
+	return m.tagParser.ReturnType
+}
+
+func (m *Method) TagParserPath() string {
+	if m.tagParser == nil {
+		return ""
+	}
+	return m.tagParser.Path
+}
+
+// TagDecoder names the consumer decoder of a "decoder" tag-parser.
+func (m *Method) TagDecoder() string {
+	if m.tagParser == nil {
+		return ""
+	}
+	return m.tagParser.Decoder
+}
+
+// TagParserArgIndex returns N when the tag-parser path is ".[N]".
+func (m *Method) TagParserArgIndex() (int, bool) {
+	return m.tagParser.argIndexOrNil()
+}
+
+// Bound reports the bound check; Require is never empty except for type none.
+func (m *Method) Bound() (Bound, bool) {
+	if m.bound == nil {
+		return Bound{}, false
+	}
+	return *m.bound, true
+}
+
+// EmptyResult values are compacted JSON and must not be modified.
+func (m *Method) EmptyResult() (EmptyResult, bool) {
+	if m.emptyResult == nil {
+		return EmptyResult{}, false
+	}
+	return *m.emptyResult, true
+}
+
+// MissingBlock result and body are compacted JSON and must not be modified.
+func (m *Method) MissingBlock() (MissingBlock, bool) {
+	if m.missingBlock == nil {
+		return MissingBlock{}, false
+	}
+	return *m.missingBlock, true
+}
+
+// LocalResult is the compacted static result of a local method.
+func (m *Method) LocalResult() (json.RawMessage, bool) {
+	if m.localResult == nil {
+		return nil, false
+	}
+	return slices.Clone(m.localResult), true
+}
+
+func (m *Method) LocalHandler() LocalHandler {
+	return m.localHandler
+}
+
+func (m *Method) Tags() []MethodTag {
+	return slices.Clone(m.tags)
+}
+
+func (m *Method) HasTag(tag MethodTag) bool {
+	return slices.Contains(m.tags, tag)
+}
+
+func (m *Method) Workload() Workload {
+	return m.workload
+}
+
+func (m *Method) Router() Router {
+	return m.router
+}
+
+func (m *Method) Fixes() Fixes {
+	return Fixes{Request: slices.Clone(m.fixes.Request), Response: slices.Clone(m.fixes.Response)}
+}
+
+func (m *Method) HasRequestFix(fix RequestFix) bool {
+	return slices.Contains(m.fixes.Request, fix)
+}
+
+func (m *Method) HasResponseFix(fix ResponseFix) bool {
+	return slices.Contains(m.fixes.Response, fix)
+}
+
+// StreamResponse reports the stream-response setting and whether the spec sets it.
+func (m *Method) StreamResponse() (stream bool, ok bool) {
+	if m.streamResponse == nil {
+		return false, false
+	}
+	return *m.streamResponse, true
+}
+
+// ResultBlockField is a gojq path to the block number in the result.
+func (m *Method) ResultBlockField() string {
+	return m.resultBlockField
+}
+
 func fromMethodData(methodData *MethodData, apiConnectorTypes []ApiConnectorType) (*Method, error) {
 	var parser *jqParser
-	if methodData.TagParser != nil {
+	if methodData.TagParser != nil && methodData.TagParser.Path != "" {
 		jqQuery, err := gojq.Parse(methodData.TagParser.Path)
 		if err != nil {
 			return nil, fmt.Errorf("couldn't parse a jq path of method %s - %s", methodData.Name, err.Error())
@@ -191,7 +310,7 @@ func fromMethodData(methodData *MethodData, apiConnectorTypes []ApiConnectorType
 		}
 		if methodData.Settings.Sticky != nil {
 			sticky = methodData.Settings.Sticky
-			if methodData.Settings.Sticky.SendSticky && methodData.TagParser != nil {
+			if methodData.Settings.Sticky.SendSticky && methodData.TagParser != nil && methodData.TagParser.Path != "" {
 				query := fmt.Sprintf("%s = %s", methodData.TagParser.Path, newValue)
 				jqQuery, err := gojq.Parse(query)
 				if err != nil {
@@ -208,7 +327,7 @@ func fromMethodData(methodData *MethodData, apiConnectorTypes []ApiConnectorType
 		}
 	}
 
-	return &Method{
+	method := &Method{
 		own:               methodData,
 		data:              methodData,
 		enabled:           lo.Ternary(methodData.Enabled == nil, true, *methodData.Enabled),
@@ -224,7 +343,67 @@ func fromMethodData(methodData *MethodData, apiConnectorTypes []ApiConnectorType
 		sticky:            sticky,
 		Subscription:      sub,
 		apiConnectorTypes: apiConnectorTypes,
-	}, nil
+	}
+	if methodData.TagParser != nil {
+		method.tagParser = new(*methodData.TagParser)
+	}
+	if methodData.Settings != nil {
+		if err := method.setExtensions(methodData.Settings); err != nil {
+			return nil, fmt.Errorf("method %s - %s", methodData.Name, err.Error())
+		}
+	}
+	return method, nil
+}
+
+func (m *Method) setExtensions(settings *MethodSettings) error {
+	var err error
+	if settings.Bound != nil {
+		m.bound = new(*settings.Bound)
+		if m.bound.Require == "" && m.bound.Type != BoundTypeNone {
+			m.bound.Require = BoundRequireHeight
+		}
+	}
+	if settings.EmptyResult != nil {
+		emptyResult := *settings.EmptyResult
+		emptyResult.Values = make([]json.RawMessage, len(settings.EmptyResult.Values))
+		for i, value := range settings.EmptyResult.Values {
+			if emptyResult.Values[i], err = compactJSON(value); err != nil {
+				return err
+			}
+		}
+		if emptyResult.NullAs, err = compactJSON(emptyResult.NullAs); err != nil {
+			return err
+		}
+		m.emptyResult = &emptyResult
+	}
+	if settings.MissingBlock != nil {
+		missingBlock := *settings.MissingBlock
+		if missingBlock.Result, err = compactJSON(missingBlock.Result); err != nil {
+			return err
+		}
+		if missingBlock.Body, err = compactJSON(missingBlock.Body); err != nil {
+			return err
+		}
+		if missingBlock.Error != nil {
+			missingBlock.Error = new(*missingBlock.Error)
+		}
+		m.missingBlock = &missingBlock
+	}
+	if m.localResult, err = compactJSON(settings.LocalResult); err != nil {
+		return err
+	}
+	m.localHandler = settings.LocalHandler
+	m.tags = slices.Clone(settings.Tags)
+	m.workload = settings.Workload
+	m.router = settings.Router
+	if settings.Fixes != nil {
+		m.fixes = Fixes{Request: slices.Clone(settings.Fixes.Request), Response: slices.Clone(settings.Fixes.Response)}
+	}
+	if settings.StreamResponse != nil {
+		m.streamResponse = new(*settings.StreamResponse)
+	}
+	m.resultBlockField = settings.ResultBlockField
+	return nil
 }
 
 // newSpecMethod builds a loaded method: data with defaults is compiled, own is
@@ -357,7 +536,7 @@ func parseTag(ctx context.Context, name string, returnType ParserReturnType, par
 }
 
 func (m *Method) Parse(ctx context.Context, data any) MethodParam {
-	if m.parser == nil {
+	if m.parser == nil || m.parser.returnType == DecoderType {
 		return nil
 	}
 	log := zerolog.Ctx(ctx)
