@@ -153,7 +153,8 @@ Every key is shown for reference; some exclude each other. The keys from `bound`
   - `error` (`{"code": int, "message": string}`) — a JSON-RPC error. `{height}` in the message is replaced by the requested height.
   - `body` (JSON value) with optional `http-status` (**_Default_**: 200) — a REST answer.
   - `handler` (string) — a response the consumer builds: `near`, `aptos`.
-  - `any-height` (bool) — also answer a height below the head and a request without a height (`result`, `error` and `body` only; a handler decides itself).
+
+  Plus `any-height` (bool): also answer a height below the head and a request without a height. Not with `handler`, which decides itself.
 - `local-result` (JSON value) — the static result of a `local` method (`"0x2a"`, `[]`, `{"peers": 15}`). Needs `local: true`; `null` means absent, so a local method cannot answer a static `null`.
 - `local-handler` (string) — names the consumer function that answers the method without an upstream: `provider-head`, `provider-first-slot`, `chain-id`, `net-version`, `web3-sha3`, `rpc-modules`, `unruggable`. It does not imply `local`: a consumer without the handler serves the method as usual. Exclusive with `local-result`.
 - `tags` (array of strings) — routing classes, from a closed list (see [Tags](#tags)). A re-declaration that writes `tags` replaces the inherited list; `[]` clears it.
