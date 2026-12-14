@@ -17,7 +17,8 @@
         "subscription": {
           "is-subscribe": true,
           "method": "eth_subscription",
-          "unsubscribe-method": "eth_unsubscribe"
+          "unsubscribe-method": "eth_unsubscribe",
+          "topics": ["newHeads", "logs", "newPendingTransactions", "drpc_pendingTransactions"]
         }
       },
       "params": []

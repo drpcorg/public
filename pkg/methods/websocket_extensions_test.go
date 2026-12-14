@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/drpcorg/public"
@@ -117,4 +118,28 @@ func TestSameNamedSubscriptionsAgree(t *testing.T) {
 		}
 	}
 	require.Contains(t, seen, "eth_subscribe")
+}
+
+func TestSubscriptionTopicsAndIdFormat(t *testing.T) {
+	require.NoError(t, specs.NewMethodSpecLoader().Load())
+
+	for _, spec := range []string{"eth", "klaytn", "astar", "hyperliquid", "eth-websocket"} {
+		method := specs.GetSpecMethod(spec, "eth_subscribe")
+		require.NotNil(t, method, spec)
+		assert.Equal(t, []string{"newHeads", "logs", "newPendingTransactions", "drpc_pendingTransactions"}, method.Subscription.Topics(), spec)
+		assert.Empty(t, method.Subscription.IDFormat, spec)
+	}
+
+	solana := specs.GetSpecMethodsByConnectors("solana", nil)[specs.SubMethodGroup]
+	require.Len(t, solana, 6)
+	for name, method := range solana {
+		assert.Equal(t, specs.SubscriptionIDFormatNumber, method.Subscription.IDFormat, name)
+		assert.True(t, strings.HasSuffix(name, "Subscribe"), name)
+	}
+	for _, spec := range []string{"polkadot", "celestia", "hyperliquid-websocket", "polkadot-legacy-websocket"} {
+		for name, method := range specs.GetSpecMethodsByConnectors(spec, nil)[specs.SubMethodGroup] {
+			assert.Empty(t, method.Subscription.IDFormat, "%s %s", spec, name)
+			assert.Empty(t, method.Subscription.Topics(), "%s %s", spec, name)
+		}
+	}
 }
