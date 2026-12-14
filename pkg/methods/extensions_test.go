@@ -114,8 +114,6 @@ func TestExtensionSettingsAccessors(t *testing.T) {
 	stream, ok = bundle.StreamResponse()
 	assert.True(t, ok)
 	assert.False(t, stream)
-	emptyResult, _ = bundle.EmptyResult()
-	assert.Equal(t, raw(`[]`), emptyResult.NullAs)
 
 	assert.True(t, specs.GetSpecMethod("ext", "node_getBlock").HasResponseFix(specs.ResponseFixNeitherResultNorErrorAsNull))
 	assert.True(t, specs.GetSpecMethod("ext", "eth_estimateGas").HasRequestFix(specs.RequestFixParseParams))
@@ -201,10 +199,9 @@ func TestExtensionSettingsValidation(t *testing.T) {
 		{"bound unknown type", plain(`{"bound": {"type": "storage"}}`), "unknown bound.type - storage"},
 		{"bound unknown require", plain(`{"bound": {"type": "block", "require": "archive"}}`), "unknown bound.require - archive"},
 		{"bound none with require", plain(`{"bound": {"type": "none", "require": "head"}}`), "bound.type 'none' takes no require or with-body"},
-		{"empty-result without content", plain(`{"empty-result": {}}`), "empty-result needs values, check or null-as"},
+		{"empty-result without content", plain(`{"empty-result": {}}`), "empty-result needs values or check"},
 		{"empty-result unknown check", plain(`{"empty-result": {"check": "starknet-events"}}`), "unknown empty-result.check - starknet-events"},
-		{"empty-result uncertain alone", plain(`{"empty-result": {"uncertain": true, "null-as": []}}`), "empty-result.uncertain needs values or check"},
-		{"empty-result null-as null", plain(`{"empty-result": {"values": [null], "null-as": null}}`), "empty-result.null-as must be a non-null JSON value"},
+		{"empty-result uncertain alone", plain(`{"empty-result": {"uncertain": true}}`), "empty-result needs values or check"},
 		{"missing-block two kinds", plain(`{"missing-block": {"result": null, "error": {"code": 1, "message": "x"}}}`), "missing-block must set exactly one of result, error, body or handler"},
 		{"missing-block no kind", plain(`{"missing-block": {}}`), "missing-block must set exactly one of result, error, body or handler"},
 		{"missing-block status without body", plain(`{"missing-block": {"result": null, "http-status": 404}}`), "missing-block.http-status is only used with body"},

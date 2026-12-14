@@ -146,9 +146,8 @@ Every key is shown for reference; some exclude each other. The keys from `bound`
 - `empty-result` (object) — which results count as empty, so that the request is retried on another provider:
   - `values` (array of JSON values) — results that are empty, compared in compact form, e.g. `[null, "0x", [], {"data": []}]`.
   - `check` (string) — a content check the consumer implements: `pruned-block-body` (a block with transactions in its header but `"transactions":[]`), `beacon-blob-list` (a beacon blob list body without blobs), `solana-incomplete-tx` (a Solana transaction with `"innerInstructions":null`).
-  - `uncertain` (bool) — an empty answer from one provider is not trusted: ask others before returning it. Needs `values` or `check`.
-  - `null-as` (JSON value) — a `null` result is replaced by this value before it is returned, e.g. `[]`.
-  - At least one of `values`, `check`, `null-as` is required.
+  - `uncertain` (bool) — an empty answer from one provider is not trusted: ask others before returning it.
+  - At least one of `values`, `check` is required.
 - `missing-block` (object) — the answer when no provider has the requested height yet (at or past the head). Exactly one of:
   - `result` (JSON value) — a successful JSON-RPC result, `null` included.
   - `error` (`{"code": int, "message": string}`) — a JSON-RPC error. `{height}` in the message is replaced by the requested height.

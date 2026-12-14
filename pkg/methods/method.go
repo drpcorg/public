@@ -371,9 +371,6 @@ func (m *Method) setExtensions(settings *MethodSettings) error {
 				return err
 			}
 		}
-		if emptyResult.NullAs, err = compactJSON(emptyResult.NullAs); err != nil {
-			return err
-		}
 		m.emptyResult = &emptyResult
 	}
 	if settings.MissingBlock != nil {

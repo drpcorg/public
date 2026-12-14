@@ -62,7 +62,6 @@ type EmptyResult struct {
 	Values    []json.RawMessage `json:"values"`
 	Check     EmptyResultCheck  `json:"check"`
 	Uncertain bool              `json:"uncertain"`
-	NullAs    json.RawMessage   `json:"null-as"`
 }
 
 type MissingBlockHandler string
@@ -250,11 +249,8 @@ func (b *Bound) validate() error {
 }
 
 func (e *EmptyResult) validate() error {
-	if len(e.Values) == 0 && e.Check == "" && e.NullAs == nil {
-		return errors.New("empty-result needs values, check or null-as")
-	}
-	if e.Uncertain && len(e.Values) == 0 && e.Check == "" {
-		return errors.New("empty-result.uncertain needs values or check")
+	if len(e.Values) == 0 && e.Check == "" {
+		return errors.New("empty-result needs values or check")
 	}
 	for _, value := range e.Values {
 		if !json.Valid(value) {
@@ -265,9 +261,6 @@ func (e *EmptyResult) validate() error {
 		if err := checkEnum("empty-result.check", e.Check, emptyResultChecks); err != nil {
 			return err
 		}
-	}
-	if e.NullAs != nil && (!json.Valid(e.NullAs) || isJSONNull(e.NullAs)) {
-		return fmt.Errorf("empty-result.null-as must be a non-null JSON value - %s", e.NullAs)
 	}
 	return nil
 }
