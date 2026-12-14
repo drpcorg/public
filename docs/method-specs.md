@@ -161,7 +161,7 @@ Every key is shown for reference; some exclude each other. The keys from `bound`
 - `workload` (string) — the rating cluster: `call`, `logs`, `heavy`, `filter`, `trace`, `debug`, `common`. Absent: the consumer derives it (from `group` for trace/debug).
 - `router` (string) — the consumer router for the method: `call`, `logs`, `transaction-by-hash`.
 - `fixes` (object) — named request and response rewrites the consumer applies:
-  - `request`: `clamp-logs-to-head` (clamp a log filter's `toBlock` to the head), `default-block-tag` (add `latest` when the block argument is missing; needs a tag-parser with a `.[N]` path, which gives the position), `input-to-data` (rename the call object's `input` to `data`).
+  - `request`: `clamp-logs-to-head` (clamp a log filter's `toBlock` to the head), `default-block-tag` (add `latest` when the block argument is missing; needs a tag-parser with a `.[N]` path, which gives the position), `input-to-data` (rename the call object's `input` to `data`), `parse-params` (only decode the params, so a malformed request is rejected with the other fixes; every request fix decodes them).
   - `response`: `neither-result-nor-error-as-null` (an upstream error "there is neither result nor error" becomes `result: null`).
 - `stream-response` (bool) — `true` lets the consumer pass the upstream response through as a stream, `false` makes it read the whole response first; absent leaves it to the consumer.
 - `result-block-field` (string) — a [gojq](https://github.com/itchyny/gojq) path to the block number in the result (`.blockNumber`, `.number`, `.[0].blockNumber`).

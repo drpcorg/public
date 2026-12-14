@@ -118,6 +118,7 @@ func TestExtensionSettingsAccessors(t *testing.T) {
 	assert.Equal(t, raw(`[]`), emptyResult.NullAs)
 
 	assert.True(t, specs.GetSpecMethod("ext", "node_getBlock").HasResponseFix(specs.ResponseFixNeitherResultNorErrorAsNull))
+	assert.True(t, specs.GetSpecMethod("ext", "eth_estimateGas").HasRequestFix(specs.RequestFixParseParams))
 }
 
 func TestExtensionSettingsOnRestAndWebsocketSpecs(t *testing.T) {

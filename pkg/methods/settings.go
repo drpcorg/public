@@ -169,6 +169,7 @@ const (
 	RequestFixClampLogsToHead RequestFix = "clamp-logs-to-head"
 	RequestFixDefaultBlockTag RequestFix = "default-block-tag"
 	RequestFixInputToData     RequestFix = "input-to-data"
+	RequestFixParseParams     RequestFix = "parse-params"
 )
 
 type ResponseFix string
@@ -198,7 +199,7 @@ var (
 	methodTags          = []MethodTag{TagWrite, TagBundle, TagVolatile, TagValidateParams, TagProviderSwitch, TagTxLookup, TagHeadOnly, TagNativeTxDiff, TagArchiveOnly, TagArchiveHistorical, TagFlashblocks}
 	workloads           = []Workload{WorkloadCall, WorkloadLogs, WorkloadHeavy, WorkloadFilter, WorkloadTrace, WorkloadDebug, WorkloadCommon}
 	routers             = []Router{RouterCall, RouterLogs, RouterTransactionByHash}
-	requestFixes        = []RequestFix{RequestFixClampLogsToHead, RequestFixDefaultBlockTag, RequestFixInputToData}
+	requestFixes        = []RequestFix{RequestFixClampLogsToHead, RequestFixDefaultBlockTag, RequestFixInputToData, RequestFixParseParams}
 	responseFixes       = []ResponseFix{ResponseFixNeitherResultNorErrorAsNull}
 	subscriptionFormats = []SubscriptionIDFormat{SubscriptionIDFormatHex, SubscriptionIDFormatNumber}
 )

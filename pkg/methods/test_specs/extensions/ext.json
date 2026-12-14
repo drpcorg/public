@@ -50,6 +50,7 @@
     {"name": "query", "settings": {"missing-block": {"handler": "near"}}},
     {"name": "eth_getBlockReceipts", "settings": {"missing-block": null, "bound": {"type": "none"}}},
     {"name": "eth_sendBundle", "settings": {"tags": ["write", "bundle"], "stream-response": false, "empty-result": {"null-as": []}}},
-    {"name": "node_getBlock", "settings": {"fixes": {"response": ["neither-result-nor-error-as-null"]}}}
+    {"name": "node_getBlock", "settings": {"fixes": {"response": ["neither-result-nor-error-as-null"]}}},
+    {"name": "eth_estimateGas", "settings": {"fixes": {"request": ["parse-params"]}}}
   ]
 }
