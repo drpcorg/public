@@ -373,15 +373,15 @@ chain-settings:
           priority: 1
           code: ZKS_SEPOLIA
           grpcId: 10046
-          chain-id: 0x12c
+          chain-id: 0x138
           short-names: [zksync-sepolia]
           lower-bounds:
             tx:
               block: 1
-              hash: "0xf268b33d93368b25ead3f7c8e0eeb2aacc3c09331eeb447df238ada4bf3a94f5"
+              hash: "0xf3671af90748aeff381952a5e56e8c254f7d843641a8b2105d3dbd9c4d548e58"
             receipts:
               block: 1
-              hash: "0xf268b33d93368b25ead3f7c8e0eeb2aacc3c09331eeb447df238ada4bf3a94f5"
+              hash: "0xf3671af90748aeff381952a5e56e8c254f7d843641a8b2105d3dbd9c4d548e58"
     - id: base
       label: Base
       type: eth

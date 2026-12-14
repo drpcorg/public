@@ -226,9 +226,9 @@
     name: Ether
     symbol: ETH
     decimals: 18
-  chain-id: 300
+  chain-id: 312
   explorers:
-    - https://zksync-sepolia.blockscout.com
+    - https://block-explorer.zksync-era-testnet.zksync.dev
 - currency:
     name: filecoin
     symbol: FIL
