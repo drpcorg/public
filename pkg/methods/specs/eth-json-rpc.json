@@ -17,6 +17,7 @@
       "name": "eth_getFilterChanges",
       "group": "filter",
       "settings": {
+        "workload": "filter",
         "sticky": {
           "send-sticky": true
         },
@@ -32,6 +33,7 @@
       "name": "eth_getFilterLogs",
       "group": "filter",
       "settings": {
+        "workload": "filter",
         "sticky": {
           "send-sticky": true
         },
@@ -62,6 +64,7 @@
       "name": "eth_newFilter",
       "group": "filter",
       "settings": {
+        "workload": "filter",
         "bound": {"type": "block", "require": "range"},
         "sticky": {
           "create-sticky": true
@@ -199,6 +202,7 @@
       "group": "debug",
       "params": [],
       "settings": {
+        "workload": "common",
         "cacheable": false
       }
     },
@@ -217,6 +221,9 @@
     },
     {
       "name": "debug_traceBlock",
+      "settings": {
+        "tags": ["validate-params"]
+      },
       "group": "debug",
       "params": []
     },
@@ -225,6 +232,7 @@
       "group": "debug",
       "params": [],
       "settings": {
+        "tags": ["validate-params"],
         "bound": {"type": "state", "with-body": true}
       }
     },
@@ -237,6 +245,7 @@
         "path": ".[0]"
       },
       "settings": {
+        "tags": ["validate-params"],
         "bound": {"type": "state", "with-body": true}
       }
     },
@@ -249,6 +258,7 @@
         "path": ".[1]"
       },
       "settings": {
+        "tags": ["validate-params"],
         "bound": {"type": "state"}
       }
     },
@@ -274,6 +284,7 @@
       "group": "debug",
       "params": [],
       "settings": {
+        "tags": ["validate-params"],
         "bound": {"type": "trace", "require": "not-pruned"}
       }
     },
@@ -292,6 +303,8 @@
         "path": ".[1]"
       },
       "settings": {
+        "router": "call",
+        "workload": "call",
         "bound": {"type": "state"},
         "cacheable": false
       },
@@ -306,6 +319,9 @@
       },
       "params": [],
       "settings": {
+        "router": "transaction-by-hash",
+        "workload": "heavy",
+        "tags": ["validate-params", "tx-lookup"],
         "bound": {"type": "tx", "require": "not-pruned"},
         "dispatch": "not-null"
       }
@@ -319,6 +335,8 @@
       },
       "params": [],
       "settings": {
+        "workload": "heavy",
+        "tags": ["validate-params", "tx-lookup"],
         "bound": {"type": "receipts", "require": "not-pruned"},
         "dispatch": "not-null"
       }
@@ -335,6 +353,8 @@
       "name": "eth_getBlockByHash",
       "params": [],
       "settings": {
+        "workload": "heavy",
+        "tags": ["validate-params"],
         "bound": {"type": "block"},
         "dispatch": "not-null"
       }
@@ -342,6 +362,8 @@
     {
       "name": "eth_getBlockByNumber",
       "settings": {
+        "workload": "heavy",
+        "tags": ["validate-params"],
         "bound": {"type": "block"},
         "enforce-integrity": true,
         "dispatch": "not-null"
@@ -396,6 +418,8 @@
         "path": ".[1]"
       },
       "settings": {
+        "router": "call",
+        "workload": "call",
         "bound": {"type": "state"}
       }
     },
@@ -425,6 +449,8 @@
       "name": "eth_getLogs",
       "params": [],
       "settings": {
+        "router": "logs",
+        "workload": "logs",
         "bound": {"type": "logs", "require": "range"},
         "cacheable": false
       },
@@ -448,6 +474,7 @@
         "path": ".[2]"
       },
       "settings": {
+        "tags": ["provider-switch"],
         "bound": {"type": "proof"}
       }
     },
@@ -458,6 +485,7 @@
         "path": ".[1]"
       },
       "settings": {
+        "router": "call",
         "bound": {"type": "state"},
         "cacheable": false
       },
@@ -481,6 +509,7 @@
         "path": ".[1]"
       },
       "settings": {
+        "workload": "heavy",
         "bound": {"type": "state"},
         "cacheable": false,
         "dispatch": "maximum-value"
@@ -519,6 +548,8 @@
     {
       "name": "eth_sendRawTransaction",
       "settings": {
+        "workload": "heavy",
+        "tags": ["write"],
         "cacheable": false,
         "dispatch": "broadcast"
       },

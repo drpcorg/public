@@ -311,6 +311,8 @@ A bundle can also import other bundles: `cosmos-evm` is `["eth", "cosmos"]`, for
 
 `monad` and `robinhood` import `eth` and clear the `provider-head` handler of `eth_blockNumber`: those nodes must answer it themselves. `drpc` is imported by nothing; it holds `drpc_unruggable` and every chain gets it through `extra-method-specs` in the `chains.yaml` defaults. `hyperliquid-websocket` (`hl_subscribe`) and `polkadot-legacy-websocket` (`transaction_unstable_submitAndWatch`) are imported by nothing either: dRPC serves those subscriptions, so only the `hyperliquid` protocol, `astar` and the polkadot-type protocols attach them in `chains.yaml`, and `tron` attaches `eth-websocket` the same way, keeping the `tron` bundle without a websocket connector for nodecore.
 
+`eth-extra` holds EVM methods some providers serve outside `eth` (`eth_sendBundle`, four geth `debug_` account methods, the raw-transaction-by-index getters); it is imported by nothing, so nodecore does not advertise them, and every chain gets it through the `chains.yaml` defaults. `hyperliquid-eth-extra` imports it and tags the raw-transaction getters `native-tx-diff`; the `hyperliquid` protocol attaches it instead. `base` imports `eth` and tags the Flashblocks methods; Base mainnet points at `base-mainnet`, which imports `base` and adds the archive tags (its full nodes omit the nonce of old transactions).
+
 ## Shipped specs
 
 The `specs` package embeds the specs below (see [`pkg/methods/specs/`](../pkg/methods/specs/)). They split into **bundles**, which compose transport-specific specs, and **plain** specs, which declare their own methods and `api-connectors` (see [`spec` block](#spec-block)).
@@ -342,7 +344,7 @@ Grouped by the transports they declare:
 
 | `api-connectors` | Specs |
 | --- | --- |
-| `json-rpc`, `websocket` | `arbitrum`, `astar`, `avail`, `cronos_zkevm`, `drpc`, `eth-json-rpc`, `fantom`, `filecoin`, `harmony_0`, `harmony_1`, `hyperliquid-eth`, `klaytn-json-rpc`, `linea`, `mantle`, `monad`, `optimism`, `polkadot-json-rpc`, `polygon`, `polygon_zkevm`, `robinhood`, `rootstock`, `scroll`, `sei`, `solana-json-rpc`, `viction`, `zk` |
+| `json-rpc`, `websocket` | `arbitrum`, `astar`, `avail`, `base`, `base-mainnet`, `cronos_zkevm`, `drpc`, `eth-extra`, `eth-json-rpc`, `fantom`, `filecoin`, `harmony_0`, `harmony_1`, `hyperliquid-eth`, `hyperliquid-eth-extra`, `klaytn-json-rpc`, `linea`, `mantle`, `monad`, `optimism`, `polkadot-json-rpc`, `polygon`, `polygon_zkevm`, `robinhood`, `rootstock`, `scroll`, `sei`, `solana-json-rpc`, `viction`, `zk` |
 | `json-rpc` | `algorand-json-rpc`, `aztec`, `bitcoin-json-rpc`, `celestia-json-rpc`, `near-json-rpc`, `starknet-json-rpc`, `stellar-json-rpc`, `tron-json-rpc` |
 | `websocket` | `celestia-websocket`, `eth-websocket`, `hyperliquid-websocket`, `klaytn-websocket`, `polkadot-legacy-websocket`, `polkadot-websocket`, `solana-websocket` |
 | `tendermint` | `celestia-tendermint`, `cosmos-tendermint` |

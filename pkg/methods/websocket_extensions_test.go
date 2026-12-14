@@ -76,20 +76,20 @@ func TestWebsocketExtensionsChainScope(t *testing.T) {
 	require.NoError(t, yaml.Unmarshal(public.GetChainConfig(), &chains))
 
 	for _, protocol := range chains.ChainSettings.Protocols {
-		want := map[string]string{
-			"tron":        "eth-websocket",
-			"hyperliquid": "hyperliquid-websocket",
-			"astar":       "polkadot-legacy-websocket",
+		want := map[string][]string{
+			"tron":        {"eth-websocket"},
+			"hyperliquid": {"hyperliquid-websocket", "hyperliquid-eth-extra"},
+			"astar":       {"polkadot-legacy-websocket"},
 		}[protocol.ID]
 		if protocol.Type == "polkadot" {
-			want = "polkadot-legacy-websocket"
+			want = []string{"polkadot-legacy-websocket"}
 		}
 		extra := protocol.Settings.ExtraMethodSpecs
-		if want == "" {
+		if want == nil {
 			assert.Nil(t, extra, protocol.ID)
 		} else {
 			// A protocol list replaces the default one, so it repeats drpc.
-			assert.Equal(t, []string{"drpc", want}, extra, protocol.ID)
+			assert.Equal(t, append([]string{"drpc"}, want...), extra, protocol.ID)
 		}
 		for _, chain := range protocol.Chains {
 			assert.Nil(t, chain.ExtraMethodSpecs, protocol.ID)

@@ -22,6 +22,9 @@
     },
     {
       "name": "linea_getProof",
+      "settings": {
+        "tags": ["provider-switch"]
+      },
       "params": []
     }
   ]

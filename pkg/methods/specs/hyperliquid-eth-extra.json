@@ -1,0 +1,31 @@
+{
+  "openrpc": "1.0.0",
+  "info": {
+    "title": "Hyperliquid methods from eth-extra, attached with extra-method-specs",
+    "version": "1.0.0"
+  },
+  "spec": {
+    "name": "hyperliquid-eth-extra",
+    "api-connectors": ["json-rpc", "websocket"],
+    "type": "plain"
+  },
+  "spec-imports": [
+    "eth-extra"
+  ],
+  "methods": [
+    {
+      "name": "eth_getRawTransactionByBlockNumberAndIndex",
+      "settings": {
+        "tags": ["native-tx-diff"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getRawTransactionByBlockHashAndIndex",
+      "settings": {
+        "tags": ["native-tx-diff"]
+      },
+      "params": []
+    }
+  ]
+}

@@ -2,7 +2,7 @@ version: v1
 
 chain-settings:
   default:
-    extra-method-specs: ["drpc"]
+    extra-method-specs: ["drpc", "eth-extra"]
     expected-block-time: 12s
     lags:
       syncing: 6
@@ -408,6 +408,7 @@ chain-settings:
       label: Base
       type: eth
       settings:
+        method-spec: "base"
         expected-block-time: 200ms
         allow-pruning-requirement: true
         options:
@@ -420,6 +421,7 @@ chain-settings:
           priority: 100
           code: BASE
           grpcId: 1010
+          method-spec: "base-mainnet"
           settings:
             getlogs-bound: state
           short-names: [base, base-mainnet]
@@ -2780,7 +2782,7 @@ chain-settings:
       type: eth
       settings:
         method-spec: "hyperliquid"
-        extra-method-specs: ["drpc", "hyperliquid-websocket"]
+        extra-method-specs: ["drpc", "hyperliquid-websocket", "hyperliquid-eth-extra"]
         expected-block-time: 200ms
         options:
           validate-peers: false

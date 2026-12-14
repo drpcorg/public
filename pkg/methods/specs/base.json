@@ -1,0 +1,52 @@
+{
+  "openrpc": "1.0.0",
+  "info": {
+    "title": "Base JSON-RPC methods",
+    "version": "1.0.0"
+  },
+  "spec": {
+    "name": "base",
+    "api-connectors": ["json-rpc", "websocket"],
+    "type": "plain"
+  },
+  "spec-imports": [
+    "eth"
+  ],
+  "methods": [
+    {
+      "name": "eth_getBlockByNumber",
+      "settings": {
+        "tags": ["validate-params", "flashblocks"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getBalance",
+      "settings": {
+        "tags": ["flashblocks"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getTransactionCount",
+      "settings": {
+        "tags": ["flashblocks"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_simulateV1",
+      "settings": {
+        "tags": ["flashblocks"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_sendRawTransaction",
+      "settings": {
+        "tags": ["write", "flashblocks"]
+      },
+      "params": []
+    }
+  ]
+}

@@ -34,6 +34,7 @@
       },
       "params": [],
       "settings": {
+        "tags": ["volatile"],
         "bound": {"type": "slot"}
       }
     },
@@ -203,6 +204,7 @@
       },
       "params": [],
       "settings": {
+        "tags": ["volatile"],
         "bound": {"type": "slot"},
         "cacheable": false
       }
@@ -307,6 +309,7 @@
       },
       "params": [],
       "settings": {
+        "tags": ["volatile"],
         "bound": {"type": "slot"},
         "cacheable": false
       }
@@ -517,6 +520,7 @@
       },
       "params": [],
       "settings": {
+        "tags": ["write"],
         "bound": {"type": "slot"},
         "cacheable": false
       }

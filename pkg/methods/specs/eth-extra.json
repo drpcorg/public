@@ -1,0 +1,50 @@
+{
+  "openrpc": "1.0.0",
+  "info": {
+    "title": "Ethereum methods some providers serve outside the eth spec, attached with extra-method-specs",
+    "version": "1.0.0"
+  },
+  "spec": {
+    "name": "eth-extra",
+    "api-connectors": ["json-rpc", "websocket"],
+    "type": "plain"
+  },
+  "methods": [
+    {
+      "name": "eth_sendBundle",
+      "settings": {
+        "tags": ["write", "bundle"],
+        "cacheable": false
+      },
+      "params": []
+    },
+    {
+      "name": "debug_accountAt",
+      "group": "debug",
+      "params": []
+    },
+    {
+      "name": "debug_accountRange",
+      "group": "debug",
+      "params": []
+    },
+    {
+      "name": "debug_getModifiedAccountsByHash",
+      "group": "debug",
+      "params": []
+    },
+    {
+      "name": "debug_getModifiedAccountsByNumber",
+      "group": "debug",
+      "params": []
+    },
+    {
+      "name": "eth_getRawTransactionByBlockNumberAndIndex",
+      "params": []
+    },
+    {
+      "name": "eth_getRawTransactionByBlockHashAndIndex",
+      "params": []
+    }
+  ]
+}
