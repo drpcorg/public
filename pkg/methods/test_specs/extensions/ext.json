@@ -34,7 +34,7 @@
     {
       "name": "eth_getBlockByNumber",
       "settings": {
-        "missing-block": {"result": null},
+        "missing-block": {"result": null, "any-height": true},
         "empty-result": {"check": "pruned-block-body"}
       }
     },

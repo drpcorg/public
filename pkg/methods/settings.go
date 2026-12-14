@@ -96,6 +96,8 @@ type MissingBlock struct {
 	HTTPStatus int                 `json:"http-status"`
 	Body       json.RawMessage     `json:"body"`
 	Handler    MissingBlockHandler `json:"handler"`
+	// AnyHeight also answers a height below the head or an untagged request.
+	AnyHeight bool `json:"any-height"`
 }
 
 // Kind reports which answer the entry declares; validation allows exactly one.
@@ -293,6 +295,9 @@ func (m *MissingBlock) validate() error {
 	}
 	if m.Error != nil && (m.Error.Code == 0 || m.Error.Message == "") {
 		return errors.New("missing-block.error needs a non-zero code and a message")
+	}
+	if m.AnyHeight && m.Handler != "" {
+		return errors.New("missing-block.any-height is not used with handler")
 	}
 	if m.Handler != "" {
 		return checkEnum("missing-block.handler", m.Handler, missingBlockHandler)

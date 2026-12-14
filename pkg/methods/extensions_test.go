@@ -35,6 +35,7 @@ func TestExtensionSettingsAccessors(t *testing.T) {
 	assert.True(t, ok)
 	assert.Equal(t, specs.MissingBlockKindError, missingBlock.Kind())
 	assert.Equal(t, &specs.MissingBlockError{Code: -32602, Message: "block range extends beyond current head block"}, missingBlock.Error)
+	assert.False(t, missingBlock.AnyHeight)
 	assert.Equal(t, specs.RouterLogs, logs.Router())
 	assert.Equal(t, specs.WorkloadLogs, logs.Workload())
 	assert.True(t, logs.HasRequestFix(specs.RequestFixClampLogsToHead))
@@ -66,6 +67,7 @@ func TestExtensionSettingsAccessors(t *testing.T) {
 	missingBlock, _ = block.MissingBlock()
 	assert.Equal(t, specs.MissingBlockKindResult, missingBlock.Kind())
 	assert.Equal(t, raw(`null`), missingBlock.Result)
+	assert.True(t, missingBlock.AnyHeight)
 	emptyResult, _ = block.EmptyResult()
 	assert.Equal(t, specs.EmptyResultCheckPrunedBlockBody, emptyResult.Check)
 	assert.Empty(t, emptyResult.Values)
@@ -208,6 +210,7 @@ func TestExtensionSettingsValidation(t *testing.T) {
 		{"missing-block status out of range", plain(`{"missing-block": {"body": {}, "http-status": 4040}}`), "missing-block.http-status out of range - 4040"},
 		{"missing-block error without code", plain(`{"missing-block": {"error": {"message": "x"}}}`), "missing-block.error needs a non-zero code and a message"},
 		{"missing-block unknown handler", plain(`{"missing-block": {"handler": "solana"}}`), "unknown missing-block.handler - solana"},
+		{"missing-block any-height with handler", plain(`{"missing-block": {"handler": "near", "any-height": true}}`), "missing-block.any-height is not used with handler"},
 		{"local-result without local", plain(`{"local-result": "0x1"}`), "method 'm': local-result needs local: true"},
 		{"local-result with handler", plain(`{"local": true, "local-result": "0x1", "local-handler": "chain-id"}`), "local-result and local-handler are mutually exclusive"},
 		{"unknown local-handler", plain(`{"local-handler": "head"}`), "unknown local-handler - head"},
