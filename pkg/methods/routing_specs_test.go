@@ -68,7 +68,7 @@ func TestRoutingSettingsByName(t *testing.T) {
 	names := func(tag specs.MethodTag) []string { return slices.Sorted(maps.Keys(tagged[tag])) }
 	assert.Equal(t, []string{"eth_sendBundle", "eth_sendRawTransaction", "sendTransaction"}, names(specs.TagWrite))
 	assert.Equal(t, []string{"eth_sendBundle"}, names(specs.TagBundle))
-	assert.Equal(t, []string{"getBalance", "getLatestBlockhash", "getSlot"}, names(specs.TagVolatile))
+	assert.Equal(t, []string{"getBalance", "getHealth", "getLatestBlockhash", "getSlot"}, names(specs.TagVolatile))
 	assert.Equal(t, []string{"eth_getProof", "linea_getProof"}, names(specs.TagProviderSwitch))
 	assert.Equal(t, []string{"eth_getTransactionByHash", "eth_getTransactionReceipt"}, names(specs.TagTxLookup))
 	assert.Equal(t, []string{
@@ -126,4 +126,17 @@ func TestChainRoutingTags(t *testing.T) {
 		assert.True(t, specs.GetSpecMethod(spec, "eth_getTransactionByHash").HasTag(specs.TagTxLookup), spec)
 	}
 	assert.True(t, specs.GetSpecMethod("base", "eth_sendRawTransaction").HasTag(specs.TagWrite))
+}
+
+func TestProviderExtensionsStayOutsideNodecoreBundles(t *testing.T) {
+	require.NoError(t, specs.NewMethodSpecLoader().Load())
+	for bundle, count := range map[string]int{"algorand": 7, "solana": 2} {
+		extra := specs.GetSpecMethodsByConnectors(bundle+"-extra", nil)[specs.DefaultMethodGroup]
+		require.Len(t, extra, count, bundle)
+		for name, method := range extra {
+			assert.Nil(t, specs.GetSpecMethod(bundle, name), name)
+			_, ok := method.Bound()
+			assert.True(t, ok, name)
+		}
+	}
 }

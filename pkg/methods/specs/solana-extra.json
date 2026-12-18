@@ -1,0 +1,38 @@
+{
+  "openrpc": "1.0.0",
+  "info": {
+    "title": "Solana methods some providers serve outside the solana spec, attached with extra-method-specs",
+    "version": "1.0.0"
+  },
+  "spec": {
+    "name": "solana-extra",
+    "api-connectors": ["json-rpc", "websocket"],
+    "type": "plain"
+  },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
+  "methods": [
+    {
+      "name": "getRecentBlockHash",
+      "params": [],
+      "settings": {
+        "bound": {"type": "slot", "require": "head"},
+        "cacheable": false
+      }
+    },
+    {
+      "name": "getTokenAccountsByMint",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[1]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "slot"},
+        "cacheable": false
+      }
+    }
+  ]
+}

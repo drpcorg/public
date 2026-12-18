@@ -312,6 +312,8 @@ A bundle can also import other bundles: `cosmos-evm` is `["eth", "cosmos"]`, for
 
 `monad` and `robinhood` import `eth` and clear the `provider-head` handler of `eth_blockNumber`: those nodes must answer it themselves. `drpc` is imported by nothing; it holds `drpc_unruggable` and every chain gets it through `extra-method-specs` in the `chains.yaml` defaults. `hyperliquid-websocket` (`hl_subscribe`) and `polkadot-legacy-websocket` (`transaction_unstable_submitAndWatch`) are imported by nothing either: dRPC serves those subscriptions, so only the `hyperliquid` protocol, `astar` and the polkadot-type protocols attach them in `chains.yaml`, and `tron` attaches `eth-websocket` the same way, keeping the `tron` bundle without a websocket connector for nodecore.
 
+`algorand-extra` and `solana-extra` carry routing requirements for provider-advertised methods outside the standard bundles. The Solana extension includes the legacy spelling `getRecentBlockHash`, distinct from `getRecentBlockhash` in the bundle.
+
 `eth-extra` holds EVM methods some providers serve outside `eth` (`eth_sendBundle`, four geth `debug_` account methods, the raw-transaction-by-index getters); it is imported by nothing, so nodecore does not advertise them, and every chain gets it through the `chains.yaml` defaults. `hyperliquid-eth-extra` imports it and tags the raw-transaction getters `native-tx-diff`; the `hyperliquid` protocol attaches it instead. `base` imports `eth` and tags the Flashblocks methods; Base mainnet points at `base-mainnet`, which imports `base` and adds the archive tags (its full nodes omit the nonce of old transactions).
 
 ## Shipped specs

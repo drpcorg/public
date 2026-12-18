@@ -37,9 +37,15 @@
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/fork",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "state"},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -213,9 +219,15 @@
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/proposer_lookahead",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "state"},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
@@ -823,30 +835,54 @@
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/builder_pending_payments",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "state"},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/builder_pending_withdrawals",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "state"},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
       "name": "GET#/eth/v1/beacon/states/*/ptc",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "state"},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
       "name": "POST#/eth/v1/beacon/states/*/builders",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "state"},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {

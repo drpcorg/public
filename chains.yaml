@@ -955,6 +955,7 @@ chain-settings:
       label: Solana
       type: solana
       settings:
+        extra-method-specs: ["drpc", "eth-extra", "solana-extra"]
         currency: SOL
         expected-block-time: 400ms
         options:
@@ -4163,6 +4164,7 @@ chain-settings:
       label: Algorand
       type: avm
       settings:
+        extra-method-specs: ["drpc", "eth-extra", "algorand-extra"]
         options:
           validate-peers: false
         expected-block-time: 3s

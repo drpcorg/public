@@ -58,7 +58,7 @@ func TestWebsocketExtensionsAreAttachedNotImported(t *testing.T) {
 	}
 }
 
-func TestWebsocketExtensionsChainScope(t *testing.T) {
+func TestExtensionSpecsChainScope(t *testing.T) {
 	var chains struct {
 		ChainSettings struct {
 			Default   chainSpecRefs `yaml:"default"`
@@ -77,6 +77,8 @@ func TestWebsocketExtensionsChainScope(t *testing.T) {
 
 	for _, protocol := range chains.ChainSettings.Protocols {
 		want := map[string][]string{
+			"algorand":    {"eth-extra", "algorand-extra"},
+			"solana":      {"eth-extra", "solana-extra"},
 			"tron":        {"eth-websocket"},
 			"hyperliquid": {"hyperliquid-websocket", "hyperliquid-eth-extra"},
 			"astar":       {"polkadot-legacy-websocket"},

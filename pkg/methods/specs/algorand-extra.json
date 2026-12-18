@@ -1,0 +1,101 @@
+{
+  "openrpc": "1.0.0",
+  "info": {
+    "title": "Algorand methods some providers serve outside the algorand spec, attached with extra-method-specs",
+    "version": "1.0.0"
+  },
+  "spec": {
+    "name": "algorand-extra",
+    "api-connectors": ["rest"],
+    "type": "plain"
+  },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
+  "methods": [
+    {
+      "name": "GET#/v2/blocks/*/txids",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "algorand-round"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"},
+        "cacheable": false
+      }
+    },
+    {
+      "name": "GET#/v2/blocks/*/logs",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "algorand-round"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"},
+        "cacheable": false
+      }
+    },
+    {
+      "name": "GET#/v2/blocks/*/lightheader/proof",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "algorand-round"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"},
+        "cacheable": false
+      }
+    },
+    {
+      "name": "GET#/v2/blocks/*/transactions/*/proof",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "algorand-round"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"},
+        "cacheable": false
+      }
+    },
+    {
+      "name": "GET#/v2/stateproofs/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "algorand-round"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"},
+        "cacheable": false
+      }
+    },
+    {
+      "name": "GET#/v2/deltas/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "algorand-round"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"},
+        "cacheable": false
+      }
+    },
+    {
+      "name": "GET#/v2/deltas/*/txn/group",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "algorand-round"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"},
+        "cacheable": false
+      }
+    }
+  ]
+}

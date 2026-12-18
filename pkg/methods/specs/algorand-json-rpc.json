@@ -91,6 +91,7 @@
       "name": "getHealth",
       "params": [],
       "settings": {
+        "tags": ["volatile"],
         "cacheable": false
       }
     }
