@@ -9,35 +9,120 @@
     "api-connectors": ["rest"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]},
+    "missing-block": {"handler": "aptos"}
+  },
   "methods": [
     { "name": "GET#/v1", "params": [], "settings": { "cacheable": false } },
     { "name": "GET#/v1/-/healthy", "params": [], "settings": { "cacheable": false } },
     { "name": "GET#/v1/info", "params": [], "settings": { "cacheable": false } },
     { "name": "GET#/v1/spec", "params": [] },
-    { "name": "GET#/v1/blocks/by_height/*", "params": [] },
-    { "name": "GET#/v1/blocks/by_version/*", "params": [] },
-    { "name": "GET#/v1/accounts/*", "params": [], "settings": { "cacheable": false } },
-    { "name": "GET#/v1/accounts/*/resources", "params": [], "settings": { "cacheable": false } },
-    { "name": "GET#/v1/accounts/*/modules", "params": [], "settings": { "cacheable": false } },
-    { "name": "GET#/v1/accounts/*/resource/*", "params": [], "settings": { "cacheable": false } },
-    { "name": "GET#/v1/accounts/*/module/*", "params": [], "settings": { "cacheable": false } },
+    { "name": "GET#/v1/blocks/by_height/*",
+    "tag-parser": {
+      "type": "decoder",
+      "decoder": "aptos-block-height"
+    }, "params": [],
+    "settings": {
+      "bound": {"type": "block"}
+    } },
+    { "name": "GET#/v1/blocks/by_version/*",
+    "tag-parser": {
+      "type": "decoder",
+      "decoder": "aptos-ledger-version"
+    }, "params": [],
+    "settings": {
+      "bound": {"type": "slot"}
+    } },
+    { "name": "GET#/v1/accounts/*",
+    "tag-parser": {
+      "type": "decoder",
+      "decoder": "aptos-ledger-version-query",
+      "path": ".ledger_version"
+    }, "params": [], "settings": {
+      "bound": {"type": "slot"}, "cacheable": false } },
+    { "name": "GET#/v1/accounts/*/resources",
+    "tag-parser": {
+      "type": "decoder",
+      "decoder": "aptos-ledger-version-query",
+      "path": ".ledger_version"
+    }, "params": [], "settings": {
+      "bound": {"type": "slot"}, "cacheable": false } },
+    { "name": "GET#/v1/accounts/*/modules",
+    "tag-parser": {
+      "type": "decoder",
+      "decoder": "aptos-ledger-version-query",
+      "path": ".ledger_version"
+    }, "params": [], "settings": {
+      "bound": {"type": "slot"}, "cacheable": false } },
+    { "name": "GET#/v1/accounts/*/resource/*",
+    "tag-parser": {
+      "type": "decoder",
+      "decoder": "aptos-ledger-version-query",
+      "path": ".ledger_version"
+    }, "params": [], "settings": {
+      "bound": {"type": "slot"}, "cacheable": false } },
+    { "name": "GET#/v1/accounts/*/module/*",
+    "tag-parser": {
+      "type": "decoder",
+      "decoder": "aptos-ledger-version-query",
+      "path": ".ledger_version"
+    }, "params": [], "settings": {
+      "bound": {"type": "slot"}, "cacheable": false } },
     { "name": "GET#/v1/accounts/*/transactions", "params": [], "settings": { "cacheable": false } },
     { "name": "GET#/v1/accounts/*/transaction_summaries", "params": [], "settings": { "cacheable": false } },
     { "name": "GET#/v1/accounts/*/events/*", "params": [], "settings": { "cacheable": false } },
     { "name": "GET#/v1/accounts/*/events/*/*", "params": [], "settings": { "cacheable": false } },
-    { "name": "GET#/v1/accounts/*/balance/*", "params": [], "settings": { "cacheable": false } },
-    { "name": "GET#/v1/transactions", "params": [], "settings": { "cacheable": false } },
+    { "name": "GET#/v1/accounts/*/balance/*",
+    "tag-parser": {
+      "type": "decoder",
+      "decoder": "aptos-ledger-version-query",
+      "path": ".ledger_version"
+    }, "params": [], "settings": {
+      "bound": {"type": "slot"}, "cacheable": false } },
+    { "name": "GET#/v1/transactions",
+    "tag-parser": {
+      "type": "decoder",
+      "decoder": "aptos-ledger-version-query",
+      "path": ".start"
+    }, "params": [], "settings": {
+      "bound": {"type": "slot"}, "cacheable": false } },
     { "name": "GET#/v1/transactions/by_hash/*", "params": [] },
-    { "name": "GET#/v1/transactions/by_version/*", "params": [] },
+    { "name": "GET#/v1/transactions/by_version/*",
+    "tag-parser": {
+      "type": "decoder",
+      "decoder": "aptos-ledger-version"
+    }, "params": [],
+    "settings": {
+      "bound": {"type": "slot"}
+    } },
     { "name": "GET#/v1/transactions/auxiliary_info", "params": [] },
     { "name": "GET#/v1/transactions/wait_by_hash/*", "params": [], "settings": { "cacheable": false } },
     { "name": "POST#/v1/transactions", "params": [], "settings": { "cacheable": false } },
     { "name": "POST#/v1/transactions/simulate", "params": [], "settings": { "cacheable": false } },
     { "name": "POST#/v1/transactions/batch", "params": [], "settings": { "cacheable": false } },
     { "name": "POST#/v1/transactions/encode_submission", "params": [], "settings": { "cacheable": false } },
-    { "name": "POST#/v1/view", "params": [], "settings": { "cacheable": false } },
+    { "name": "POST#/v1/view",
+    "tag-parser": {
+      "type": "decoder",
+      "decoder": "aptos-ledger-version-query",
+      "path": ".ledger_version"
+    }, "params": [], "settings": {
+      "bound": {"type": "slot"}, "cacheable": false } },
     { "name": "GET#/v1/estimate_gas_price", "params": [], "settings": { "cacheable": false } },
-    { "name": "POST#/v1/tables/*/item", "params": [], "settings": { "cacheable": false } },
-    { "name": "POST#/v1/tables/*/raw_item", "params": [], "settings": { "cacheable": false } }
+    { "name": "POST#/v1/tables/*/item",
+    "tag-parser": {
+      "type": "decoder",
+      "decoder": "aptos-ledger-version-query",
+      "path": ".ledger_version"
+    }, "params": [], "settings": {
+      "bound": {"type": "slot"}, "cacheable": false } },
+    { "name": "POST#/v1/tables/*/raw_item",
+    "tag-parser": {
+      "type": "decoder",
+      "decoder": "aptos-ledger-version-query",
+      "path": ".ledger_version"
+    }, "params": [], "settings": {
+      "bound": {"type": "slot"}, "cacheable": false } }
   ]
 }

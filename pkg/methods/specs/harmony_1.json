@@ -12,6 +12,10 @@
   "spec-imports": [
     "eth"
   ],
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]},
+    "missing-block": {"error": {"code": -32000, "message": "header not found"}}
+  },
   "methods": [
     {
       "name": "hmy_getStakingTransactionByBlockHashAndIndex",
@@ -35,11 +39,27 @@
     },
     {
       "name": "hmy_getTransactionByBlockHashAndIndex",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "block-hash",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "hmy_getBlockByHash",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "block-hash",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "hmy_getStakingTransactionByBlockNumberAndIndex",
@@ -59,6 +79,9 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[0]"
+      },
+      "settings": {
+        "bound": {"type": "block"}
       }
     },
     {
@@ -67,6 +90,9 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[0]"
+      },
+      "settings": {
+        "bound": {"type": "block"}
       }
     },
     {
@@ -75,6 +101,9 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[0]"
+      },
+      "settings": {
+        "bound": {"type": "block"}
       }
     },
     {
@@ -103,7 +132,15 @@
     },
     {
       "name": "hmyv2_getBlockTransactionCountByNumber",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "hmyv2_getTransactionByHash",
@@ -111,19 +148,51 @@
     },
     {
       "name": "hmyv2_getTransactionByBlockNumberAndIndex",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "hmyv2_getTransactionByBlockHashAndIndex",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "block-hash",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "hmyv2_getBlockByNumber",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "block-number",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "hmyv2_getBlockByHash",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "block-hash",
+        "path": ".[0]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "hmyv2_getCXReceiptByHash",
@@ -145,16 +214,28 @@
     },
     {
       "name": "hmy_getTransactionCount",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "block-tag",
+        "path": ".[1]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "hmy_newFilter",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "log-filter",
+        "path": ".[0]"
+      },
       "params": [],
       "group": "filter",
       "settings": {
+        "bound": {"type": "block"},
         "sticky": {
           "create-sticky": true
         },
@@ -166,6 +247,7 @@
       "params": [],
       "group": "filter",
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "sticky": {
           "create-sticky": true
         },
@@ -177,6 +259,7 @@
       "params": [],
       "group": "filter",
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "sticky": {
           "create-sticky": true
         },
@@ -258,6 +341,9 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[1]"
+      },
+      "settings": {
+        "bound": {"type": "state"}
       }
     },
     {
@@ -266,19 +352,34 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[1]"
+      },
+      "settings": {
+        "bound": {"type": "state"}
       }
     },
     {
       "name": "hmy_getLogs",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "log-filter",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "hmy_estimateGas",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "block-tag",
+        "path": ".[1]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
@@ -292,6 +393,9 @@
       "tag-parser": {
         "type": "blockRef",
         "path": ".[1]"
+      },
+      "settings": {
+        "bound": {"type": "state"}
       }
     },
     {
@@ -316,6 +420,7 @@
       "name": "hmy_blockNumber",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       }
     },
@@ -323,6 +428,7 @@
       "name": "hmy_gasPrice",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       }
     },
@@ -476,18 +582,40 @@
     },
     {
       "name": "hmyv2_getBalanceByBlockNumber",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "block-tag",
+        "path": ".[1]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "hmyv2_getTransactionCount",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "block-tag",
+        "path": ".[1]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "hmyv2_getBalance",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "block-tag",
+        "path": ".[1]"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"}
+      }
     },
     {
       "name": "hmyv2_getCurrentTransactionErrorSink",

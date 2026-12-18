@@ -9,6 +9,9 @@
     "api-connectors": ["rest-additional"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "POST#/walletsolidity/getaccount",
@@ -40,41 +43,107 @@
     },
     {
       "name": "POST#/walletsolidity/getblock",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-id-or-num",
+        "path": ".id_or_num"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {}},
         "cacheable": false
       }
     },
     {
       "name": "GET#/walletsolidity/getblock",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-id-or-num",
+        "path": ".id_or_num"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {}},
         "cacheable": false
       }
     },
     {
       "name": "POST#/walletsolidity/getblockbynum",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".num"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {}}
+      }
     },
     {
       "name": "GET#/walletsolidity/getblockbynum",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".num"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {}}
+      }
     },
     {
       "name": "POST#/walletsolidity/getblockbyid",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-id-or-num",
+        "path": ".value"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {}}
+      }
     },
     {
       "name": "GET#/walletsolidity/getblockbyid",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-id-or-num",
+        "path": ".value"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {}}
+      }
     },
     {
       "name": "POST#/walletsolidity/getblockbylimitnext",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".startNum"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "GET#/walletsolidity/getblockbylimitnext",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".startNum"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "POST#/walletsolidity/getblockbylatestnum",
@@ -92,11 +161,29 @@
     },
     {
       "name": "POST#/walletsolidity/gettransactioncountbyblocknum",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".num"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {"count": 0}}
+      }
     },
     {
       "name": "GET#/walletsolidity/gettransactioncountbyblocknum",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".num"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {"count": 0}}
+      }
     },
     {
       "name": "POST#/walletsolidity/gettransactionbyid",
@@ -116,11 +203,27 @@
     },
     {
       "name": "POST#/walletsolidity/gettransactioninfobyblocknum",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".num"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "receipts"}
+      }
     },
     {
       "name": "GET#/walletsolidity/gettransactioninfobyblocknum",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".num"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "receipts"}
+      }
     },
     {
       "name": "POST#/walletsolidity/getassetissuebyid",

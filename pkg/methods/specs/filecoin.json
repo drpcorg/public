@@ -12,6 +12,9 @@
   "spec-imports": [
     "eth"
   ],
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "Filecoin.ChainBlockstoreInfo",

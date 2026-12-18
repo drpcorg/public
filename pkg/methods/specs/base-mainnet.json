@@ -1,0 +1,52 @@
+{
+  "openrpc": "1.0.0",
+  "info": {
+    "title": "Base mainnet JSON-RPC methods: its full nodes omit the nonce of old transactions",
+    "version": "1.0.0"
+  },
+  "spec": {
+    "name": "base-mainnet",
+    "api-connectors": ["json-rpc", "websocket"],
+    "type": "plain"
+  },
+  "spec-imports": [
+    "base"
+  ],
+  "methods": [
+    {
+      "name": "eth_getTransactionByHash",
+      "settings": {
+        "tags": ["validate-params", "tx-lookup", "archive-only"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getTransactionByBlockHashAndIndex",
+      "settings": {
+        "tags": ["archive-only"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getBlockByHash",
+      "settings": {
+        "tags": ["validate-params", "archive-only"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getTransactionByBlockNumberAndIndex",
+      "settings": {
+        "tags": ["archive-historical"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getBlockByNumber",
+      "settings": {
+        "tags": ["validate-params", "flashblocks", "archive-historical"]
+      },
+      "params": []
+    }
+  ]
+}

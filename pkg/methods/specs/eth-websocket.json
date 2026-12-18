@@ -9,15 +9,21 @@
     "api-connectors": ["websocket"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]},
+    "missing-block": {"error": {"code": -32000, "message": "header not found"}}
+  },
   "methods": [
     {
       "name": "eth_subscribe",
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false,
         "subscription": {
           "is-subscribe": true,
           "method": "eth_subscription",
-          "unsubscribe-method": "eth_unsubscribe"
+          "unsubscribe-method": "eth_unsubscribe",
+          "topics": ["newHeads", "logs", "newPendingTransactions", "drpc_pendingTransactions"]
         }
       },
       "params": []

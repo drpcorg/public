@@ -1,0 +1,6 @@
+{
+  "spec": {"name": "parent", "api-connectors": ["json-rpc"], "type": "plain"},
+  "methods": [
+    {"name": "local_method", "settings": {"local": true}}
+  ]
+}

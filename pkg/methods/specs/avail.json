@@ -15,6 +15,9 @@
   "spec-imports": [
     "polkadot"
   ],
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "chainSpec_v1_chainName",

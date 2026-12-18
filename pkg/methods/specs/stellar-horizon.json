@@ -11,6 +11,9 @@
     ],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "GET#/",
@@ -63,85 +66,145 @@
     },
     {
       "name": "GET#/accounts/*/transactions",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/accounts/*/operations",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/accounts/*/payments",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/accounts/*/effects",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/accounts/*/trades",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/ledgers",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/ledgers/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-ledger-sequence"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/ledgers/*/transactions",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-ledger-sequence"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/ledgers/*/operations",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-ledger-sequence"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/ledgers/*/payments",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-ledger-sequence"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/ledgers/*/effects",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-ledger-sequence"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/transactions",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
@@ -149,6 +212,7 @@
       "name": "GET#/transactions/*",
       "params": [],
       "settings": {
+        "bound": {"type": "state", "require": "not-pruned"},
         "cacheable": false
       }
     },
@@ -156,6 +220,7 @@
       "name": "GET#/transactions/*/operations",
       "params": [],
       "settings": {
+        "bound": {"type": "state", "require": "not-pruned"},
         "cacheable": false
       }
     },
@@ -163,6 +228,7 @@
       "name": "GET#/transactions/*/payments",
       "params": [],
       "settings": {
+        "bound": {"type": "state", "require": "not-pruned"},
         "cacheable": false
       }
     },
@@ -170,6 +236,7 @@
       "name": "GET#/transactions/*/effects",
       "params": [],
       "settings": {
+        "bound": {"type": "state", "require": "not-pruned"},
         "cacheable": false
       }
     },
@@ -189,36 +256,61 @@
     },
     {
       "name": "GET#/operations",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/operations/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-toid-path"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/operations/*/effects",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-toid-path"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/payments",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/effects",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
@@ -238,8 +330,13 @@
     },
     {
       "name": "GET#/offers/*/trades",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
@@ -252,8 +349,13 @@
     },
     {
       "name": "GET#/trades",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
@@ -287,15 +389,25 @@
     },
     {
       "name": "GET#/claimable_balances/*/transactions",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/claimable_balances/*/operations",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
@@ -315,29 +427,49 @@
     },
     {
       "name": "GET#/liquidity_pools/*/transactions",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/liquidity_pools/*/operations",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/liquidity_pools/*/effects",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/liquidity_pools/*/trades",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-cursor-query"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },

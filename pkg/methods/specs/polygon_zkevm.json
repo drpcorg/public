@@ -12,6 +12,9 @@
   "spec-imports": [
     "harmony1"
   ],
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "zkevm_consolidatedBlockNumber",

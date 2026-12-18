@@ -1,6 +1,7 @@
 package specs
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"regexp"
@@ -12,9 +13,11 @@ import (
 )
 
 type MethodSpec struct {
-	SpecData    *SpecData     `json:"spec"`
-	SpecImports []string      `json:"spec-imports"`
-	Methods     []*MethodData `json:"methods"`
+	SpecData    *SpecData `json:"spec"`
+	SpecImports []string  `json:"spec-imports"`
+	// Defaults are settings every method entry of this file gets unless it sets the key itself.
+	Defaults *MethodSettings `json:"defaults"`
+	Methods  []*MethodData   `json:"methods"`
 }
 
 type SpecData struct {
@@ -49,6 +52,8 @@ type MethodData struct {
 	Settings  *MethodSettings `json:"settings"`
 	TagParser *TagParser      `json:"tag-parser"`
 	Enabled   *bool           `json:"enabled"`
+
+	present keySet
 }
 
 type MethodSettings struct {
@@ -59,6 +64,20 @@ type MethodSettings struct {
 	Local            bool           `json:"local"`
 	Dispatch         DispatchPolicy `json:"dispatch"`
 	Grpc             *GrpcSettings  `json:"grpc"`
+
+	Bound            *Bound          `json:"bound"`
+	EmptyResult      *EmptyResult    `json:"empty-result"`
+	MissingBlock     *MissingBlock   `json:"missing-block"`
+	LocalResult      json.RawMessage `json:"local-result"`
+	LocalHandler     LocalHandler    `json:"local-handler"`
+	Tags             []MethodTag     `json:"tags"`
+	Workload         Workload        `json:"workload"`
+	Router           Router          `json:"router"`
+	Fixes            *Fixes          `json:"fixes"`
+	StreamResponse   *bool           `json:"stream-response"`
+	ResultBlockField string          `json:"result-block-field"`
+
+	present keySet
 }
 
 type GrpcSettings struct {
@@ -102,10 +121,14 @@ type Sticky struct {
 }
 
 type Subscription struct {
-	IsSubscribe bool             `json:"is-subscribe"`
-	Type        SubscriptionType `json:"type"`
-	Method      string           `json:"method"`
-	UnsubMethod string           `json:"unsubscribe-method"`
+	IsSubscribe bool                 `json:"is-subscribe"`
+	Type        SubscriptionType     `json:"type"`
+	Method      string               `json:"method"`
+	UnsubMethod string               `json:"unsubscribe-method"`
+	IDFormat    SubscriptionIDFormat `json:"id-format"`
+
+	// topics is joined so that Subscription stays comparable; read it with Topics.
+	topics string
 }
 
 // SubscriptionType names the wire model of a subscription: how the subscribe
@@ -145,29 +168,14 @@ const (
 	ObjectType      ParserReturnType = "object"      // generic object
 	StringType      ParserReturnType = "string"      // string values
 	BlockRangeType  ParserReturnType = "blockRange"  // block range (from, to)
+	// DecoderType hands the param at Path to a decoder the consumer registers by name; Parse returns nil.
+	DecoderType ParserReturnType = "decoder"
 )
 
 type TagParser struct {
 	ReturnType ParserReturnType `json:"type"`
 	Path       string           `json:"path"`
-}
-
-func (m *MethodData) setDefaults() {
-	if m.Group == "" {
-		m.Group = "common"
-	}
-	if m.Enabled == nil {
-		m.Enabled = new(true)
-	}
-	if m.Settings == nil {
-		m.Settings = &MethodSettings{}
-	}
-	if m.Settings.Grpc != nil && m.Settings.Grpc.CallType == "" {
-		m.Settings.Grpc.CallType = GrpcCallTypeUnary
-	}
-	if m.Settings.Cacheable == nil {
-		m.Settings.Cacheable = new(!m.Settings.isGrpcServerStream())
-	}
+	Decoder    string           `json:"decoder"`
 }
 
 func (m *MethodSpec) validate() error {
@@ -186,6 +194,14 @@ func (m *MethodSpec) validate() error {
 		}
 		if len(m.Methods) != 0 {
 			return errors.New("bundle spec methods must be empty")
+		}
+		if m.Defaults != nil {
+			return errors.New("bundle spec defaults must be empty")
+		}
+	}
+	if m.Defaults != nil {
+		if err := m.Defaults.validateDefaults(); err != nil {
+			return err
 		}
 	}
 	if m.SpecData.specType == PlainSpec {
@@ -229,6 +245,27 @@ func (m *MethodData) validate() error {
 	return nil
 }
 
+// validateResolved checks a method completed by inheritance. Rules that need
+// another setting to be present belong here, not in validate: a
+// re-declaration may rely on its import for that setting.
+func (m *MethodData) validateResolved() error {
+	if err := m.validate(); err != nil {
+		return err
+	}
+	if m.Settings == nil {
+		return nil
+	}
+	if m.Settings.LocalResult != nil && !m.Settings.Local {
+		return errors.New("local-result needs local: true")
+	}
+	if m.Settings.Fixes != nil && slices.Contains(m.Settings.Fixes.Request, RequestFixDefaultBlockTag) {
+		if _, ok := m.TagParser.argIndexOrNil(); !ok {
+			return errors.New("fix 'default-block-tag' needs a tag-parser with a '.[N]' path")
+		}
+	}
+	return nil
+}
+
 func (m *MethodSettings) validate() error {
 	if err := m.Dispatch.validate(); err != nil {
 		return err
@@ -253,6 +290,9 @@ func (m *MethodSettings) validate() error {
 		if err := m.Subscription.Type.validate(); err != nil {
 			return err
 		}
+		if err := m.Subscription.validateExtensions(); err != nil {
+			return err
+		}
 	}
 	if m.Grpc != nil {
 		if err := m.Grpc.CallType.validate(); err != nil {
@@ -273,7 +313,7 @@ func (m *MethodSettings) validate() error {
 			}
 		}
 	}
-	return nil
+	return m.validateExtensions()
 }
 
 func (g GrpcCallType) validate() error {
@@ -295,14 +335,30 @@ func (d DispatchPolicy) validate() error {
 }
 
 func (p *TagParser) validate() error {
+	if p.ReturnType == DecoderType {
+		if !decoderNamePattern.MatchString(p.Decoder) {
+			return fmt.Errorf("tag-parser decoder must be a lower-case dash-separated name - '%s'", p.Decoder)
+		}
+		return nil
+	}
 	if p.Path == "" {
 		return errors.New("empty tag-parser path")
 	}
 	if err := p.ReturnType.validate(); err != nil {
 		return err
 	}
+	if p.Decoder != "" {
+		return errors.New("tag-parser decoder needs type 'decoder'")
+	}
 
 	return nil
+}
+
+func (p *TagParser) argIndexOrNil() (int, bool) {
+	if p == nil {
+		return 0, false
+	}
+	return p.argIndex()
 }
 
 func (p ParserReturnType) validate() error {

@@ -1,7 +1,6 @@
 package specs
 
 import (
-	"reflect"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -202,46 +201,8 @@ func TestMethodGroupsMergeFromPreservesLocalBoolFieldsAndBackfillsMissingSetting
 	assert.Contains(t, current.subMethods(), "eth_call")
 }
 
-func TestCloneMethodMapReturnsDistinctMethods(t *testing.T) {
-	source := map[string]*Method{
-		"eth_call":    newMethodGroupTestMethod("eth_call", true, true),
-		"eth_getLogs": nil,
-		"eth_chainId": newMethodGroupTestMethod("eth_chainId", false, false),
-	}
-
-	cloned := cloneMethodMap(source)
-
-	require.Len(t, cloned, len(source))
-	assert.Nil(t, cloned["eth_getLogs"])
-	require.NotNil(t, cloned["eth_call"])
-	assert.NotSame(t, source["eth_call"], cloned["eth_call"])
-	assert.Equal(t, source["eth_call"].Name, cloned["eth_call"].Name)
-
-	cloned["eth_call"].Name = "mutated"
-	assert.Equal(t, "eth_call", source["eth_call"].Name)
-}
-
 func TestCloneMethodReturnsNilForNilInput(t *testing.T) {
 	assert.Nil(t, cloneMethod(nil))
-}
-
-func TestBoolTransformerPreservesDestinationBool(t *testing.T) {
-	transformer := boolTransformer{}
-
-	assert.Nil(t, transformer.Transformer(reflect.TypeOf("")))
-
-	transform := transformer.Transformer(reflect.TypeOf(true))
-	require.NotNil(t, transform)
-
-	dstFalse := false
-	err := transform(reflect.ValueOf(&dstFalse).Elem(), reflect.ValueOf(true))
-	require.NoError(t, err)
-	assert.False(t, dstFalse)
-
-	dstTrue := true
-	err = transform(reflect.ValueOf(&dstTrue).Elem(), reflect.ValueOf(false))
-	require.NoError(t, err)
-	assert.True(t, dstTrue)
 }
 
 func newMethodGroupTestMethod(name string, enabled, cacheable bool) *Method {

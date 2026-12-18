@@ -9,27 +9,48 @@
     "api-connectors": ["json-rpc"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "starknet_getBlockWithTxHashes",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "starknet-block-tag",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false,
         "dispatch": "not-null"
       }
     },
     {
       "name": "starknet_getBlockWithTxs",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "starknet-block-tag",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false,
         "dispatch": "not-null"
       }
     },
     {
       "name": "starknet_getBlockTransactionCount",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "starknet-block-tag",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false,
         "dispatch": "not-null"
       }
@@ -38,14 +59,21 @@
       "name": "starknet_getTransactionByHash",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false,
         "dispatch": "not-null"
       }
     },
     {
       "name": "starknet_getTransactionByBlockIdAndIndex",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "starknet-block-tag",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false,
         "dispatch": "not-null"
       }
@@ -54,6 +82,7 @@
       "name": "starknet_getTransactionReceipt",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false,
         "dispatch": "not-null"
       }
@@ -62,14 +91,21 @@
       "name": "starknet_getTransactionStatus",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false,
         "dispatch": "not-null"
       }
     },
     {
       "name": "starknet_call",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "starknet-block-tag",
+        "path": ".[1]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
@@ -77,34 +113,59 @@
       "name": "starknet_getEvents",
       "params": [],
       "settings": {
-        "cacheable": false
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
       "name": "starknet_getStateUpdate",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "starknet-block-tag",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "starknet_getStorageAt",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "starknet-block-tag",
+        "path": ".[2]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "starknet_getClass",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "starknet-block-tag",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "starknet_getClassHashAt",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "starknet-block-tag",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
@@ -119,7 +180,9 @@
       "name": "starknet_chainId",
       "params": [],
       "settings": {
-        "cacheable": false
+        "cacheable": false,
+        "local": true,
+        "local-handler": "chain-id"
       }
     },
     {
@@ -133,6 +196,7 @@
       "name": "starknet_specVersion",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       }
     },
@@ -140,6 +204,7 @@
       "name": "starknet_blockNumber",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       }
     },
@@ -147,20 +212,33 @@
       "name": "starknet_blockHashAndNumber",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       }
     },
     {
       "name": "starknet_estimateFee",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "starknet-block-tag",
+        "path": ".[2]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },
     {
       "name": "starknet_estimateMessageFee",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "starknet-block-tag",
+        "path": ".[1]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       }
     },

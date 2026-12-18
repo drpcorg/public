@@ -12,10 +12,15 @@
   "spec-imports": [
     "eth"
   ],
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]},
+    "missing-block": {"error": {"code": -32000, "message": "header not found"}}
+  },
   "methods": [
     {
       "name": "bor_getAuthor",
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
@@ -23,6 +28,7 @@
     {
       "name": "bor_getCurrentValidators",
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       },
       "params": []
@@ -30,6 +36,7 @@
     {
       "name": "bor_getCurrentProposer",
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       },
       "params": []
@@ -37,6 +44,7 @@
     {
       "name": "bor_getRootHash",
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
@@ -44,6 +52,7 @@
     {
       "name": "bor_getSignersAtHash",
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []
@@ -51,6 +60,7 @@
     {
       "name": "eth_getRootHash",
       "settings": {
+        "bound": {"type": "block"},
         "cacheable": false
       },
       "params": []

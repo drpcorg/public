@@ -1,0 +1,11 @@
+{
+  "spec": {"name": "child", "api-connectors": ["json-rpc", "websocket"], "type": "plain"},
+  "spec-imports": ["parent"],
+  "methods": [
+    {"name": "parsed", "params": []},
+    {"name": "local_method", "settings": {}},
+    {"name": "create_filter"},
+    {"name": "use_filter"},
+    {"name": "subscribe"}
+  ]
+}

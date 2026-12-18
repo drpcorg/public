@@ -12,6 +12,9 @@
   "spec-imports": [
     "eth"
   ],
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "optimism_outputAtBlock",
@@ -47,6 +50,18 @@
         "cacheable": false
       },
       "params": []
+    },
+    {
+      "name": "eth_call",
+      "settings": {
+        "fixes": {"request": ["default-block-tag", "input-to-data"]}
+      }
+    },
+    {
+      "name": "eth_estimateGas",
+      "settings": {
+        "fixes": {"request": ["input-to-data"]}
+      }
     }
   ]
 }
