@@ -631,6 +631,13 @@
     name: ApeCoin
     symbol: APE
     decimals: 18
+  chain-id: 3313939
+  explorers:
+    - https://blue.apescan.io
+- currency:
+    name: ApeCoin
+    symbol: APE
+    decimals: 18
   chain-id: 33139
   explorers:
     - https://apescan.io

@@ -2373,6 +2373,19 @@ chain-settings:
             receipts:
               block: 1
               hash: "0x0fae9159405e49f2db2b31ea04010eab814b997f33551f21bea7e7d5c149f758"
+        - id: Blue
+          priority: 1
+          code: APECHAIN_BLUE
+          grpcId: 10224
+          short-names: [apechain-blue]
+          chain-id: 0x329113
+          lower-bounds:
+            tx:
+              block: 1
+              hash: "0xc35f8f4411170d97a950f985909206a67a7af2bb1aab49a83f454d7c1378950e"
+            receipts:
+              block: 1
+              hash: "0xc35f8f4411170d97a950f985909206a67a7af2bb1aab49a83f454d7c1378950e"
     - id: soneium
       label: Soneium
       type: eth

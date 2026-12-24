@@ -424,6 +424,7 @@ enum ChainRef {
   CHAIN_QMS_BEACON_CHAIN__TESTNET = 10221;
   CHAIN_QMS_BEACON_CHAIN__STAGENET = 10222;
   CHAIN_BITCOIN__SIGNET = 10223;
+  CHAIN_APECHAIN__BLUE = 10224;
 
   // Virtual chains (no real blockchain)
   CHAIN_LAMBDA__VIRTUAL = 100000; // P2P Lambda REST API synthetic provider
