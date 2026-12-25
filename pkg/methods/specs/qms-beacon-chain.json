@@ -11,6 +11,9 @@
     ],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "GET#/eth/v1/beacon/headers",
@@ -21,37 +24,72 @@
     },
     {
       "name": "GET#/eth/v1/beacon/headers/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "block"},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]},
+        "missing-block": {"any-height": true, "http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
       "name": "GET#/eth/v2/beacon/blocks/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "block"},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]},
+        "missing-block": {"any-height": true, "http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
       "name": "GET#/eth/v1/beacon/blinded_blocks/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "block"},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]},
+        "missing-block": {"any-height": true, "http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
       "name": "GET#/eth/v1/beacon/blocks/*/root",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "block"},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]},
+        "missing-block": {"any-height": true, "http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {
       "name": "GET#/eth/v1/beacon/rewards/blocks/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "beacon-block-id"
+      },
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "block"},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]},
+        "missing-block": {"any-height": true, "http-status": 404, "body": {"message": "NOT_FOUND: beacon block", "code": 404}}
       }
     },
     {

@@ -1,0 +1,7 @@
+{
+  "spec": {"name": "grandchild", "api-connectors": ["json-rpc", "websocket"], "type": "plain"},
+  "spec-imports": ["child"],
+  "methods": [
+    {"name": "parsed", "settings": {"cacheable": true}}
+  ]
+}

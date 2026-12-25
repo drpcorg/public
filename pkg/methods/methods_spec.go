@@ -125,7 +125,7 @@ func loadSpec(fsys fs.ReadFileFS, path string, file fs.FileInfo) (*MethodSpec, e
 		var spec MethodSpec
 		err = sonic.Unmarshal(specBytes, &spec)
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("file - '%s', %s", path, err.Error())
 		}
 
 		if err := spec.validate(); err != nil {
@@ -138,6 +138,9 @@ func loadSpec(fsys fs.ReadFileFS, path string, file fs.FileInfo) (*MethodSpec, e
 			if method.Name == "" {
 				return nil, fmt.Errorf("empty method name, file - '%s', index - %d", path, i)
 			}
+			if spec.Defaults != nil {
+				method.Settings = method.Settings.inherit(spec.Defaults)
+			}
 			if err = method.validate(); err != nil {
 				return nil, fmt.Errorf("error during method '%s' of '%s' validation, cause: %s", method.Name, path, err.Error())
 			}
@@ -145,7 +148,6 @@ func loadSpec(fsys fs.ReadFileFS, path string, file fs.FileInfo) (*MethodSpec, e
 				return nil, fmt.Errorf("method '%s' already exists, file - '%s'", method.Name, path)
 			}
 
-			method.setDefaults()
 			methodNames.Add(method.Name)
 		}
 

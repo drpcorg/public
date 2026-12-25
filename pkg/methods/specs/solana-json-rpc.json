@@ -9,11 +9,15 @@
     "api-connectors": ["json-rpc", "websocket"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "getAccountInfo",
       "params": [],
       "settings": {
+        "bound": {"type": "slot", "require": "not-pruned"},
         "cacheable": false
       }
     },
@@ -26,16 +30,35 @@
     },
     {
       "name": "getBalance",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[1]"
+      },
+      "params": [],
+      "settings": {
+        "tags": ["volatile"],
+        "bound": {"type": "slot"}
+      }
     },
     {
       "name": "getBlock",
-      "params": []
+      "params": [],
+      "settings": {
+        "bound": {"type": "slot"},
+        "missing-block": {"error": {"code": -32004, "message": "Block not available for slot {height}"}}
+      }
     },
     {
       "name": "getBlockHeight",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "slot"},
         "cacheable": false
       }
     },
@@ -50,22 +73,31 @@
       "name": "getBlockCommitment",
       "params": [],
       "settings": {
+        "bound": {"type": "slot"},
         "cacheable": false
       }
     },
     {
       "name": "getBlocks",
-      "params": []
+      "params": [],
+      "settings": {
+        "bound": {"type": "slot"}
+      }
     },
     {
       "name": "getBlocksWithLimit",
-      "params": []
+      "params": [],
+      "settings": {
+        "bound": {"type": "slot"}
+      }
     },
     {
       "name": "getBlockTime",
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "slot"},
+        "cacheable": false,
+        "missing-block": {"error": {"code": -32004, "message": "Block not available for slot {height}"}}
       }
     },
     {
@@ -77,8 +109,14 @@
     },
     {
       "name": "getEpochInfo",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[1]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "slot"},
         "cacheable": false
       }
     },
@@ -100,7 +138,9 @@
       "name": "getFirstAvailableBlock",
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "slot", "require": "first-available"},
+        "cacheable": false,
+        "local-handler": "provider-first-slot"
       }
     },
     {
@@ -114,7 +154,9 @@
       "name": "getHealth",
       "params": [],
       "settings": {
-        "cacheable": false
+        "cacheable": false,
+        "local": true,
+        "local-result": "ok"
       }
     },
     {
@@ -140,8 +182,14 @@
     },
     {
       "name": "getInflationReward",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[1]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "slot"},
         "cacheable": false
       }
     },
@@ -154,8 +202,15 @@
     },
     {
       "name": "getLatestBlockhash",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "tags": ["volatile"],
+        "bound": {"type": "slot"},
         "cacheable": false
       }
     },
@@ -189,16 +244,29 @@
     },
     {
       "name": "getMultipleAccounts",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[1]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "slot"},
         "cacheable": false
       }
     },
     {
       "name": "getProgramAccounts",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[1]"
+      },
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "slot"},
+        "cacheable": false,
+        "stream-response": true
       }
     },
     {
@@ -226,27 +294,43 @@
       "name": "getSignaturesForAddress",
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "slot", "require": "not-pruned"},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", []]}
       }
     },
     {
       "name": "getSignatureStatuses",
       "params": [],
       "settings": {
+        "bound": {"type": "slot", "require": "head"},
         "cacheable": false
       }
     },
     {
       "name": "getSlot",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "tags": ["volatile"],
+        "bound": {"type": "slot"},
         "cacheable": false
       }
     },
     {
       "name": "getSlotLeader",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "slot"},
         "cacheable": false
       }
     },
@@ -259,8 +343,14 @@
     },
     {
       "name": "getStakeActivation",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[1]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "slot"},
         "cacheable": false
       }
     },
@@ -282,20 +372,33 @@
       "name": "getTokenAccountBalance",
       "params": [],
       "settings": {
+        "bound": {"type": "slot", "require": "head"},
         "cacheable": false
       }
     },
     {
       "name": "getTokenAccountsByDelegate",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[2]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "slot"},
         "cacheable": false
       }
     },
     {
       "name": "getTokenAccountsByOwner",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[2]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "slot"},
         "cacheable": false
       }
     },
@@ -315,12 +418,23 @@
     },
     {
       "name": "getTransaction",
-      "params": []
+      "params": [],
+      "settings": {
+        "bound": {"type": "slot", "require": "not-pruned"},
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}], "check": "solana-incomplete-tx"},
+        "stream-response": false
+      }
     },
     {
       "name": "getTransactionCount",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "slot"},
         "cacheable": false
       }
     },
@@ -340,8 +454,14 @@
     },
     {
       "name": "isBlockhashValid",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[1]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "slot"},
         "cacheable": false
       }
     },
@@ -361,8 +481,14 @@
     },
     {
       "name": "simulateTransaction",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[1]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "slot"},
         "cacheable": false
       }
     },
@@ -396,8 +522,15 @@
     },
     {
       "name": "sendTransaction",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "solana-configuration",
+        "path": ".[2]"
+      },
       "params": [],
       "settings": {
+        "tags": ["write"],
+        "bound": {"type": "slot"},
         "cacheable": false
       }
     },

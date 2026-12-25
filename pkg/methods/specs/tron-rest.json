@@ -9,6 +9,9 @@
     "api-connectors": ["rest"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "POST#/wallet/getaccount",
@@ -110,41 +113,107 @@
     },
     {
       "name": "POST#/wallet/getblock",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-id-or-num",
+        "path": ".id_or_num"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {}},
         "cacheable": false
       }
     },
     {
       "name": "GET#/wallet/getblock",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-id-or-num",
+        "path": ".id_or_num"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {}},
         "cacheable": false
       }
     },
     {
       "name": "POST#/wallet/getblockbynum",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".num"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {}}
+      }
     },
     {
       "name": "GET#/wallet/getblockbynum",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".num"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {}}
+      }
     },
     {
       "name": "POST#/wallet/getblockbyid",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-id-or-num",
+        "path": ".value"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {}}
+      }
     },
     {
       "name": "GET#/wallet/getblockbyid",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-id-or-num",
+        "path": ".value"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {}}
+      }
     },
     {
       "name": "POST#/wallet/getblockbylimitnext",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".startNum"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "GET#/wallet/getblockbylimitnext",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".startNum"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "POST#/wallet/getblockbylatestnum",
@@ -162,15 +231,41 @@
     },
     {
       "name": "POST#/wallet/getblockbalance",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".block_identifier.number"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"}
+      }
     },
     {
       "name": "POST#/wallet/gettransactioncountbyblocknum",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".num"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {"count": 0}}
+      }
     },
     {
       "name": "GET#/wallet/gettransactioncountbyblocknum",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".num"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"body": {"count": 0}}
+      }
     },
     {
       "name": "POST#/wallet/gettransactionbyid",
@@ -190,11 +285,27 @@
     },
     {
       "name": "POST#/wallet/gettransactioninfobyblocknum",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".num"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "receipts"}
+      }
     },
     {
       "name": "GET#/wallet/gettransactioninfobyblocknum",
-      "params": []
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tron-block-num",
+        "path": ".num"
+      },
+      "params": [],
+      "settings": {
+        "bound": {"type": "receipts"}
+      }
     },
     {
       "name": "POST#/wallet/getpendingsize",

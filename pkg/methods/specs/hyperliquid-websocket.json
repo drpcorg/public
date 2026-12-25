@@ -1,0 +1,29 @@
+{
+  "openrpc": "1.0.0",
+  "info": {
+    "title": "Hyperliquid websocket subscriptions served by dRPC, attached with extra-method-specs",
+    "version": "1.0.0"
+  },
+  "spec": {
+    "name": "hyperliquid-websocket",
+    "api-connectors": ["websocket"],
+    "type": "plain"
+  },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
+  "methods": [
+    {
+      "name": "hl_subscribe",
+      "settings": {
+        "cacheable": false,
+        "subscription": {
+          "is-subscribe": true,
+          "method": "hl_subscription",
+          "unsubscribe-method": "hl_unsubscribe"
+        }
+      },
+      "params": []
+    }
+  ]
+}

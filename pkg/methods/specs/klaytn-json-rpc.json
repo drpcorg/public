@@ -12,6 +12,9 @@
   "spec-imports": [
     "eth-json-rpc"
   ],
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "klay_blockNumber",

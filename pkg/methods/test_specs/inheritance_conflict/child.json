@@ -1,0 +1,7 @@
+{
+  "spec": {"name": "child", "api-connectors": ["json-rpc"], "type": "plain"},
+  "spec-imports": ["parent"],
+  "methods": [
+    {"name": "local_method", "settings": {"dispatch": "broadcast"}}
+  ]
+}

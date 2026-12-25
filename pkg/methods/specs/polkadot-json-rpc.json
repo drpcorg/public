@@ -12,6 +12,9 @@
     ],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "account_nextIndex",
@@ -500,7 +503,13 @@
       "name": "system_health",
       "params": [],
       "settings": {
-        "cacheable": false
+        "cacheable": false,
+        "local": true,
+        "local-result": {
+          "peers": 15,
+          "isSyncing": false,
+          "shouldHavePeers": true
+        }
       }
     },
     {

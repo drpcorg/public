@@ -17,6 +17,153 @@
       "name": "eth_getProof",
       "enabled": false,
       "params": []
+    },
+    {
+      "name": "eth_getBlockByNumber",
+      "settings": {
+        "tags": ["validate-params", "native-tx-diff"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getBlockByHash",
+      "settings": {
+        "tags": ["validate-params", "native-tx-diff"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getTransactionReceipt",
+      "settings": {
+        "tags": ["validate-params", "tx-lookup", "native-tx-diff"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getBlockReceipts",
+      "settings": {
+        "tags": ["native-tx-diff"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getTransactionByHash",
+      "settings": {
+        "tags": ["validate-params", "tx-lookup", "native-tx-diff"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getLogs",
+      "settings": {
+        "tags": ["native-tx-diff"]
+      },
+      "params": []
+    },
+    {
+      "name": "debug_traceTransaction",
+      "settings": {
+        "tags": ["validate-params", "native-tx-diff"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_feeHistory",
+      "settings": {
+        "tags": ["native-tx-diff"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_blockNumber",
+      "settings": {
+        "tags": ["native-tx-diff"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getBlockTransactionCountByNumber",
+      "settings": {
+        "tags": ["native-tx-diff"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getBlockTransactionCountByHash",
+      "settings": {
+        "tags": ["native-tx-diff"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getTransactionByBlockNumberAndIndex",
+      "settings": {
+        "tags": ["native-tx-diff"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getTransactionByBlockHashAndIndex",
+      "settings": {
+        "tags": ["native-tx-diff"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_newFilter",
+      "settings": {
+        "tags": ["native-tx-diff"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_call",
+      "settings": {
+        "tags": ["head-only"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_estimateGas",
+      "settings": {
+        "tags": ["head-only"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_createAccessList",
+      "settings": {
+        "tags": ["head-only"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getBalance",
+      "settings": {
+        "tags": ["head-only"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getCode",
+      "settings": {
+        "tags": ["head-only"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getStorageAt",
+      "settings": {
+        "tags": ["head-only"]
+      },
+      "params": []
+    },
+    {
+      "name": "eth_getTransactionCount",
+      "settings": {
+        "tags": ["head-only"]
+      },
+      "params": []
     }
   ]
 }

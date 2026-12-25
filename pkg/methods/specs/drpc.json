@@ -1,0 +1,22 @@
+{
+  "openrpc": "1.0.0",
+  "info": {
+    "title": "dRPC methods answered by dRPC itself, attached with extra-method-specs",
+    "version": "1.0.0"
+  },
+  "spec": {
+    "name": "drpc",
+    "api-connectors": ["json-rpc", "websocket"],
+    "type": "plain"
+  },
+  "methods": [
+    {
+      "name": "drpc_unruggable",
+      "settings": {
+        "local": true,
+        "local-handler": "unruggable"
+      },
+      "params": []
+    }
+  ]
+}

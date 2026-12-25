@@ -2,6 +2,7 @@ version: v1
 
 chain-settings:
   default:
+    extra-method-specs: ["drpc", "eth-extra"]
     expected-block-time: 12s
     lags:
       syncing: 6
@@ -51,6 +52,8 @@ chain-settings:
           short-names: [ethereum, eth, homestead, ethereum-mainnet]
           code: ETH
           grpcId: 100
+          settings:
+            getlogs-bound: receipts
           priority: 100
           call-validate-contract: 0x32268860cAAc2948Ab5DdC7b20db5a420467Cf96
           lower-bounds:
@@ -83,6 +86,7 @@ chain-settings:
               block: 3
               hash: "0xc2956d73fe07401fe41e196b22aad3aba48f65cd5a0da29eb2181567f83eaa57"
           settings:
+            getlogs-bound: receipts
             mev-critical: false
         - id: Hoodi
           code: ETHEREUM_HOODI
@@ -98,6 +102,7 @@ chain-settings:
               block: 2
               hash: "0xc2b93508112a135ac771f3209aa8e58ad3d24ec7345bfe927c9266fc3ff43982"
           settings:
+            getlogs-bound: receipts
             mev-critical: false
     - id: ethereum-classic
       label: Ethereum Classic
@@ -158,6 +163,8 @@ chain-settings:
           call-validate-contract: 0x53Daa71B04d589429f6d3DF52db123913B818F23
           code: POLYGON
           grpcId: 1002
+          settings:
+            getlogs-bound: receipts
           chain-id: 0x89
           short-names: [polygon, matic, polygon-mainnet]
           lower-bounds:
@@ -193,6 +200,8 @@ chain-settings:
           priority: 100
           code: ARBITRUM
           grpcId: 1004
+          settings:
+            getlogs-bound: receipts
           short-names: [arbitrum, arb, arbitrum-mainnet]
           chain-id: 0xa4b1
           lower-bounds:
@@ -216,6 +225,7 @@ chain-settings:
               block: 1
               hash: "0x873c5ee3092c40336006808e249293bf5f4cb3235077a74cac9cafa7cf73cb8b"
           settings:
+            getlogs-bound: receipts
             mev-critical: false
     - id: optimism
       label: Optimism
@@ -234,6 +244,8 @@ chain-settings:
           priority: 100
           code: OPTIMISM
           grpcId: 1005
+          settings:
+            getlogs-bound: receipts
           short-names: [optimism, optimism-mainnet]
           chain-id: 0xa
           lower-bounds:
@@ -247,6 +259,8 @@ chain-settings:
           priority: 10
           code: OPTIMISM_SEPOLIA
           grpcId: 10038
+          settings:
+            getlogs-bound: receipts
           short-names: [optimism-sepolia]
           chain-id: 0xaa37dc
           lower-bounds:
@@ -271,6 +285,8 @@ chain-settings:
           priority: 100
           code: BSC
           grpcId: 1006
+          settings:
+            getlogs-bound: receipts
           chain-id: 0x38
           short-names: [bsc, binance, bnb-smart-chain, bsc-mainnet, binance-smart-chain]
           gas-price-condition:
@@ -288,6 +304,8 @@ chain-settings:
           priority: 1
           code: BSC_TESTNET
           grpcId: 10026
+          settings:
+            getlogs-bound: receipts
           short-names: [bsc-testnet]
           chain-id: 0x61
           lower-bounds:
@@ -360,6 +378,8 @@ chain-settings:
           priority: 100
           code: ZKSYNC
           grpcId: 1009
+          settings:
+            getlogs-bound: receipts
           chain-id: 0x144
           short-names: [zksync, zksync-mainnet, zksync-era]
           lower-bounds:
@@ -373,6 +393,8 @@ chain-settings:
           priority: 1
           code: ZKS_SEPOLIA
           grpcId: 10046
+          settings:
+            getlogs-bound: receipts
           chain-id: 0x138
           short-names: [zksync-sepolia]
           lower-bounds:
@@ -386,6 +408,7 @@ chain-settings:
       label: Base
       type: eth
       settings:
+        method-spec: "base"
         expected-block-time: 200ms
         allow-pruning-requirement: true
         options:
@@ -398,6 +421,9 @@ chain-settings:
           priority: 100
           code: BASE
           grpcId: 1010
+          method-spec: "base-mainnet"
+          settings:
+            getlogs-bound: state
           short-names: [base, base-mainnet]
           chain-id: 0x2105
           lower-bounds:
@@ -435,6 +461,8 @@ chain-settings:
           priority: 100
           code: LINEA
           grpcId: 1011
+          settings:
+            getlogs-bound: receipts
           short-names: [linea, linea-mainnet]
           chain-id: 0xe708
           lower-bounds:
@@ -448,6 +476,8 @@ chain-settings:
           priority: 2
           code: LINEA_SEPOLIA
           grpcId: 10074
+          settings:
+            getlogs-bound: receipts
           short-names: [linea-sepolia]
           chain-id: 0xe705
           lower-bounds:
@@ -473,6 +503,8 @@ chain-settings:
           priority: 100
           code: GNOSIS
           grpcId: 1012
+          settings:
+            getlogs-bound: receipts
           short-names: [gnosis, gnosis-mainnet, xdai]
           chain-id: 0x64
           lower-bounds:
@@ -486,6 +518,8 @@ chain-settings:
           priority: 1
           code: GNOSIS_CHIADO
           grpcId: 10017
+          settings:
+            getlogs-bound: receipts
           short-names: [gnosis-chiado]
           chain-id: 0x27d8
           lower-bounds:
@@ -512,6 +546,8 @@ chain-settings:
           priority: 100
           code: AVALANCHE
           grpcId: 1013
+          settings:
+            getlogs-bound: receipts
           short-names: [avalanche, avalanche-mainnet]
           chain-id: 0xa86a
           lower-bounds:
@@ -525,6 +561,8 @@ chain-settings:
           priority: 1
           code: AVALANCHE_FUJI
           grpcId: 10018
+          settings:
+            getlogs-bound: receipts
           short-names: [avalanche-fuji]
           chain-id: 0xa869
           lower-bounds:
@@ -693,6 +731,8 @@ chain-settings:
           priority: 10
           code: SCROLL_SEPOLIA
           grpcId: 10025
+          settings:
+            getlogs-bound: receipts
           short-names: [scroll-sepolia]
           chain-id: 0x8274f
           lower-bounds:
@@ -706,6 +746,8 @@ chain-settings:
           priority: 100
           code: SCROLL_MAINNET
           grpcId: 1016
+          settings:
+            getlogs-bound: receipts
           short-names: [scroll, scroll-mainnet]
           chain-id: 0x82750
           lower-bounds:
@@ -732,6 +774,8 @@ chain-settings:
           short-names: [cronos, cronos-mainnet]
           chain-id: 0x19
           grpcId: 1022
+          settings:
+            getlogs-bound: receipts
           lower-bounds:
             tx:
               block: 2141
@@ -786,6 +830,9 @@ chain-settings:
           short-names: [opbnb, opbnb-mainnet]
           chain-id: 0xcc
           grpcId: 1024
+          method-spec: "opbnb"
+          settings:
+            getlogs-bound: receipts
           lower-bounds:
             tx:
               block: 1
@@ -799,6 +846,8 @@ chain-settings:
           short-names: [opbnb-testnet]
           chain-id: 0x15eb
           grpcId: 10032
+          settings:
+            getlogs-bound: receipts
           lower-bounds:
             tx:
               block: 1
@@ -881,6 +930,7 @@ chain-settings:
       label: Vara Network
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         currency: VARA
         expected-block-time: 3s
         options:
@@ -905,6 +955,7 @@ chain-settings:
       label: Solana
       type: solana
       settings:
+        extra-method-specs: ["drpc", "eth-extra", "solana-extra"]
         currency: SOL
         expected-block-time: 400ms
         options:
@@ -1162,6 +1213,8 @@ chain-settings:
           short-names: [berachain, berachain-mainnet]
           chain-id: 0x138de
           grpcId: 1099
+          settings:
+            getlogs-bound: receipts
           lower-bounds:
             tx:
               block: 938
@@ -1507,6 +1560,8 @@ chain-settings:
           priority: 100
           code: CORE_MAINNET
           grpcId: 1048
+          settings:
+            getlogs-bound: receipts
           short-names: [core, core-mainnet]
           chain-id: 0x45c
           lower-bounds:
@@ -1520,6 +1575,8 @@ chain-settings:
           priority: 1
           code: CORE_TESTNET
           grpcId: 10062
+          settings:
+            getlogs-bound: receipts
           short-names: [core-testnet]
           chain-id: 0x45a
           lower-bounds:
@@ -1877,6 +1934,7 @@ chain-settings:
       label: Avail
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 3s
         options:
           validate-peers: false
@@ -1913,6 +1971,8 @@ chain-settings:
           short-names: [fraxtal-testnet]
           chain-id: 0x9db
           grpcId: 10090
+          settings:
+            getlogs-bound: receipts
           lower-bounds:
             tx:
               block: 1
@@ -1926,6 +1986,8 @@ chain-settings:
           short-names: [fraxtal, fraxtal-mainnet]
           chain-id: 0xfc
           grpcId: 1065
+          settings:
+            getlogs-bound: receipts
           lower-bounds:
             tx:
               block: 1
@@ -1938,6 +2000,7 @@ chain-settings:
       type: eth
       settings:
         method-spec: "tron"
+        extra-method-specs: ["drpc", "eth-websocket"]
         support-safe-block-tag: false
         options:
           validate-peers: false
@@ -2024,6 +2087,7 @@ chain-settings:
       label: Polkadot
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 3s
         options:
           validate-peers: false
@@ -2041,6 +2105,7 @@ chain-settings:
       label: Kusama
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 3s
         options:
           validate-peers: false
@@ -2092,6 +2157,8 @@ chain-settings:
           priority: 100
           code: BOB_MAINNET
           grpcId: 1074
+          settings:
+            getlogs-bound: receipts
           short-names: [bob, bob-mainnet]
           chain-id: 0xed88
         - id: Testnet
@@ -2155,6 +2222,8 @@ chain-settings:
           priority: 100
           code: XLAYER_MAINNET
           grpcId: 1078
+          settings:
+            getlogs-bound: receipts
           short-names: [xlayer, xlayer-mainnet]
           chain-id: 0xc4
           lower-bounds:
@@ -2168,6 +2237,8 @@ chain-settings:
           priority: 1
           code: XLAYER_TESTNET
           grpcId: 10099
+          settings:
+            getlogs-bound: receipts
           short-names: [xlayer-testnet]
           chain-id: 0x7a0
           lower-bounds:
@@ -2251,6 +2322,8 @@ chain-settings:
           priority: 1
           code: SONIC_TESTNET_V2
           grpcId: 10140
+          settings:
+            getlogs-bound: receipts
           short-names: [sonic-testnet-v2]
           chain-id: 0x3909
           lower-bounds:
@@ -2264,6 +2337,8 @@ chain-settings:
           priority: 100
           code: SONIC_MAINNET
           grpcId: 1087
+          settings:
+            getlogs-bound: receipts
           short-names: [sonic, sonic-mainnet]
           chain-id: 0x92
           lower-bounds:
@@ -2314,6 +2389,8 @@ chain-settings:
           priority: 100
           code: UNICHAIN_MAINNET
           grpcId: 1081
+          settings:
+            getlogs-bound: receipts
           short-names: [unichain, unichain-mainnet]
           chain-id: 0x82
           lower-bounds:
@@ -2327,6 +2404,8 @@ chain-settings:
           priority: 1
           code: UNICHAIN_SEPOLIA
           grpcId: 10105
+          settings:
+            getlogs-bound: receipts
           short-names: [unichain-sepolia]
           chain-id: 0x515
           lower-bounds:
@@ -2351,6 +2430,8 @@ chain-settings:
           priority: 100
           code: APECHAIN_MAINNET
           grpcId: 1082
+          settings:
+            getlogs-bound: receipts
           short-names: [apechain, apechain-mainnet]
           chain-id: 0x8173
           lower-bounds:
@@ -2364,6 +2445,8 @@ chain-settings:
           priority: 1
           code: APECHAIN_CURTIS
           grpcId: 10106
+          settings:
+            getlogs-bound: receipts
           short-names: [apechain-curtis]
           chain-id: 0x8157
           lower-bounds:
@@ -2401,6 +2484,8 @@ chain-settings:
           priority: 100
           code: SONEIUM_MAINNET
           grpcId: 1095
+          settings:
+            getlogs-bound: receipts
           short-names: [soneium, soneium-mainnet]
           chain-id: 0x74c
           lower-bounds:
@@ -2414,6 +2499,8 @@ chain-settings:
           priority: 1
           code: SONEIUM_MINATO
           grpcId: 10107
+          settings:
+            getlogs-bound: receipts
           short-names: [soneium-minato]
           chain-id: 0x79a
           lower-bounds:
@@ -2506,6 +2593,8 @@ chain-settings:
           priority: 100
           code: VICTION_MAINNET
           grpcId: 1086
+          settings:
+            getlogs-bound: receipts
           short-names: [viction, viction-mainnet]
           chain-id: 0x58
           lower-bounds:
@@ -2519,6 +2608,8 @@ chain-settings:
           priority: 1
           code: VICTION_TESTNET
           grpcId: 10112
+          settings:
+            getlogs-bound: receipts
           short-names: [viction-testnet]
           chain-id: 0x59
           lower-bounds:
@@ -2705,6 +2796,7 @@ chain-settings:
       type: eth
       settings:
         method-spec: "hyperliquid"
+        extra-method-specs: ["drpc", "hyperliquid-websocket", "hyperliquid-eth-extra"]
         expected-block-time: 200ms
         options:
           validate-peers: false
@@ -2797,6 +2889,7 @@ chain-settings:
       label: Monad
       type: eth
       settings:
+        method-spec: "monad"
         expected-block-time: 300ms
         fork-tolerance: 2
         options:
@@ -2810,6 +2903,8 @@ chain-settings:
           priority: 100
           code: MONAD_MAINNET
           grpcId: 1107
+          settings:
+            getlogs-bound: receipts
           short-names: [monad-mainnet, monad]
           chain-id: 0x8f
           lower-bounds:
@@ -2823,6 +2918,8 @@ chain-settings:
           priority: 1
           code: MONAD_TESTNET
           grpcId: 10124
+          settings:
+            getlogs-bound: receipts
           short-names: [monad-testnet]
           chain-id: 0x279f
           lower-bounds:
@@ -3048,6 +3145,8 @@ chain-settings:
           priority: 100
           code: SHIBARIUM_MAINNET
           grpcId: 1108
+          settings:
+            getlogs-bound: receipts
           short-names: [shibarium, shibarium-mainnet]
           chain-id: 0x6d
           lower-bounds:
@@ -3095,6 +3194,8 @@ chain-settings:
           priority: 100
           code: KATANA_MAINNET
           grpcId: 1110
+          settings:
+            getlogs-bound: receipts
           short-names: [katana, katana-mainnet]
           chain-id: 0xb67d2
         - id: Testnet
@@ -3743,6 +3844,7 @@ chain-settings:
       label: Polymesh
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         lags:
           syncing: 10
@@ -3764,6 +3866,7 @@ chain-settings:
       label: Westend
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         lags:
           syncing: 10
@@ -3779,6 +3882,7 @@ chain-settings:
       label: Westend Asset Hub
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         lags:
           syncing: 10
@@ -3794,6 +3898,7 @@ chain-settings:
       label: Paseo
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         lags:
           syncing: 10
@@ -3809,6 +3914,7 @@ chain-settings:
       label: Paseo Asset Hub
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         lags:
           syncing: 10
@@ -3824,6 +3930,7 @@ chain-settings:
       label: Polkadot Asset Hub
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         lags:
           syncing: 10
@@ -3839,6 +3946,7 @@ chain-settings:
       label: ZkVerify
       type: polkadot
       settings:
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         lags:
           syncing: 10
@@ -3990,6 +4098,7 @@ chain-settings:
       label: Robinhood
       type: eth
       settings:
+        method-spec: "robinhood"
         expected-block-time: 250ms
         options:
           validate-peers: false
@@ -4009,6 +4118,8 @@ chain-settings:
           short-names: [robinhood-testnet]
           chain-id: 0xB626
           grpcId: 10190
+          settings:
+            getlogs-bound: receipts
           lower-bounds:
             tx:
               block: 1
@@ -4066,6 +4177,7 @@ chain-settings:
       label: Algorand
       type: avm
       settings:
+        extra-method-specs: ["drpc", "eth-extra", "algorand-extra"]
         options:
           validate-peers: false
         expected-block-time: 3s
@@ -4373,6 +4485,7 @@ chain-settings:
       type: eth
       settings:
         method-spec: "astar"
+        extra-method-specs: ["drpc", "polkadot-legacy-websocket"]
         expected-block-time: 6s
         options:
           validate-peers: false

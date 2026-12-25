@@ -12,6 +12,8 @@
     "celestia-json-rpc",
     "celestia-websocket",
     "celestia-grpc",
-    "cosmos"
+    "celestia-tendermint",
+    "cosmos-rest",
+    "cosmos-grpc"
   ]
 }

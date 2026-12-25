@@ -1,0 +1,16 @@
+{
+  "spec": {"name": "override", "api-connectors": ["json-rpc", "websocket"], "type": "plain"},
+  "spec-imports": ["parent"],
+  "methods": [
+    {
+      "name": "parsed",
+      "group": "common",
+      "tag-parser": null,
+      "settings": {"cacheable": true, "enforce-integrity": false, "dispatch": ""}
+    },
+    {"name": "local_method", "settings": {"local": false}},
+    {"name": "create_filter", "settings": {"sticky": null}},
+    {"name": "subscribe", "settings": {"subscription": null}},
+    {"name": "plain_method", "group": "other", "enabled": false}
+  ]
+}

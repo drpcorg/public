@@ -12,11 +12,16 @@
     ],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]},
+    "missing-block": {"error": {"code": -32000, "message": "header not found"}}
+  },
   "methods": [
     {
       "name": "eth_getFilterChanges",
       "group": "filter",
       "settings": {
+        "workload": "filter",
         "sticky": {
           "send-sticky": true
         },
@@ -32,6 +37,7 @@
       "name": "eth_getFilterLogs",
       "group": "filter",
       "settings": {
+        "workload": "filter",
         "sticky": {
           "send-sticky": true
         },
@@ -62,10 +68,13 @@
       "name": "eth_newFilter",
       "group": "filter",
       "settings": {
+        "workload": "filter",
+        "bound": {"type": "block", "require": "range"},
         "sticky": {
           "create-sticky": true
         },
-        "cacheable": false
+        "cacheable": false,
+        "fixes": {"request": ["clamp-logs-to-head"]}
       },
       "params": []
     },
@@ -73,6 +82,7 @@
       "name": "eth_newBlockFilter",
       "group": "filter",
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "sticky": {
           "create-sticky": true
         },
@@ -84,6 +94,7 @@
       "name": "eth_newPendingTransactionFilter",
       "group": "filter",
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "sticky": {
           "create-sticky": true
         },
@@ -98,6 +109,10 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[2]"
+      },
+      "settings": {
+        "bound": {"type": "state"},
+        "empty-result": {"values": [null, "0x", []]}
       }
     },
     {
@@ -107,12 +122,20 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[1]"
+      },
+      "settings": {
+        "bound": {"type": "trace", "require": "not-pruned"},
+        "empty-result": {"values": [null, "0x", []]}
       }
     },
     {
       "name": "trace_rawTransaction",
       "group": "trace",
-      "params": []
+      "params": [],
+      "settings": {
+        "bound": {"type": "trace", "require": "not-pruned"},
+        "empty-result": {"values": [null, "0x", []]}
+      }
     },
     {
       "name": "trace_replayBlockTransactions",
@@ -121,6 +144,10 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[0]"
+      },
+      "settings": {
+        "bound": {"type": "state", "with-body": true},
+        "empty-result": {"values": [null, "0x", []]}
       }
     },
     {
@@ -128,7 +155,9 @@
       "group": "trace",
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "trace", "require": "not-pruned"},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", []]}
       }
     },
     {
@@ -138,48 +167,91 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[0]"
+      },
+      "settings": {
+        "bound": {"type": "state", "with-body": true},
+        "empty-result": {"values": [null, "0x", []]}
       }
     },
     {
       "name": "trace_filter",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "block-filter",
+        "path": ".[0]"
+      },
       "group": "trace",
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "state", "require": "range", "with-body": true},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", []]}
       }
     },
     {
       "name": "trace_get",
       "group": "trace",
-      "params": []
+      "params": [],
+      "settings": {
+        "bound": {"type": "trace", "require": "not-pruned"},
+        "empty-result": {"values": [null, "0x", []]}
+      }
     },
     {
       "name": "trace_transaction",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "trace-tx",
+        "path": ".[0]"
+      },
       "group": "trace",
-      "params": []
+      "params": [],
+      "settings": {
+        "bound": {"type": "trace", "require": "not-pruned"},
+        "empty-result": {"values": [null, "0x", []]}
+      }
     },
     {
       "name": "debug_proofsSyncStatus",
       "group": "debug",
       "params": [],
       "settings": {
+        "workload": "common",
         "cacheable": false
       }
     },
     {
       "name": "debug_storageRangeAt",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "block-tag",
+        "path": ".[0]"
+      },
       "group": "debug",
-      "params": []
+      "params": [],
+      "settings": {
+        "bound": {"type": "state"},
+        "empty-result": {"values": [null, "0x", []]}
+      }
     },
     {
       "name": "debug_traceBlock",
+      "settings": {
+        "tags": ["validate-params"],
+        "empty-result": {"values": [null, "0x", []]}
+      },
       "group": "debug",
       "params": []
     },
     {
       "name": "debug_traceBlockByHash",
       "group": "debug",
-      "params": []
+      "params": [],
+      "settings": {
+        "tags": ["validate-params"],
+        "bound": {"type": "state", "with-body": true},
+        "empty-result": {"values": [null, "0x", []]}
+      }
     },
     {
       "name": "debug_traceBlockByNumber",
@@ -188,6 +260,11 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[0]"
+      },
+      "settings": {
+        "tags": ["validate-params"],
+        "bound": {"type": "state", "with-body": true},
+        "empty-result": {"values": [null, "0x", []]}
       }
     },
     {
@@ -197,6 +274,12 @@
       "tag-parser": {
         "type": "blockRef",
         "path": ".[1]"
+      },
+      "settings": {
+        "tags": ["validate-params"],
+        "bound": {"type": "state"},
+        "fixes": {"request": ["default-block-tag"]},
+        "empty-result": {"values": [null, "0x", []]}
       }
     },
     {
@@ -206,60 +289,115 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[1].blockNumber"
+      },
+      "settings": {
+        "bound": {"type": "trace"},
+        "empty-result": {"values": [null, "0x", []]}
       }
     },
     {
       "name": "debug_traceTransaction",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "trace-tx",
+        "path": ".[0]"
+      },
       "group": "debug",
-      "params": []
+      "params": [],
+      "settings": {
+        "tags": ["validate-params"],
+        "bound": {"type": "trace", "require": "not-pruned"},
+        "empty-result": {"values": [null, "0x", []]}
+      }
     },
     {
       "name": "eth_gasPrice",
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       },
       "params": []
     },
     {
       "name": "eth_estimateGas",
+      "tag-parser": {
+        "type": "blockRef",
+        "path": ".[1]"
+      },
       "settings": {
-        "cacheable": false
+        "router": "call",
+        "workload": "call",
+        "bound": {"type": "state"},
+        "cacheable": false,
+        "fixes": {"request": ["parse-params"]}
       },
       "params": []
     },
     {
       "name": "eth_getTransactionByHash",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tx-hash",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
-        "dispatch": "not-null"
+        "router": "transaction-by-hash",
+        "workload": "heavy",
+        "tags": ["validate-params", "tx-lookup"],
+        "bound": {"type": "tx", "require": "not-pruned"},
+        "dispatch": "not-null",
+        "result-block-field": ".blockNumber"
       }
     },
     {
       "name": "eth_getTransactionReceipt",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "tx-hash",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
-        "dispatch": "not-null"
+        "workload": "heavy",
+        "tags": ["validate-params", "tx-lookup"],
+        "bound": {"type": "receipts", "require": "not-pruned"},
+        "dispatch": "not-null",
+        "result-block-field": ".blockNumber"
       }
     },
     {
       "name": "eth_getBlockTransactionCountByHash",
       "params": [],
       "settings": {
-        "dispatch": "not-null"
+        "bound": {"type": "block"},
+        "dispatch": "not-null",
+        "missing-block": {"result": null}
       }
     },
     {
       "name": "eth_getBlockByHash",
       "params": [],
       "settings": {
-        "dispatch": "not-null"
+        "workload": "heavy",
+        "tags": ["validate-params"],
+        "bound": {"type": "block"},
+        "dispatch": "not-null",
+        "missing-block": {"result": null},
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}], "check": "pruned-block-body"},
+        "result-block-field": ".number"
       }
     },
     {
       "name": "eth_getBlockByNumber",
       "settings": {
+        "workload": "heavy",
+        "tags": ["validate-params"],
+        "bound": {"type": "block"},
         "enforce-integrity": true,
-        "dispatch": "not-null"
+        "dispatch": "not-null",
+        "missing-block": {"result": null, "any-height": true},
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}], "check": "pruned-block-body"}
       },
       "params": [],
       "tag-parser": {
@@ -271,7 +409,10 @@
       "name": "eth_getTransactionByBlockHashAndIndex",
       "params": [],
       "settings": {
-        "dispatch": "not-null"
+        "bound": {"type": "block"},
+        "dispatch": "not-null",
+        "missing-block": {"result": null},
+        "result-block-field": ".blockNumber"
       }
     },
     {
@@ -282,21 +423,28 @@
         "path": ".[0]"
       },
       "settings": {
-        "dispatch": "not-null"
+        "bound": {"type": "block"},
+        "dispatch": "not-null",
+        "missing-block": {"result": null}
       }
     },
     {
       "name": "eth_getUncleByBlockHashAndIndex",
       "params": [],
       "settings": {
-        "dispatch": "not-null"
+        "bound": {"type": "block"},
+        "dispatch": "not-null",
+        "missing-block": {"result": null},
+        "result-block-field": ".number"
       }
     },
     {
       "name": "eth_getUncleCountByBlockHash",
       "params": [],
       "settings": {
-        "dispatch": "not-null"
+        "bound": {"type": "block"},
+        "dispatch": "not-null",
+        "missing-block": {"result": null}
       }
     },
     {
@@ -305,6 +453,12 @@
       "tag-parser": {
         "type": "blockRef",
         "path": ".[1]"
+      },
+      "settings": {
+        "router": "call",
+        "workload": "call",
+        "bound": {"type": "state"},
+        "fixes": {"request": ["default-block-tag"]}
       }
     },
     {
@@ -313,6 +467,10 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[2]"
+      },
+      "settings": {
+        "bound": {"type": "state"},
+        "fixes": {"request": ["default-block-tag"]}
       }
     },
     {
@@ -321,13 +479,25 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[1]"
+      },
+      "settings": {
+        "bound": {"type": "state"},
+        "fixes": {"request": ["default-block-tag"]}
       }
     },
     {
       "name": "eth_getLogs",
       "params": [],
       "settings": {
-        "cacheable": false
+        "router": "logs",
+        "workload": "logs",
+        "bound": {"type": "logs", "require": "range"},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", []], "uncertain": true},
+        "missing-block": {"error": {"code": -32602, "message": "block range extends beyond current head block"}},
+        "fixes": {"request": ["clamp-logs-to-head"]},
+        "stream-response": true,
+        "result-block-field": ".[0].blockNumber"
       },
       "tag-parser": {
         "type": "object",
@@ -347,12 +517,24 @@
       "tag-parser": {
         "type": "blockRef",
         "path": ".[2]"
+      },
+      "settings": {
+        "tags": ["provider-switch"],
+        "bound": {"type": "proof"},
+        "fixes": {"request": ["parse-params"]}
       }
     },
     {
       "name": "eth_createAccessList",
+      "tag-parser": {
+        "type": "blockRef",
+        "path": ".[1]"
+      },
       "settings": {
-        "cacheable": false
+        "router": "call",
+        "bound": {"type": "state"},
+        "cacheable": false,
+        "fixes": {"request": ["parse-params"]}
       },
       "params": []
     },
@@ -362,21 +544,36 @@
       "tag-parser": {
         "type": "blockRef",
         "path": ".[0]"
+      },
+      "settings": {
+        "bound": {"type": "receipts"},
+        "missing-block": {"result": null},
+        "empty-result": {"values": [null, "0x", []], "uncertain": true},
+        "result-block-field": ".[0].blockNumber"
       }
     },
     {
       "name": "eth_getTransactionCount",
+      "tag-parser": {
+        "type": "blockRef",
+        "path": ".[1]"
+      },
       "settings": {
+        "workload": "heavy",
+        "bound": {"type": "state"},
         "cacheable": false,
-        "dispatch": "maximum-value"
+        "dispatch": "maximum-value",
+        "fixes": {"request": ["default-block-tag"]}
       },
       "params": []
     },
     {
       "name": "eth_blockNumber",
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "enforce-integrity": true,
-        "cacheable": false
+        "cacheable": false,
+        "local-handler": "provider-head"
       },
       "params": []
     },
@@ -386,6 +583,10 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[1]"
+      },
+      "settings": {
+        "bound": {"type": "state"},
+        "fixes": {"request": ["default-block-tag"]}
       }
     },
     {
@@ -399,6 +600,8 @@
     {
       "name": "eth_sendRawTransaction",
       "settings": {
+        "workload": "heavy",
+        "tags": ["write"],
         "cacheable": false,
         "dispatch": "broadcast"
       },
@@ -406,8 +609,14 @@
     },
     {
       "name": "eth_simulateV1",
+      "tag-parser": {
+        "type": "blockRef",
+        "path": ".[1]"
+      },
       "settings": {
-        "cacheable": false
+        "bound": {"type": "state"},
+        "cacheable": false,
+        "fixes": {"request": ["parse-params"]}
       },
       "params": []
     },
@@ -437,7 +646,11 @@
       "params": [],
       "tag-parser": {
         "type": "blockNumber",
-        "path": ".[1]"
+        "path": ".[0]"
+      },
+      "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"result": null}
       }
     },
     {
@@ -446,6 +659,10 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[0]"
+      },
+      "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"result": null}
       }
     },
     {
@@ -454,6 +671,10 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[0]"
+      },
+      "settings": {
+        "bound": {"type": "block"},
+        "missing-block": {"result": null}
       }
     },
     {
@@ -462,25 +683,41 @@
       "tag-parser": {
         "type": "blockNumber",
         "path": ".[1]"
+      },
+      "settings": {
+        "bound": {"type": "block"}
       }
     },
     {
       "name": "net_version",
       "settings": {
-        "local": true
+        "local": true,
+        "local-handler": "net-version"
       },
       "params": []
     },
     {
       "name": "net_peerCount",
+      "settings": {
+        "local": true,
+        "local-result": "0x2a"
+      },
       "params": []
     },
     {
       "name": "net_listening",
+      "settings": {
+        "local": true,
+        "local-result": true
+      },
       "params": []
     },
     {
       "name": "web3_clientVersion",
+      "settings": {
+        "local": true,
+        "local-result": "Geth/v10.0.0/drpc"
+      },
       "params": []
     },
     {
@@ -489,28 +726,65 @@
     },
     {
       "name": "eth_syncing",
+      "settings": {
+        "local": true,
+        "local-result": false
+      },
       "params": []
     },
     {
       "name": "eth_coinbase",
+      "settings": {
+        "local": true,
+        "local-result": "0x0000000000000000000000000000000000000000"
+      },
       "params": []
     },
     {
       "name": "eth_mining",
+      "settings": {
+        "local": true,
+        "local-result": false
+      },
       "params": []
     },
     {
       "name": "eth_hashrate",
+      "settings": {
+        "local": true,
+        "local-result": "0x0"
+      },
       "params": []
     },
     {
       "name": "eth_accounts",
+      "settings": {
+        "local": true,
+        "local-result": []
+      },
       "params": []
     },
     {
       "name": "eth_chainId",
       "settings": {
-        "local": true
+        "local": true,
+        "local-handler": "chain-id"
+      },
+      "params": []
+    },
+    {
+      "name": "web3_sha3",
+      "settings": {
+        "local": true,
+        "local-handler": "web3-sha3"
+      },
+      "params": []
+    },
+    {
+      "name": "rpc_modules",
+      "settings": {
+        "local": true,
+        "local-handler": "rpc-modules"
       },
       "params": []
     }

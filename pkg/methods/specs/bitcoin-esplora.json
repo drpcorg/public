@@ -9,6 +9,9 @@
     "api-connectors": ["rest-additional"],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "GET#/address/*/utxo",
@@ -23,6 +26,7 @@
       "group": "additional",
       "params": [],
       "settings": {
+        "bound": {"type": "block", "require": "head"},
         "cacheable": false
       }
     }

@@ -1,0 +1,29 @@
+{
+  "openrpc": "1.0.0",
+  "info": {
+    "title": "Legacy Substrate transaction watch subscription, attached with extra-method-specs",
+    "version": "1.0.0"
+  },
+  "spec": {
+    "name": "polkadot-legacy-websocket",
+    "api-connectors": ["websocket"],
+    "type": "plain"
+  },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
+  "methods": [
+    {
+      "name": "transaction_unstable_submitAndWatch",
+      "settings": {
+        "cacheable": false,
+        "subscription": {
+          "is-subscribe": true,
+          "method": "transaction_unstable_watch",
+          "unsubscribe-method": "transaction_unstable_unwatch"
+        }
+      },
+      "params": []
+    }
+  ]
+}

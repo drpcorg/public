@@ -1,0 +1,24 @@
+{
+  "spec": {"name": "parent", "api-connectors": ["json-rpc", "websocket"], "type": "plain"},
+  "methods": [
+    {
+      "name": "parsed",
+      "group": "trace",
+      "tag-parser": {"type": "blockRef", "path": ".[1]"},
+      "settings": {"cacheable": false, "enforce-integrity": true, "dispatch": "not-null"}
+    },
+    {"name": "local_method", "settings": {"local": true}},
+    {"name": "create_filter", "group": "filter", "settings": {"sticky": {"create-sticky": true}}},
+    {
+      "name": "use_filter",
+      "group": "filter",
+      "tag-parser": {"type": "string", "path": ".[0]"},
+      "settings": {"sticky": {"send-sticky": true}}
+    },
+    {
+      "name": "subscribe",
+      "settings": {"subscription": {"is-subscribe": true, "method": "subscription", "unsubscribe-method": "unsubscribe"}}
+    },
+    {"name": "plain_method"}
+  ]
+}

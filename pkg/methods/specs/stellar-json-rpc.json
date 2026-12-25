@@ -11,11 +11,15 @@
     ],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "getHealth",
       "params": [],
       "settings": {
+        "tags": ["volatile"],
         "cacheable": false
       }
     },
@@ -42,8 +46,14 @@
     },
     {
       "name": "getLedgers",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-ledger-range",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
@@ -56,22 +66,41 @@
     },
     {
       "name": "getEvents",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-toid-range",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "getTransaction",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-tx-hash",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
-        "cacheable": false
+        "bound": {"type": "state", "require": "not-pruned"},
+        "cacheable": false,
+        "empty-result": {"values": [null, "0x", {"data": []}, {"events": []}]}
       }
     },
     {
       "name": "getTransactions",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "stellar-toid-range",
+        "path": ".[0]"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },

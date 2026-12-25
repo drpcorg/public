@@ -6,10 +6,21 @@
   },
   "spec": {
     "name": "astar",
-    "type": "bundle"
+    "api-connectors": ["json-rpc", "websocket"],
+    "type": "plain"
   },
   "spec-imports": [
     "eth",
     "polkadot"
+  ],
+  "methods": [
+    {
+      "name": "system_health",
+      "settings": {
+        "local": false,
+        "local-result": null
+      },
+      "params": []
+    }
   ]
 }

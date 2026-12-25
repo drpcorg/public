@@ -66,6 +66,9 @@ func enrichSpec(specName string, specs map[string]*MethodSpec, visiting map[stri
 	if err != nil {
 		return wrapSpecError(specName, err)
 	}
+	if err := currentMethods.validate(); err != nil {
+		return wrapSpecError(specName, err)
+	}
 
 	// Bundle-like specs may not declare connectors themselves, so inherit the
 	// effective connector set from their imports before building per-connector views.

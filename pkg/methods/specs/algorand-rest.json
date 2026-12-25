@@ -11,6 +11,9 @@
     ],
     "type": "plain"
   },
+  "defaults": {
+    "empty-result": {"values": [null, "0x"]}
+  },
   "methods": [
     {
       "name": "GET#/v2/status",
@@ -21,22 +24,37 @@
     },
     {
       "name": "GET#/v2/status/wait-for-block-after/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "algorand-round"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/v2/blocks/*",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "algorand-round"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
     {
       "name": "GET#/v2/blocks/*/hash",
+      "tag-parser": {
+        "type": "decoder",
+        "decoder": "algorand-round"
+      },
       "params": [],
       "settings": {
+        "bound": {"type": "state"},
         "cacheable": false
       }
     },
