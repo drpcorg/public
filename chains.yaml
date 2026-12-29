@@ -964,6 +964,7 @@ chain-settings:
         options:
           validate-peers: false
           disable-gas-limit-validation: true
+          disable-log-index-validation: true
       chains:
         - id: Mainnet
           priority: 100
